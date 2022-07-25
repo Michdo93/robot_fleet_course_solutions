@@ -1,0 +1,5 @@
+<?xml version='1.0' ?>
+<launch>
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_my_world.launch.xml"/>
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/spawn_barista_1.launch.xml"/>
+</launch>
