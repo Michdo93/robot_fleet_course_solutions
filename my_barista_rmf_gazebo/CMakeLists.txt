@@ -101,5 +101,8 @@ install(DIRECTORY
   launch
   models
   worlds
+  rviz_config
+  dashboard_config
+  adapter_config
   DESTINATION share/${PROJECT_NAME}
 )

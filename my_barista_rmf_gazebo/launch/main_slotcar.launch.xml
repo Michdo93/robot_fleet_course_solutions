@@ -1,0 +1,8 @@
+<?xml version='1.0' ?>
+<launch>
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_world_slotcar_ready.launch.py"/>
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/multi_barista.launch.py">
+         <arg name="number_of_robots" value="1"/>
+          <arg name="slot_car_version" value="yes"/>
+    </include>
+</launch>

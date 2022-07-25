@@ -76,9 +76,9 @@ def launch_setup(context, *args, **kwargs):
 def generate_launch_description():
 
     number_of_robots_arg = DeclareLaunchArgument(
-        'number_of_robots', default_value='2')
+        'number_of_robots', default_value='1')
     slot_car_version_arg = DeclareLaunchArgument(
-        'slot_car_version', default_value='yes')
+        'slot_car_version', default_value='no')
 
     return LaunchDescription([
         number_of_robots_arg,
