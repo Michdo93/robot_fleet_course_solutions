@@ -1,0 +1,59 @@
+How to manage fleets of robots with ROS2
+----------------------------------------
+
+
+Open Robotics MidleWare FrameWork (Open-RMF)
+
+Capabilities:
+- Allows to share resources between different robots.
+- Very powerfull Task component.
+- High level API for controling the robots ( REST-API )
+
+    * Rest-Api is an api using the logic an dretsructions of REST.
+    * API = Application Programing Interface
+    * Usan cleint-server structure
+    * REST: VERB ( POST, SUBMIT..) , URI, DATA ( XML, authenticationtoken...etc )
+        * VERB:
+            - GET = Get info from server
+            - POST = create entry in server
+            - PUT = edit resourcing existing, PATCH
+            - DELETE = remove resources
+        * DATA: JSON normally
+        * STATLESS, no necesita saber de cosas que si hicieron antes, pero se usa cache para ir mas rapido.  
+
+
+
+- Which algorithm use to slection of whihc action with whihc robot? Highly decentralised.
+- Central Traffic Scheduler Node that keep strack of every robot where its trying to go.
+- The node that sumbits the infromation of where itrs trying to go is specific for the robot fleet itsel, fleet_adapter node, configured for each type of robot.
+- TRaffic addapter, full control, only read adapters.
+- Multiagent Path ¡planning Algorithm, is the one in charge of planning the paths ( dr Grey developer).
+- Everyagent will plan with this planner and subit to the traffic_scheduler_node in RMF.
+- The Traffic_scheduler is all the time checking if there are ppossible conflicts ( both space and time).
+- When a conflict arrises, its notified to the fleet_adapters in conflict so that they start the negociation, which works by turns to consider the pos of one
+robot an obstacle, then try to solve it then again the other one ans so on.
+- Delays are taken into account.
+- Trivial Physics Engine to avoid physics . That we can add to gazebo/ignition.
+- Humble should compile ( bin should work ) ( source 20.04)
+- 13 engineers in developement, now in developement less .
+- Web page, 
+- rmf_traffic_ros2: wrapper of ros for rmf_traffic, nodes here for the central traffic schedule ( database of trajectories of dif fleets, negociation, notification, conflict check)
+- rmf_task_2 ( rmf_task_dispatcher): External task dispatcher, gets in mini bidding for all the fleets. How to wait, how to award custom by the user.
+- Basic barebones ddpdeloyment basic nodes: rmf_traffic_schedule_node, rmf_task_dispatcher, different_fleet_adapters, doors/lifft, dashboard ( rmf_web_dashboard)  
+- The dahsboard trie sto unify multiple dashbvoard for all different fleets.
+- GAzebo simulated elements for have them while we dont have the physical elements.
+- Documentations: Its running already working in Singapour.
+- Adapters for clearpaths, MIR and so on.
+- DDS military grade encription, every rmf deployment has very strict DDS configurations. RMF security config sertificates. By default is not activated.
+- The multirobot book
+- ROSCON workshop they will do for the assitants to do:
+    * anotate lane maps
+    * generate 3D simulation 
+    * create a small fleet adapter for the imaginary fleet.
+    * control real robots.
+- ROSCON talks:
+    * EXternal colaborators
+    * OSRF : flexible task framework, accepting those runtime tasks. Flexible task definition. This deployed last months.
+- To dicosion board to suggestions, questoons discusion
+- www.open.rmf.org
+- github contact Yadu

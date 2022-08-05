@@ -13,7 +13,7 @@ from ament_index_python.packages import get_package_prefix
 def generate_launch_description():
 
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
-    pkg_box_bot_gazebo = get_package_share_directory('barista_ros2_ff')
+    my_barista_rmf_gazebo_path = get_package_share_directory('my_barista_rmf_gazebo')
 
     # Where the dummy barsita description models of the robots are
     description_package_name = "dummy_barista_description"
@@ -63,7 +63,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'world',
             default_value=[os.path.join(
-                pkg_box_bot_gazebo, 'worlds', 'turtlebot3_world.world'), ''],
+                my_barista_rmf_gazebo_path, 'worlds', 'my_env_1.world'), ''],
             description='SDF world file'),
         DeclareLaunchArgument(
             'verbose', default_value='true',

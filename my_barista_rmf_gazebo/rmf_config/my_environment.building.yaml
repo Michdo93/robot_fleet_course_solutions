@@ -89,7 +89,7 @@ levels:
       - [225.766, 203.287, 0, ""]
       - [225.766, 208.5, 0, ""]
       - [219.739, 208.5, 0, ""]
-      - [158.565, 174.75, 0, barista_2_charging_station, {is_charger: [4, true], is_holding_point: [4, true], is_parking_spot: [4, true]}]
+      - [162.946, 172.438, 0, barista_2_charging_station, {is_charger: [4, true], is_holding_point: [4, true], is_parking_spot: [4, true]}]
       - [168.422, 152.967, 0, mule_charging_station, {is_charger: [4, true], is_holding_point: [4, true], is_parking_spot: [4, true]}]
       - [229.268, 151.994, 0, spot_3]
       - [228.538, 214.422, 0, spot_2]
