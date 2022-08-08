@@ -14,9 +14,9 @@ from launch.actions import OpaqueFunction
 def gen_robot_list(num_r):
 
     robots = []
-    pose_1 = [7.791433, -9.656409]
-    pose_2 = [7.802286, -8.562950]
-    pose_3 = [8.250327, -7.590468]
+    pose_1 = [7.709494, -9.752420]
+    pose_2 = [8.590692, -8.685888]
+    pose_3 = [9.556409, -7.642379]
 
     pose_array = [pose_1, pose_2, pose_3]
     robot_name_array = ["barista_1", "barista_2", "barista_3"]
