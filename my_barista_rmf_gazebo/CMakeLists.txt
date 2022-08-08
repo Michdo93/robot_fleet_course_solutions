@@ -104,5 +104,11 @@ install(DIRECTORY
   rviz_config
   dashboard_config
   adapter_config
+  scripts
   DESTINATION share/${PROJECT_NAME}
+)
+
+install(PROGRAMS
+  scripts/dispatch_patrol.py
+  DESTINATION lib/${PROJECT_NAME}
 )

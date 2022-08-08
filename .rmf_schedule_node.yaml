@@ -1,0 +1,45 @@
+- operation: Add
+  participant_description:
+    name: barista_1
+    group: barista
+    responsiveness: Responsive
+    profile:
+      footprint:
+        type: Circle
+        index: "\x00"
+      vicinity:
+        type: Circle
+        index: "\x01"
+      shape_context:
+        - 0.1775685
+        - 0.19532535
+- operation: Add
+  participant_description:
+    name: barista_2
+    group: barista
+    responsiveness: Responsive
+    profile:
+      footprint:
+        type: Circle
+        index: "\x00"
+      vicinity:
+        type: Circle
+        index: "\x01"
+      shape_context:
+        - 0.1775685
+        - 0.19532535
+- operation: Add
+  participant_description:
+    name: cleaner_1
+    group: cleaner
+    responsiveness: Responsive
+    profile:
+      footprint:
+        type: Circle
+        index: "\x00"
+      vicinity:
+        type: Circle
+        index: "\x01"
+      shape_context:
+        - 0.1775685
+        - 0.19532535

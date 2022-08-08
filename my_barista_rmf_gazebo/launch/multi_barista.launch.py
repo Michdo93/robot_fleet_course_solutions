@@ -19,7 +19,7 @@ def gen_robot_list(num_r):
     pose_3 = [9.556409, -7.642379]
 
     pose_array = [pose_1, pose_2, pose_3]
-    robot_name_array = ["barista_1", "barista_2", "barista_3"]
+    robot_name_array = ["barista_1", "barista_2", "cleaner_1"]
 
     number_of_robots = min(num_r, len(robot_name_array))
 
