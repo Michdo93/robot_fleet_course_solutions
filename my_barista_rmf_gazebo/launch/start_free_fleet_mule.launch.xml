@@ -1,0 +1,17 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <!-- Start FF Server -->
+  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/ff_server_mule_fleet.launch.xml"/>
+
+  <!-- We start the clienst for each barista-->
+  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_ff_client_mule.launch.xml">
+    <arg name="mule_name" value="mule_1"/>
+  </include>
+
+  <!-- launch the battery simulator -->
+  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_sim_battery.launch.xml">
+    <arg name="barista_name" value="mule_1"/>
+  </include>
+
+</launch>

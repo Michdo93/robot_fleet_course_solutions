@@ -110,5 +110,6 @@ install(DIRECTORY
 
 install(PROGRAMS
   scripts/dispatch_patrol.py
+  scripts/battery_state_sim_barista_v2.py
   DESTINATION lib/${PROJECT_NAME}
 )
