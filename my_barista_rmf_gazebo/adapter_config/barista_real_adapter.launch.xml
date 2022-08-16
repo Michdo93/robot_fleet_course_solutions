@@ -75,7 +75,10 @@
 
       <!-- Battery level at which the robot ceases to operate -->
       <arg name="recharge_threshold" value="0.3"/>
-      
+      <!-- Battery level at which we consider the robot battery fully charged -->
+      <arg name="recharge_soc" value="1.0"/>
+
+     
     </include>
   </group>
 </launch>

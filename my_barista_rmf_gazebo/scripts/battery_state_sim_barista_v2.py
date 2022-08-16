@@ -100,10 +100,10 @@ class BatterySim(Node):
             callback_group=self.group1)
         
 
-        
+        name_of_update_batery_topic = "/" + self.barista_name + "/" + 'update_battery_charge_state'
         self.subscriber= self.create_subscription(
             String,
-            '/update_battery_charge_state',
+            name_of_update_batery_topic,
             self.bat_state_listener_callback,
             QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT),
             callback_group=self.group1)
@@ -125,6 +125,12 @@ class BatterySim(Node):
                 self._battery_charge_state = "CHARGING"
                 self._nominal_current = 10.0
                 self.get_logger().warning("FAST CHARGE STARTED")
+            elif "LOW_BATTERY_SET" in msg.data:
+                bat_value = float(msg.data.split("-")[1])/100
+                self._battery_charge_state = "DISCHARGING"
+                self.battery_msg.charge = self.battery_msg.design_capacity * bat_value
+                self._nominal_current = self.original_nominal_current
+                self.get_logger().warning("FAST DISCHARGE STARTED")
             else:
                 self.get_logger().error("############### CHARGING STATE ERROR ==="+str(msg.data))
 
