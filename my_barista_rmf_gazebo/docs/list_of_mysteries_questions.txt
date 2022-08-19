@@ -1,8 +1,0 @@
-1) For what is this topic : /robot_mode_requests
-2) The robots keep sending same point when stoped? Orientation chnages?
-3) Why does when they are still send two waypoints?
-4) why does the webpage not show the state of the orbots, position an dso on, theory simple_api_server is using that /fleet_states
-5) Isnt implemented a move to let me pass system?
-
-#### COURSE NEEDED questions
-1) /rmf_traffic/query_update_1, why does the fleet_adapter need it?

@@ -1,6 +1,10 @@
-{ 
-  "world_name" : "My environment World",
-  "valid_task" : ["Loop", "Clean", "Delivery"],
+{
+  "world_name": "My environment World",
+  "valid_task": [
+    "Loop",
+    "Clean",
+    "Delivery"
+  ],
   "task": {
     "Delivery": {
       "option": {
