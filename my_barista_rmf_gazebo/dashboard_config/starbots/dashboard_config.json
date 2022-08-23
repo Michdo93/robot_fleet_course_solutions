@@ -1,0 +1,28 @@
+{
+  "world_name": "Starbots",
+  "valid_task": [
+    "Loop",
+    "Clean"
+  ],
+  "task": {
+    "Delivery": {},
+    "Loop": {
+      "places": [
+        "barista_1_charging",
+        "coffee_bar",
+        "table_1",
+        "table_2",
+        "table_3"
+      ]
+    },
+    "Clean": {
+      "option": [
+        "table_2",
+        "table_3"
+      ]
+    },
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}
