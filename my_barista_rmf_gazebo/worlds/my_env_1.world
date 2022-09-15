@@ -48,8 +48,40 @@
       <include>
         <uri>model://turtlebot_env</uri>
       </include>
-      <pose>10.084251 -9.339186 0 0 0 0</pose>
+      <pose>10.084251 -9.339186 -0.047784 0 0 0</pose>
     </model>
+
+
+    
+
+    <model name="charging_station_1">
+      <static>1</static>
+      <include>
+        <uri>model://charging_station_v2</uri>
+      </include>
+      <pose>7.818749 -9.967228 0.063208 0 0 -2.618932</pose>
+    </model>
+
+
+    <model name="charging_station_2">
+      <static>1</static>
+      <include>
+        <uri>model://charging_station_v2</uri>
+      </include>
+      <pose>7.919534 -8.545945 0.063208 0 0 2.613676</pose>
+    </model>
+
+
+    <model name="charging_station_3">
+      <static>1</static>
+      <include>
+        <uri>model://charging_station_v2</uri>
+      </include>
+      <pose>8.464098 -7.599634 0.063208 0 0 2.619797</pose>
+    </model>
+
+
+
 
     
     <light name='user_point_light_2' type='point'>
@@ -65,6 +97,14 @@
       <cast_shadows>0</cast_shadows>
       <direction>0 0 -1</direction>
     </light>
+
+
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+      <update_rate>5.0</update_rate>
+    </plugin>
 
 
   </world>
