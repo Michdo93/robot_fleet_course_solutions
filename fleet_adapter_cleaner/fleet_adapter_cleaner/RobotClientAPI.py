@@ -186,3 +186,11 @@ class RobotAPI:
         except Exception as err:
             print(f'Other error: {err}')
         return None
+
+    # Added for docking system
+    def call_docking_service(self,mode="DOCK"):
+        """
+        We call the service to dock or undock, depending on the mode
+        It will dock the nearest station.
+        """
+        print("@@@@@@@@@@@@@@@ FAKE CALL TO SERVICE DOCK @@@@@@@@@@@@@@@@@@@")
