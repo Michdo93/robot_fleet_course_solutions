@@ -104,6 +104,9 @@ class RobotAPI:
             and the use case. For example, load/unload a cart for Deliverybot
             or begin cleaning a zone for a cleaning robot.
             Return True if the robot has accepted the request, else False'''
+        
+        info = None
+
         url = self.prefix +\
             f"/open-rmf/rmf_demos_fm/start_task?robot_name={robot_name}"
         # data fields: task, map_name, destination{}, data{}
@@ -113,12 +116,15 @@ class RobotAPI:
             response.raise_for_status()
             if self.debug:
                 print(f'Response: {response.json()}')
-            return response.json()['success']
+            info = response.json()
+            return response.json()['success'], info
         except HTTPError as http_err:
             print(f'HTTP error: {http_err}')
+            info = http_err
         except Exception as err:
             print(f'Other error: {err}')
-        return False
+            info = err
+        return False, info
 
     def stop(self, robot_name: str):
         ''' Command the robot to stop.

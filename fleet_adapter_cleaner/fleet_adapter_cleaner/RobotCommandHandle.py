@@ -38,6 +38,9 @@ import time
 
 from datetime import timedelta
 
+# For docking charger station
+from barista_dock_charger_station.srv import DockChargerStation
+
 
 # States for RobotCommandHandle's state machine used when guiding robot along
 # a new path
@@ -158,6 +161,13 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
             'action_execution_notice',
             self.mode_request_cb,
             qos_profile=qos_profile_system_default)
+
+        # We create a service client for the robot
+        self.dock_charging_station_server_name = self.name + "/dock_charger_station"
+        self.dock_station_service_client = self.node.create_client(DockChargerStation, self.dock_charging_station_server_name)
+        while not self.dock_station_service_client.wait_for_service(timeout_sec=1.0):
+            # if it is not available, a message is displayed
+            self.get_logger().info(">>>>>>>>>> Service "+self.dock_charging_station_server_name+" not available, waiting again...")
 
         self.update_thread = threading.Thread(target=self.update)
         self.update_thread.start()
@@ -333,6 +343,35 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
             target=_follow_path)
         self._follow_path_thread.start()
 
+    def dock_charging_station(self):
+
+
+        self.node.get_logger().info(f"Requesting robot {self.name} to charge at {self.dock_name}")
+        self.node.get_logger().info(f"Calling the Docking service...")
+
+        # send the request
+        request_obj = DockChargerStation.Request()
+        # dock_mode = True ==> Dock
+        request_obj.dock_mode = True
+        self.node.future = self.dock_station_service_client.call_async(request_obj)
+
+        while rclpy.ok():
+            # pause the program execution, waits for a request to kill the node (ctrl+c)
+            rclpy.spin_once(self.node)
+            if self.node.future.done():
+                try:
+                    # checks the future for a response from the service
+                    # while the system is running. 
+                    # If the service has sent a response, the result will be written
+                    # to a log message.
+                    response = self.node.future.result()
+                    self.node.get_logger().info("Response ="+str(response))
+                    break
+                except Exception as e:
+                    # Display the message on the console
+                    self.node.get_logger().info(
+                        'Service call failed %r' % (e,))
+
     def dock(
             self,
             dock_name,
@@ -365,46 +404,70 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
             # Check if the dock waypoint is a charger or cleaning zone and call the
             # appropriate API. Charger docks should have dock_name as "charger_<robot_name>"
             is_cleaning = False
-
             if ("charging_station" in dock_name):
-                while True:
-                    self.node.get_logger().info(f"Requesting robot {self.name} to charge at {self.dock_name}")
-                    want_to_dock = True
-                    self.node.get_logger().info(f"Calling the Docking service...")
-                    self.api.call_docking_service(want_to_dock)
-                    self.node.get_logger().info(f"Calling the Docking service...Done")
-                    time.sleep(1.0)
-                    self.node.get_logger().info(f"Calling the Docking service...WAIT finished")
+                # res, info = self.api.start_process(self.name, self.dock_name, self.map_name)
+                # self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> START PROCESS INFO==>"+str(info))
+
+                # while (not res):
+                #     self.node.get_logger().info(
+                #     f"CAHRGER--->> Requesting robot {self.name} "
+                #     "to dock at {self.dock_name}")
+                #     res, info = self.api.start_process(self.name, self.dock_name, self.map_name)
+                #     self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> START PROCESS CHARGE INFO==>"+str(info))
+                #     time.sleep(1.0)  
+
+                self.dock_charging_station()  
+
             else:
                 is_cleaning = True
                 # Request the robot to start the relevant process
-                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> EXECUTING Infunction def _DOCK of RobotCommandHandle")
+                res, info = self.api.start_process(self.name, self.dock_name, self.map_name)
+                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> START PROCESS CHARGE INFO==>"+str(info))
 
-                while (not self.api.start_process(
-                        self.name, self.dock_name, self.map_name)):
+                while (not res):
                     self.node.get_logger().info(
                         f"Requesting robot {self.name} "
                         "to dock at {self.dock_name}")
-                    time.sleep_for(1.0)            
+                    res, info = self.api.start_process(self.name, self.dock_name, self.map_name)
+                    self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> START PROCESS CLEAN INFO==>"+str(info))
+                    time.sleep(1.0)           
 
+
+            self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> Robot {self.name} Finished Clean or Charge...")
 
             with self._lock:
+                self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> Robot {self.name} In Self lock..."+str(self._lock))
                 self.on_waypoint = None
+                self.node.get_logger().error(f"Robot {self.name} In Self lock...on_waypoint SET")
                 self.on_lane = None
-            self.sleep_for(0.1)
+                self.node.get_logger().error(f"Robot {self.name} In Self lock...on_lane SET")
+            
+            self.node.get_logger().error(f"Robot {self.name} In Self lock...NO Sleep")
+
+            self.node.get_logger().error(f"Robot {self.name} DOCKS LIST=="+str(self.docks))
+            self.node.get_logger().error(f"Robot {self.name} DOCK NAME=="+str(self.dock_name))
 
             if self.dock_name not in self.docks:
-                self.node.get_logger().info(f"Request dock not found, "
-                                            "aborting docking")
-                return
 
-            positions = []
-            for wp in self.docks[self.dock_name]:
-                positions.append([wp.x, wp.y, wp.yaw])
-            self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> Robot {self.name} is docking...")
+                if "charging_station" in self.dock_name:
+                    self.node.get_logger().error(f"Dock is a charging station, therefore we continue, {self.name}")
+                else:
+                    self.node.get_logger().error(f"Request dock not found, {self.name} aborting docking")
+                    return
 
-            while (not self.api.process_completed(self.name)):
-                if (is_cleaning):
+
+            if (is_cleaning):
+
+                self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> Robot {self.name} Positions")
+
+                positions = []
+                for wp in self.docks[self.dock_name]:
+                    positions.append([wp.x, wp.y, wp.yaw])
+                self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> Robot {self.name} is docking...")
+
+                while (not self.api.process_completed(self.name)):
+                    self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> Robot {self.name} process_completed loop")
+                    
                     if len(positions) < 1:
                         continue
 
@@ -421,18 +484,17 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                         self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Aborting docking")
                         return
                     self.sleep_for(0.1)
-                else:
-                    self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Process completed, NOT CLEANING")
+            
+            else:
+                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  We are not cleaning, so end process")
 
             with self._lock:
                 self.on_waypoint = self.dock_waypoint_index
                 self.dock_waypoint_index = None
                 self.docking_finished_callback()
                 self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Robot {self.name} has completed"
-                                            " docking")
+                                            " docking")            
             
-            self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> EXECUTING Infunction def _DOCK of RobotCommandHandle END")
-
         self._dock_thread = threading.Thread(target=_dock)
         self._dock_thread.start()
 
