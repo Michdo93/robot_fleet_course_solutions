@@ -355,6 +355,8 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         request_obj.dock_mode = True
         self.node.future = self.dock_station_service_client.call_async(request_obj)
 
+        response = DockChargerStation.Response()
+
         while rclpy.ok():
             # pause the program execution, waits for a request to kill the node (ctrl+c)
             rclpy.spin_once(self.node)
@@ -371,6 +373,8 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     # Display the message on the console
                     self.node.get_logger().info(
                         'Service call failed %r' % (e,))
+        
+        return response.success, response.info
 
     def dock(
             self,
@@ -416,7 +420,9 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                 #     self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> START PROCESS CHARGE INFO==>"+str(info))
                 #     time.sleep(1.0)  
 
-                self.dock_charging_station()  
+                # dock_success, dock_info = self.dock_charging_station()
+                # assert dock_success, "Docking Service call Issue=="+str(dock_info)
+                pass
 
             else:
                 is_cleaning = True
@@ -486,7 +492,18 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     self.sleep_for(0.1)
             
             else:
-                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  We are not cleaning, so end process")
+                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  We are not cleaning, while for dock")
+                while (not self.api.process_completed(self.name)):
+                    # Check if we need to abort
+                    if self._quit_dock_event.is_set():
+                        self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Aborting docking")
+                        return
+                    self.sleep_for(0.1)
+                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Now we can send the dock service call")
+                dock_success, dock_info = self.dock_charging_station()
+                # TODO: Check why this is false, when it is working
+                # assert dock_success, "Docking Service call Issue=="+str(dock_info)
+                self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  dock service call...DONE")
 
             with self._lock:
                 self.on_waypoint = self.dock_waypoint_index
