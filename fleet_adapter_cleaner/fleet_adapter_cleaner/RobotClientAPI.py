@@ -143,6 +143,24 @@ class RobotAPI:
             print(f'Other error: {err}')
         return False
 
+    # Docking System Call to API
+    def dock_in_charging_station(self, robot_name: str):
+        ''' Command the robot to stop.
+            Return True if robot has successfully stopped. Else False'''
+        url = self.prefix +\
+            f'/open-rmf/rmf_demos_fm/dock_in_charging_station?robot_name={robot_name}'
+        try:
+            response = requests.get(url, self.timeout)
+            response.raise_for_status()
+            if self.debug:
+                print(f'Response: {response.json()}')
+            return response.json()['success']
+        except HTTPError as http_err:
+            print(f'HTTP error: {http_err}')
+        except Exception as err:
+            print(f'Other error: {err}')
+        return False
+
     def navigation_remaining_duration(self, robot_name: str):
         ''' Return the number of seconds remaining for the robot to reach its
             destination'''

@@ -358,20 +358,22 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
     def dock_charging_station(self):
 
 
-        self.node.get_logger().info(f"Requesting robot {self.name} to charge at {self.dock_name}")
+        # self.node.get_logger().info(f"Requesting robot {self.name} to charge at {self.dock_name}")
 
-        # send the request
-        request_obj = DockChargerStation.Request()
-        # dock_mode = True ==> Dock
-        request_obj.dock_mode = True
+        # # send the request
+        # request_obj = DockChargerStation.Request()
+        # # dock_mode = True ==> Dock
+        # request_obj.dock_mode = True
 
-        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking service...")
-        self.node.future = self.dock_station_service_client.call_async(request_obj)
-        # rclpy.spin_until_future_complete(self.node, self.node.future)
-        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
-
+        # self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking service...")
+        # self.node.future = self.dock_station_service_client.call_async(request_obj)
+        # # rclpy.spin_until_future_complete(self.node, self.node.future)
+        # self.node.get_logger().info(f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
+        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking API")
+        succeeded = self.api.dock_in_charging_station(self.name)
+        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking API---DONE, RESULT="+str(succeeded))
         
-        return None, None
+        return succeeded, None
 
     def dock(
             self,
