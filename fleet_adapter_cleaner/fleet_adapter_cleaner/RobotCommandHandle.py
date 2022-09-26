@@ -42,6 +42,8 @@ from datetime import timedelta
 from barista_dock_charger_station.srv import DockChargerStation
 
 
+CHARGING_STATION_HEADER = "charging_station"
+
 # States for RobotCommandHandle's state machine used when guiding robot along
 # a new path
 class RobotState(enum.IntEnum):
@@ -98,6 +100,7 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self.initialized = False
         self.state = RobotState.IDLE
         self.dock_name = ""
+        self.dock_name_end = "NOTHING_INIT"
         # TODO(YV): Remove self.adapter. This is only being used for time point
         # comparison with Plan::Waypoint::time
         self.adapter = adapter
@@ -296,6 +299,15 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                                     self.target_waypoint.graph_index
                                 self.last_known_waypoint_index = \
                                     self.on_waypoint
+
+                                # # We check if we are docking into a charging station
+                                if self.dock_name_waypoint_is_charger_end():
+                                    self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION >>>>>>>>>>>>>>>> ")
+                                    dock_success, dock_info = self.dock_charging_station()
+                                    # We reset the dock_name to avoid repeateing all the time the docking
+                                    self.dock_name_end = "NOTHING"
+                                    self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION DONE >>>>>>>>>>>>>>>> ")
+
                             else:
                                 self.on_waypoint = None  # still on a lane
                         else:
@@ -347,34 +359,19 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
 
 
         self.node.get_logger().info(f"Requesting robot {self.name} to charge at {self.dock_name}")
-        self.node.get_logger().info(f"Calling the Docking service...")
 
         # send the request
         request_obj = DockChargerStation.Request()
         # dock_mode = True ==> Dock
         request_obj.dock_mode = True
+
+        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking service...")
         self.node.future = self.dock_station_service_client.call_async(request_obj)
+        # rclpy.spin_until_future_complete(self.node, self.node.future)
+        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
 
-        response = DockChargerStation.Response()
-
-        while rclpy.ok():
-            # pause the program execution, waits for a request to kill the node (ctrl+c)
-            rclpy.spin_once(self.node)
-            if self.node.future.done():
-                try:
-                    # checks the future for a response from the service
-                    # while the system is running. 
-                    # If the service has sent a response, the result will be written
-                    # to a log message.
-                    response = self.node.future.result()
-                    self.node.get_logger().info("Response ="+str(response))
-                    break
-                except Exception as e:
-                    # Display the message on the console
-                    self.node.get_logger().info(
-                        'Service call failed %r' % (e,))
         
-        return response.success, response.info
+        return None, None
 
     def dock(
             self,
@@ -500,7 +497,7 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                         return
                     self.sleep_for(0.1)
                 self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Now we can send the dock service call")
-                dock_success, dock_info = self.dock_charging_station()
+                # dock_success, dock_info = self.dock_charging_station()
                 # TODO: Check why this is false, when it is working
                 # assert dock_success, "Docking Service call Issue=="+str(dock_info)
                 self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  dock service call...DONE")
@@ -509,6 +506,7 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                 self.on_waypoint = self.dock_waypoint_index
                 self.dock_waypoint_index = None
                 self.docking_finished_callback()
+                self.dock_name_end = CHARGING_STATION_HEADER
                 self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Robot {self.name} has completed"
                                             " docking")            
             
@@ -516,6 +514,12 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self._dock_thread.start()
 
         self.node.get_logger().error(">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>> EXECUTING DOCK of RobotCommandHandle END")
+
+
+    def dock_name_waypoint_is_charger_end(self):
+        is_charger = CHARGING_STATION_HEADER in self.dock_name_end
+        self.node.get_logger().error("######### END DOCK NAME IS=="+str(self.dock_name_end)+","+str(is_charger))
+        return is_charger
 
     def get_position(self):
         ''' This helper function returns the live position of the robot in the
