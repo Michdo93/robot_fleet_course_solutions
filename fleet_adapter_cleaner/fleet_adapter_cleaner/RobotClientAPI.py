@@ -145,10 +145,28 @@ class RobotAPI:
 
     # Docking System Call to API
     def dock_in_charging_station(self, robot_name: str):
-        ''' Command the robot to stop.
-            Return True if robot has successfully stopped. Else False'''
+        ''' Command to tell the robot to dock
+            Return True if robot has successfully docked. Else False'''
         url = self.prefix +\
             f'/open-rmf/rmf_demos_fm/dock_in_charging_station?robot_name={robot_name}'
+        try:
+            response = requests.get(url, self.timeout)
+            response.raise_for_status()
+            if self.debug:
+                print(f'Response: {response.json()}')
+            return response.json()['success']
+        except HTTPError as http_err:
+            print(f'HTTP error: {http_err}')
+        except Exception as err:
+            print(f'Other error: {err}')
+        return False
+
+    # Ask the robot if its docked
+    def robot_is_docked(self, robot_name: str):
+        ''' Coomand to know if the robot is docked or not
+            Return True if robot is docked. Else False'''
+        url = self.prefix +\
+            f'/open-rmf/rmf_demos_fm/robot_is_docked?robot_name={robot_name}'
         try:
             response = requests.get(url, self.timeout)
             response.raise_for_status()

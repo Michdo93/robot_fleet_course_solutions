@@ -243,109 +243,120 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     self.node.get_logger().info(f"Robot [{self.name}] aborting"
                                                 " previously followed path")
                     return
+
+                
                 # State machine
-                if self.state == RobotState.IDLE:
-                    # Assign the next waypoint
-                    self.target_waypoint = self.remaining_waypoints[0]
-                    self.path_index = self.remaining_waypoints[0].index
-                    # Move robot to next waypoint
-                    target_pose = self.target_waypoint.position
-                    [x, y] = target_pose[:2]
-                    theta = target_pose[2]
-                    speed_limit = self.get_speed_limit(self.target_waypoint)
-                    response = self.api.navigate(self.name,
-                                                 [x, y, theta],
-                                                 self.map_name,
-                                                 speed_limit)
+                # We mod this to check if the robot is docked
+                robot_is_docked = self.api.robot_is_docked(self.name)
 
-                    if response:
-                        self.remaining_waypoints = self.remaining_waypoints[1:]
-                        self.state = RobotState.MOVING
-                    else:
-                        self.node.get_logger().info(
-                            f"Robot {self.name} failed to navigate to "
-                            f"[{x:.0f}, {y:.0f}, {theta:.0f}] coordinates. "
-                            f"Retrying...")
+
+
+                if robot_is_docked:
+                    self.node.get_logger().info("Robot "+self.name+" is docked, we cant do anything")
+                else:
+                    self.node.get_logger().info("Robot "+self.name+" is NOT docked, we PROCEED")
+                    if self.state == RobotState.IDLE:
+                        # Assign the next waypoint
+                        self.target_waypoint = self.remaining_waypoints[0]
+                        self.path_index = self.remaining_waypoints[0].index
+                        # Move robot to next waypoint
+                        target_pose = self.target_waypoint.position
+                        [x, y] = target_pose[:2]
+                        theta = target_pose[2]
+                        speed_limit = self.get_speed_limit(self.target_waypoint)
+                        response = self.api.navigate(self.name,
+                                                    [x, y, theta],
+                                                    self.map_name,
+                                                    speed_limit)
+
+                        if response:
+                            self.remaining_waypoints = self.remaining_waypoints[1:]
+                            self.state = RobotState.MOVING
+                        else:
+                            self.node.get_logger().info(
+                                f"Robot {self.name} failed to navigate to "
+                                f"[{x:.0f}, {y:.0f}, {theta:.0f}] coordinates. "
+                                f"Retrying...")
+                            self.sleep_for(0.1)
+
+                    elif self.state == RobotState.WAITING:
                         self.sleep_for(0.1)
+                        time_now = self.adapter.now()
+                        with self._lock:
+                            if self.target_waypoint is not None:
+                                waypoint_wait_time = self.target_waypoint.time
+                                if (waypoint_wait_time < time_now):
+                                    self.state = RobotState.IDLE
+                                else:
+                                    if self.path_index is not None:
+                                        d = (waypoint_wait_time - time_now).seconds
+                                        self.node.get_logger().debug(
+                                            f"Waiting for {d}s")
+                                        self.next_arrival_estimator(
+                                            self.path_index,
+                                            timedelta(seconds=0.0))
 
-                elif self.state == RobotState.WAITING:
-                    self.sleep_for(0.1)
-                    time_now = self.adapter.now()
-                    with self._lock:
-                        if self.target_waypoint is not None:
-                            waypoint_wait_time = self.target_waypoint.time
-                            if (waypoint_wait_time < time_now):
-                                self.state = RobotState.IDLE
+                    elif self.state == RobotState.MOVING:
+                        self.sleep_for(0.1)
+                        # Check if we have reached the target
+                        with self._lock:
+                            if (self.api.navigation_completed(self.name)):
+                                self.node.get_logger().info(
+                                    f"Robot [{self.name}] has reached its target "
+                                    f"waypoint")
+                                self.state = RobotState.WAITING
+                                if (self.target_waypoint.graph_index is not None):
+                                    self.on_waypoint = \
+                                        self.target_waypoint.graph_index
+                                    self.last_known_waypoint_index = \
+                                        self.on_waypoint
+
+                                    # # We check if we are docking into a charging station
+                                    if self.dock_name_waypoint_is_charger_end():
+                                        self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION >>>>>>>>>>>>>>>> ")
+                                        dock_success, dock_info = self.dock_charging_station()
+                                        # We reset the dock_name to avoid repeateing all the time the docking
+                                        self.dock_name_end = "NOTHING"
+                                        self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION DONE >>>>>>>>>>>>>>>> ")
+
+                                else:
+                                    self.on_waypoint = None  # still on a lane
                             else:
-                                if self.path_index is not None:
-                                    d = (waypoint_wait_time - time_now).seconds
-                                    self.node.get_logger().debug(
-                                        f"Waiting for {d}s")
+                                # Update the lane the robot is on
+                                lane = self.get_current_lane()
+                                if lane is not None:
+                                    self.on_waypoint = None
+                                    self.on_lane = lane
+                                else:
+                                    # The robot may either be on the previous
+                                    # waypoint or the target one
+                                    if self.target_waypoint.graph_index is not \
+                                            None and self.dist(self.position,
+                                                            target_pose) < 0.5:
+                                        self.on_waypoint =\
+                                            self.target_waypoint.graph_index
+                                    elif self.last_known_waypoint_index is not \
+                                            None and self.dist(
+                                            self.position, self.graph.get_waypoint(
+                                            self.last_known_waypoint_index
+                                            ).location) < 0.5:
+                                        self.on_waypoint =\
+                                            self.last_known_waypoint_index
+                                    else:
+                                        self.on_lane = None  # update_off_grid()
+                                        self.on_waypoint = None
+                            duration =\
+                                self.api.navigation_remaining_duration(self.name)
+                            if self.path_index is not None:
+                                target_time = self.target_waypoint.time
+                                now = self.adapter.now()
+                                if target_time < now + timedelta(seconds=duration):
                                     self.next_arrival_estimator(
                                         self.path_index,
-                                        timedelta(seconds=0.0))
-
-                elif self.state == RobotState.MOVING:
-                    self.sleep_for(0.1)
-                    # Check if we have reached the target
-                    with self._lock:
-                        if (self.api.navigation_completed(self.name)):
-                            self.node.get_logger().info(
-                                f"Robot [{self.name}] has reached its target "
-                                f"waypoint")
-                            self.state = RobotState.WAITING
-                            if (self.target_waypoint.graph_index is not None):
-                                self.on_waypoint = \
-                                    self.target_waypoint.graph_index
-                                self.last_known_waypoint_index = \
-                                    self.on_waypoint
-
-                                # # We check if we are docking into a charging station
-                                if self.dock_name_waypoint_is_charger_end():
-                                    self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION >>>>>>>>>>>>>>>> ")
-                                    dock_success, dock_info = self.dock_charging_station()
-                                    # We reset the dock_name to avoid repeateing all the time the docking
-                                    self.dock_name_end = "NOTHING"
-                                    self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION DONE >>>>>>>>>>>>>>>> ")
-
-                            else:
-                                self.on_waypoint = None  # still on a lane
-                        else:
-                            # Update the lane the robot is on
-                            lane = self.get_current_lane()
-                            if lane is not None:
-                                self.on_waypoint = None
-                                self.on_lane = lane
-                            else:
-                                # The robot may either be on the previous
-                                # waypoint or the target one
-                                if self.target_waypoint.graph_index is not \
-                                        None and self.dist(self.position,
-                                                           target_pose) < 0.5:
-                                    self.on_waypoint =\
-                                        self.target_waypoint.graph_index
-                                elif self.last_known_waypoint_index is not \
-                                        None and self.dist(
-                                        self.position, self.graph.get_waypoint(
-                                        self.last_known_waypoint_index
-                                        ).location) < 0.5:
-                                    self.on_waypoint =\
-                                        self.last_known_waypoint_index
+                                        timedelta(seconds=duration))
                                 else:
-                                    self.on_lane = None  # update_off_grid()
-                                    self.on_waypoint = None
-                        duration =\
-                            self.api.navigation_remaining_duration(self.name)
-                        if self.path_index is not None:
-                            target_time = self.target_waypoint.time
-                            now = self.adapter.now()
-                            if target_time < now + timedelta(seconds=duration):
-                                self.next_arrival_estimator(
-                                    self.path_index,
-                                    timedelta(seconds=duration))
-                            else:
-                                self.next_arrival_estimator(
-                                    self.path_index, target_time - now)
+                                    self.next_arrival_estimator(
+                                        self.path_index, target_time - now)
             self.path_finished_callback()
             self.node.get_logger().info(
                 f"Robot {self.name} has successfully navigated along "

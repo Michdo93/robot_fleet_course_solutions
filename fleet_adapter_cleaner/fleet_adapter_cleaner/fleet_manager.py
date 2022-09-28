@@ -50,6 +50,10 @@ from pydantic import BaseModel
 
 # For docking charger station
 from barista_dock_charger_station.srv import DockChargerStation
+from barista_dock_charger_station.msg import FleetDockStatus
+
+from rclpy.qos import QoSProfile
+from rclpy.qos import QoSDurabilityPolicy
 
 import threading
 app = FastAPI()
@@ -182,6 +186,17 @@ class FleetManager(Node):
 
             self.docking_services_dict[robot_name] = self.dock_station_service_client
 
+        self.robot_is_docked_dict = {}
+        self.robot_is_docked_topic_name = self.fleet_name + "/docked_status"
+        qos_profile_dock_fleet_subscriber = QoSProfile(depth=1)
+        qos_profile_dock_fleet_subscriber.durability = QoSDurabilityPolicy.TRANSIENT_LOCAL
+
+        self.create_subscription(
+            FleetDockStatus,
+            self.robot_is_docked_topic_name,
+            self.robot_is_docked_cb,
+            qos_profile_dock_fleet_subscriber)
+
         assert(len(self.robots) > 0)
 
 
@@ -291,6 +306,19 @@ class FleetManager(Node):
             data['success'] = r1
             return data
 
+        # Is docked
+        @app.get('/open-rmf/rmf_demos_fm/robot_is_docked/',
+                 response_model=Response)
+        async def robot_is_docked(robot_name: str):
+            data = {'success': False, 'msg': ''}
+            if robot_name not in self.robots:
+                return data
+
+            robot_is_docked_result = self.get_robot_is_docked(robot_name)
+            data['success'] = robot_is_docked_result
+            return data
+        
+
         @app.post('/open-rmf/rmf_demos_fm/start_task/',
                   response_model=Response)
         async def start_process(robot_name: str, task: Request):
@@ -338,6 +366,22 @@ class FleetManager(Node):
         self.get_logger().info(f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
 
         return True, "WARNING:Service Called Without checking result"
+
+
+    def robot_is_docked_cb(self, msg):
+        """
+        bool[] fleet_dock_status_array
+        string[] fleet_names_array
+        """
+
+        self.robot_is_docked_dict = {msg.fleet_names_array[i]: msg.fleet_dock_status_array[i] for i in range(len(msg.fleet_names_array))}
+
+    def get_robot_is_docked(self, robot_name):
+
+        assert robot_name in self.robot_is_docked_dict, "The robot "+robot_name+", is NOT in this fleet"
+        return self.robot_is_docked_dict[robot_name]
+
+         
 
 
     def robot_state_cb(self, msg):
