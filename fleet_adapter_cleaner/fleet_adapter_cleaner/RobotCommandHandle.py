@@ -247,9 +247,6 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
 
                 
                 # State machine
-                # We mod this to check if the robot is docked
-                robot_is_docked = self.api.robot_is_docked(self.name)
-
                 self.node.get_logger().info("Robot State==["+str(self.state)+"]")
 
 
@@ -384,22 +381,25 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
 
     def dock_full_call(self, dummy=False):
         # # We check if we are docking into a charging station
+        # We check if we are already docked or not
+        
         
         if self.dock_name_waypoint_is_charger_end():
 
-            self.node.get_logger().error("YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY IN WAIT YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY")
-            self.node.get_logger().error("YYYYYYYYYYYYYYYYYYYYYYY DOCKING FUNCTION --- DOCK WAYPOINT INDEX="+str(self.docking_waypoint))
-
-            
+            robot_is_docked = self.api.robot_is_docked(self.name)
+            self.node.get_logger().error("YYYYYYYYYYYYYYYYYYYYYYY DOCKING FUNCTION --- robot_is_docked="+str(robot_is_docked))
 
             if dummy:
                 self.node.get_logger().error("XXXXXXXXXXXXX DUMY DOCK CALL XXXXXXXXXXXXXXXXXX ")
             else:
-                self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION >>>>>>>>>>>>>>>> ")
-                dock_success, dock_info = self.dock_charging_station()
-                # We reset the dock_name to avoid repeateing all the time the docking
-                self.dock_name_end = "NOTHING"
-                self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION DONE >>>>>>>>>>>>>>>> ")
+                if not robot_is_docked:
+                    self.node.get_logger().error(">>>>>>>>>### Robot NOT DOCKED, LETS DOCK! >>>>>>>>>>>>>>>> ")
+                    dock_success, dock_info = self.dock_charging_station()
+                    # We reset the dock_name to avoid repeateing all the time the docking
+                    self.dock_name_end = "NOTHING"
+                    self.node.get_logger().error(">>>>>>>>>### REAL DOCKING CHARGING STATION DONE >>>>>>>>>>>>>>>> ")
+                else:
+                    self.node.get_logger().error(">>>>>>>>>### ROBOT ALREADY DOCKED >>>>>>>>>>>>>>>> ")
 
 
             self.force_dock_position()
@@ -412,44 +412,9 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self.node.get_logger().error("----- IN FORCE DOCK POSITION ------")
         self.node.get_logger().error("----- "+str(self.remaining_waypoints)+" ------")
         
-        # # Assign the next waypoint
-        # self.target_waypoint = self.remaining_waypoints[0]
-        # self.path_index = self.remaining_waypoints[0].index
-        # # Move robot to next waypoint
-        # target_pose = self.target_waypoint.position
-        # [x, y] = target_pose[:2]
-        # theta = target_pose[2]
-        # speed_limit = self.get_speed_limit(self.target_waypoint)
-        # response = self.api.navigate(self.name,
-        #                             [x, y, theta],
-        #                             self.map_name,
-        #                             speed_limit)
-
-        # if response:
-        #     self.remaining_waypoints = self.remaining_waypoints[1:]
-        #     self.state = RobotState.MOVING
-        # else:
-        #     self.node.get_logger().info(
-        #         f"Robot {self.name} failed to navigate to "
-        #         f"[{x:.0f}, {y:.0f}, {theta:.0f}] coordinates. "
-        #         f"Retrying...")
-        #     self.sleep_for(0.1)
-
 
     def dock_charging_station(self):
 
-
-        # self.node.get_logger().info(f"Requesting robot {self.name} to charge at {self.dock_name}")
-
-        # # send the request
-        # request_obj = DockChargerStation.Request()
-        # # dock_mode = True ==> Dock
-        # request_obj.dock_mode = True
-
-        # self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking service...")
-        # self.node.future = self.dock_station_service_client.call_async(request_obj)
-        # # rclpy.spin_until_future_complete(self.node, self.node.future)
-        # self.node.get_logger().info(f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
         self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking API")
         succeeded = self.api.dock_in_charging_station(self.name)
         self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking API---DONE, RESULT="+str(succeeded))
