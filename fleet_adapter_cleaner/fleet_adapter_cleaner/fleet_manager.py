@@ -306,6 +306,18 @@ class FleetManager(Node):
             data['success'] = r1
             return data
 
+        # UnDocking System Call to API
+        @app.get('/open-rmf/rmf_demos_fm/undock_charging_station/',
+                 response_model=Response)
+        async def undock_charging_station(robot_name: str):
+            data = {'success': False, 'msg': ''}
+            if robot_name not in self.robots:
+                return data
+
+            r1, r2 = self.dock_charging_station(robot_name, False)
+            data['success'] = r1
+            return data
+
         # Is docked
         @app.get('/open-rmf/rmf_demos_fm/robot_is_docked/',
                  response_model=Response)
@@ -353,12 +365,12 @@ class FleetManager(Node):
             return data
 
 
-    def dock_charging_station(self, robot_name):
+    def dock_charging_station(self, robot_name, want_to_dock=True):
 
         # send the request
         request_obj = DockChargerStation.Request()
-        # dock_mode = True ==> Dock
-        request_obj.dock_mode = True
+        # dock_mode = True ==> Dock, False ==> Undock
+        request_obj.dock_mode = want_to_dock
 
         self.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking service...")
         robots_dock_service_client = self.docking_services_dict[robot_name]

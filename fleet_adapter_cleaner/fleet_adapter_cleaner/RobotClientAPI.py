@@ -161,6 +161,24 @@ class RobotAPI:
             print(f'Other error: {err}')
         return False
 
+    def undock_charging_station(self, robot_name: str):
+        ''' Command to tell the robot to undock
+            Return True if robot has successfully docked. Else False'''
+        url = self.prefix +\
+            f'/open-rmf/rmf_demos_fm/undock_charging_station?robot_name={robot_name}'
+        try:
+            response = requests.get(url, self.timeout)
+            response.raise_for_status()
+            if self.debug:
+                print(f'Response: {response.json()}')
+            return response.json()['success']
+        except HTTPError as http_err:
+            print(f'HTTP error: {http_err}')
+        except Exception as err:
+            print(f'Other error: {err}')
+        return False
+    
+
     # Ask the robot if its docked
     def robot_is_docked(self, robot_name: str):
         ''' Coomand to know if the robot is docked or not

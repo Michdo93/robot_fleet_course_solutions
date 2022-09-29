@@ -101,6 +101,8 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self.state = RobotState.IDLE
         self.dock_name = ""
         self.dock_name_end = "NOTHING_INIT"
+
+        self.sent_wait_on_spot_goal = False
         # TODO(YV): Remove self.adapter. This is only being used for time point
         # comparison with Plan::Waypoint::time
         self.adapter = adapter
@@ -252,6 +254,11 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
 
                 ##########################################
                 if self.state == RobotState.IDLE:
+
+                    if not self.sent_wait_on_spot_goal:
+                        self.unddock_full_call(dummy=False)
+
+
                     # Assign the next waypoint
                     self.target_waypoint = self.remaining_waypoints[0]
                     self.path_index = self.remaining_waypoints[0].index
@@ -273,6 +280,7 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     if response:
                         self.remaining_waypoints = self.remaining_waypoints[1:]
                         self.state = RobotState.MOVING
+                        self.sent_wait_on_spot_goal = False
                     else:
                         self.node.get_logger().info(
                             f"Robot {self.name} failed to navigate to "
@@ -288,7 +296,10 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                         if self.target_waypoint is not None:
                             waypoint_wait_time = self.target_waypoint.time
                             if (waypoint_wait_time < time_now):
+                                # Here we are forcing the IDLE state to make the wait on spot movement
+                                self.sent_wait_on_spot_goal = True
                                 self.state = RobotState.IDLE
+                                
                                 
                             else:
                                 self.node.get_logger().error("@@@@@@@@@@@@@@@ PATH INDEX IN WAIT STATE="+str(self.path_index))
@@ -402,16 +413,13 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     self.node.get_logger().error(">>>>>>>>>### ROBOT ALREADY DOCKED >>>>>>>>>>>>>>>> ")
 
 
-            self.force_dock_position()
+            self.node.get_logger().error("----- IN FORCE DOCK POSITION ------")
+            self.node.get_logger().error("----- "+str(self.remaining_waypoints)+" ------")
 
 
             self.node.get_logger().error("YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY END YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY")
+            
 
-    def force_dock_position(self):
-
-        self.node.get_logger().error("----- IN FORCE DOCK POSITION ------")
-        self.node.get_logger().error("----- "+str(self.remaining_waypoints)+" ------")
-        
 
     def dock_charging_station(self):
 
@@ -421,9 +429,36 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         
         return succeeded, None
 
+
+    def unddock_full_call(self, dummy=False):
+
+        robot_is_docked = self.api.robot_is_docked(self.name)
+        self.node.get_logger().error("YYYYYYYYYYYYYYYYYYYYYYY DOCKING FUNCTION --- robot_is_docked="+str(robot_is_docked))
+
+        if dummy:
+            self.node.get_logger().error("XXXXXXXXXXXXX DUMY DOCK CALL XXXXXXXXXXXXXXXXXX ")
+        else:
+            if robot_is_docked:
+                self.node.get_logger().error(">>>>>>>>>### Robot DOCKED, LETS UNDOCK! >>>>>>>>>>>>>>>> ")
+                dock_success, dock_info = self.undock_charging_station()
+                self.node.get_logger().error(">>>>>>>>>### REAL UNDOCKING CHARGING STATION DONE >>>>>>>>>>>>>>>> ")
+            else:
+                self.node.get_logger().error(">>>>>>>>>### ROBOT ALREADY UNDOCKED >>>>>>>>>>>>>>>> ")
+
+
+        self.node.get_logger().error("----- IN FORCE DOCK POSITION ------")
+        self.node.get_logger().error("----- "+str(self.remaining_waypoints)+" ------")
+
+
+        self.node.get_logger().error("YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY END YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY")
+
+
     def undock_charging_station(self):
-        # TODO: Its not implemented yet
-        self.docking_waypoint = 0
+        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking API")
+        succeeded = self.api.undock_charging_station(self.name)
+        self.node.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking API---DONE, RESULT="+str(succeeded))
+        
+        return succeeded, None
 
     def dock(
             self,
