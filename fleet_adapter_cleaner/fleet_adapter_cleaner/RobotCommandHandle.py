@@ -102,6 +102,13 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self.dock_name = ""
         self.dock_name_end = "NOTHING_INIT"
 
+        dock_pose_x = 8.477888
+        dock_pose_y = -7.602290
+        dock_pose_yaw = 2.614763
+        self.docked_pose = [dock_pose_x,dock_pose_y,dock_pose_yaw]
+        # Its the pose that we will send first when we start rmf.
+        self.init_docked_pose = [None, None, None]
+
         self.sent_wait_on_spot_goal = False
         # TODO(YV): Remove self.adapter. This is only being used for time point
         # comparison with Plan::Waypoint::time
@@ -136,9 +143,13 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self._dock_thread = None
         self._quit_dock_event = threading.Event()
 
+        # self.node.get_logger().info(
+        #     f"The robot is starting at: [{self.position[0]:.2f}, "
+        #     f"{self.position[1]:.2f}, {self.position[2]:.2f}]")
+
         self.node.get_logger().info(
-            f"The robot is starting at: [{self.position[0]:.2f}, "
-            f"{self.position[1]:.2f}, {self.position[2]:.2f}]")
+            f"ALL DECIMALS The robot is starting at: [{self.position[0]}, "
+            f"{self.position[1]:.2f}, {self.position[2]}]")
 
         # Update tracking variables
         if start.lane is not None:  # If the robot is on a lane
@@ -262,10 +273,37 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     # Assign the next waypoint
                     self.target_waypoint = self.remaining_waypoints[0]
                     self.path_index = self.remaining_waypoints[0].index
-                    # Move robot to next waypoint
-                    target_pose = self.target_waypoint.position
+
+                    robot_is_docked = self.api.robot_is_docked(self.name)
+
+                    assert self.init_docked_pose is not None, "Error , the init docking pose wasn't"
+
+                    if robot_is_docked:
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+
+                        # target_pose = self.docked_pose
+                        target_pose = self.init_docked_pose
+                        self.node.get_logger().info(str(target_pose))
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                        self.node.get_logger().info("__________________________________________________")
+                    else:
+                        # Move robot to next waypoint
+                        target_pose = self.target_waypoint.position
+
                     [x, y] = target_pose[:2]
                     theta = target_pose[2]
+
                     speed_limit = self.get_speed_limit(self.target_waypoint)
                     response = self.api.navigate(self.name,
                                                 [x, y, theta],
@@ -276,6 +314,8 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     for wp in self.remaining_waypoints:                        
                         target_pose = wp.position
                         self.node.get_logger().error("----- "+str(target_pose)+" ------")
+                        if self.init_docked_pose[0] is None:
+                            self.init_docked_pose = target_pose
 
                     if response:
                         self.remaining_waypoints = self.remaining_waypoints[1:]
@@ -600,7 +640,13 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                 self.docking_finished_callback()
                 self.dock_name_end = CHARGING_STATION_HEADER
                 self.node.get_logger().error(f">>>>>>>>> CLEANER FLEET ADAPTER >>>>>>>>>>>>>>>>  Robot {self.name} has completed"
-                                            " docking")            
+                                            " docking")
+                self.node.get_logger().error(f">>>>>>>>> FINAL WAYPOINT OF DOCKING SYSTEM ======================>"+str(self.on_waypoint)) 
+
+                for wp in self.remaining_waypoints:                        
+                    target_pose = wp.position
+                    target_index = wp.index
+                    self.node.get_logger().error("----- "+str(target_pose)+" ------ INDEX="+str(target_index))
             
         self._dock_thread = threading.Thread(target=_dock)
         self._dock_thread.start()

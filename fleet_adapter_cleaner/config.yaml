@@ -52,7 +52,8 @@ robots:
       start:
         map_name: "L1"
         waypoint: "mule_charging_station"
-        orientation: 0.0 # radians
+        orientation: 2.614763
       charger:
         waypoint: "mule_charging_station"
+        orientation: 2.614763 # radians
 

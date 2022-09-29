@@ -221,11 +221,27 @@ def initialize_fleet(config_yaml, nav_graph_path, node, use_sim_time):
                     rmf_config = robots_config['rmf_config']
                     robot_config = robots_config['robot_config']
                     initial_waypoint = rmf_config['start']['waypoint']
-                    if 'position' in data['data']:
-                        initial_orientation = data['data']['position']['yaw']
+
+                    # data contains the current dadat of teh robot in teh instance of start
+                    # rmf_config ocntains the configuration data in the config.yaml
+                    if 'orientation' in rmf_config['start']:
+                        node.get_logger().error("Found start-orientation in ")
+                        initial_orientation = rmf_config['start']['orientation']
                     else:
-                        initial_orientation = \
-                            rmf_config['start']['orientation']
+                        node.get_logger().error("Getting Current Init data because Start not found in teh config.yaml file")
+                        initial_orientation = data['data']['position']['yaw']
+
+
+
+                    node.get_logger().error("########################################")
+                    node.get_logger().error("########################################")
+                    node.get_logger().error("############## initial_waypoint #################="+str(initial_waypoint)+"]")
+                    node.get_logger().error("############## initial_orientation #################="+str(initial_orientation)+"]")
+                    node.get_logger().error("############## rmf_config #################="+str(str(rmf_config))+"]")
+                    node.get_logger().error("############## data #################="+str(str(data))+"]")
+                    
+                    node.get_logger().error("########################################")
+                    node.get_logger().error("########################################")
 
                     starts = []
                     time_now = adapter.now()
