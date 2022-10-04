@@ -4,7 +4,7 @@
     <arg name="number_of_robots" default="3"/>
     <arg name="slot_car_version" default="yes"/>
 
-    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_world_slotcar_ready.launch.py"/>
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_world_slotcar_ready_charging_stations.launch.py"/>
     <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/multi_barista.launch.py">
          <arg name="number_of_robots" value="$(var number_of_robots)"/>
           <arg name="slot_car_version" value="$(var slot_car_version)"/>
