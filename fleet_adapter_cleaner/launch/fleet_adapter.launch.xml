@@ -8,8 +8,11 @@
   <arg name="server_uri" default="" description="The URI of the api server to transmit state and task information."/>
   <arg name="output" default="screen"/>
 
+  <arg name="fleet_name" default="cleaner"/>
+  <arg name="fleet_robots_number" default="1"/>
+
   <!-- Fleet manager -->
-  <node pkg="fleet_adapter_template_pkg"
+  <node pkg="fleet_adapter_cleaner"
         exec="fleet_manager"
         args="--config_file $(var config_file) --nav_graph $(var nav_graph_file)"
         output="both">
@@ -17,9 +20,15 @@
     <param name="use_sim_time" value="$(var use_sim_time)"/>
   </node>
 
+    <!-- Is docked Fleet Publisher -->
+    <include file="$(find-pkg-share barista_dock_charger_station)/launch/start_fleet_robots_are_docked.launch.xml">
+      <arg name="fleet_name" value="$(var fleet_name)"/>
+      <arg name="fleet_robots_number" value="$(var fleet_robots_number)"/>
+    </include>
+
   <!-- Fleet adapter -->
   <group if="$(var use_sim_time)">
-    <node pkg="fleet_adapter_template_pkg"
+    <node pkg="fleet_adapter_cleaner"
           exec="fleet_adapter"
           args="--config_file $(var config_file) --nav_graph $(var nav_graph_file) --use_sim_time"
           output="both">
@@ -30,7 +39,7 @@
   </group>
 
   <group unless="$(var use_sim_time)">
-    <node pkg="fleet_adapter_template_pkg"
+    <node pkg="fleet_adapter_cleaner"
           exec="fleet_adapter"
           args="--config_file $(var config_file) --nav_graph $(var nav_graph_file)"
           output="both">
