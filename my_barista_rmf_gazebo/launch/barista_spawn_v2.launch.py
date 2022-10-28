@@ -53,8 +53,7 @@ def launch_setup(context, *args, **kwargs):
         arguments=['-entity',
                    entity_name,
                    '-x', x_spawn, '-y', y_spawn,
-                   '-topic', 'robot_description',
-                   '-timeout', '120.0'
+                   '-topic', 'robot_description'
                    ]
     )
 

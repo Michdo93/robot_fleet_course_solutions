@@ -4,7 +4,7 @@
   <name>fleet_adapter_cleaner</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="duckfrost@gmail.com">user</maintainer>
+  <maintainer email="user@todo.todo">user</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rmf_fleet_adapter_python</depend>

@@ -43,18 +43,18 @@ def launch_setup(context, *args, **kwargs):
         'number_of_robots').perform(context))
 
     launch_file_dir = os.path.join(
-        get_package_share_directory('barista_ros2_ff'), 'launch')
+        get_package_share_directory('barista_description'), 'launch')
 
     # Names and poses of the robots
     robots = gen_robot_list(number_of_robots)
 
-    # We create the list of spawn robots commands
+    # Create the list of spawn robots commands
     spawn_robots_cmds = []
     for robot in robots:
         spawn_robots_cmds.append(
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(os.path.join(
-                    launch_file_dir, 'barista_spawn_v2.launch.py')),
+                    launch_file_dir, 'spawn.launch.py')),
                 launch_arguments={
                     'x_spawn': TextSubstitution(text=str(robot['x_pose'])),
                     'y_spawn': TextSubstitution(text=str(robot['y_pose'])),

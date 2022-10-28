@@ -161,7 +161,7 @@ def initialize_fleet(config_yaml, nav_graph_path, node, use_sim_time):
     fleet_handle.add_performable_action("teleop", _consider)
 
     def _updater_inserter(cmd_handle, update_handle):
-        """Insert a RobotUpdateHandle."""
+        """Insert a RobotUpdatheandle."""
         cmd_handle.update_handle = update_handle
 
         def _action_executor(category: str,
@@ -222,14 +222,14 @@ def initialize_fleet(config_yaml, nav_graph_path, node, use_sim_time):
                     robot_config = robots_config['robot_config']
                     initial_waypoint = rmf_config['start']['waypoint']
 
-                    # data contains the current dadat of teh robot in teh instance of start
+                    # data contains the current dadat of the robot in the instance of start
                     # rmf_config ocntains the configuration data in the config.yaml
                     if 'orientation' in rmf_config['start']:
                         node.get_logger().error("Found start-orientation in ")
                         initial_orientation = rmf_config['start']['orientation']
                     else:
                         node.get_logger().error(
-                            "Getting Current Init data because Start not found in teh config.yaml file")
+                            "Getting Current Init data because Start not found in the config.yaml file")
                         initial_orientation = data['data']['position']['yaw']
 
                     node.get_logger().error("########################################")

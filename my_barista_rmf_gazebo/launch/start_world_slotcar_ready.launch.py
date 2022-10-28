@@ -13,13 +13,14 @@ from ament_index_python.packages import get_package_prefix
 def generate_launch_description():
 
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
-    my_barista_rmf_gazebo_path = get_package_share_directory('my_barista_rmf_gazebo')
+    my_barista_rmf_gazebo_path = get_package_share_directory(
+        'my_barista_rmf_gazebo')
 
-    # Where the dummy barsita description models of the robots are
+    # Where the dummy barista description models of the robots are
     description_package_name = "dummy_barista_description"
     install_dir = get_package_prefix(description_package_name)
 
-    # Add to path the models for Ingestors and Digestors
+    # Add to the path the models for Ingestors and Digestors
     extra_models_package = "my_barista_rmf_gazebo"
     extra_models_package_path = get_package_share_directory(
         extra_models_package)
@@ -30,7 +31,7 @@ def generate_launch_description():
     gazebo_plugins_name_path_install_dir = get_package_prefix(
         gazebo_plugins_name)
 
-    # The slotcar plugin is inside here
+    # The slot car plugin is inside here
     plugin_pkg = "rmf_robot_sim_gz_classic_plugins"
     plugin_dir = get_package_prefix(plugin_pkg)
 
@@ -67,7 +68,7 @@ def generate_launch_description():
             description='SDF world file'),
         DeclareLaunchArgument(
             'verbose', default_value='true',
-            description='Set "true" to increase messages written to terminal.'
+            description='Set "true" to increase messages written to the terminal.'
         ),
         gazebo
     ])

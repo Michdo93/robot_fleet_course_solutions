@@ -23,4 +23,3 @@ cleaner:
             [10.6786, -11.5309, 0.0],
             [9.4754, -11.5309, 0.0]]
     finish_waypoint: "cleaning_zone_1"
-

@@ -12,11 +12,11 @@ find_package(gazebo_ros REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
-  # the following line skips the linter which checks for copyrights
-  # uncomment the line when a copyright and license is not present in all source files
+  # the following line skips the linter, which checks for copyrights
+  # uncomment the line when copyright and license are not present in all source files
   #set(ament_cmake_copyright_FOUND TRUE)
-  # the following line skips cpplint (only works in a git repo)
-  # uncomment the line when this package is not in a git repo
+  # the following line skips cpplint (only works in a Git repo)
+  # uncomment the line when this package is not in a Git repo
   #set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
@@ -52,7 +52,7 @@ foreach(path ${traffic_editor_paths})
   # Generate Gz world and download Models
   ##############################################################################
 
-  message(NOTICE "BUILDING WORLDFILE WITH COMMAND: ros2 run rmf_building_map_tools building_map_generator gazebo ${map_path} ${output_world_path} ${output_model_dir}")
+  message(NOTICE "BUILDING WORLD FILE WITH COMMAND: ros2 run rmf_building_map_tools building_map_generator gazebo ${map_path} ${output_world_path} ${output_model_dir}")
   message(NOTICE "....Downloading Models and Building to ${output_model_dir}")
   add_custom_command(
     OUTPUT ${output_world_path}
@@ -68,7 +68,7 @@ foreach(path ${traffic_editor_paths})
   message(NOTICE "....Downloading and Building Models to ${output_model_dir} >>>>> DONE")
 
 
-  message(NOTICE "....BUILDING WORLDFILE...DONE")
+  message(NOTICE "....BUILDING WORLD FILE...DONE")
 
   ##############################################################################
   # Generate the nav graphs
@@ -109,7 +109,7 @@ install(DIRECTORY
 )
 
 install(PROGRAMS
-  scripts/dispatch_patrol.py
   scripts/battery_state_sim_barista_v2.py
+  scripts/dispatch_patrol.py
   DESTINATION lib/${PROJECT_NAME}
 )

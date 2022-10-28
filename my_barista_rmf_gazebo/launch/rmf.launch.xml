@@ -13,7 +13,7 @@
     <arg name="dashboard_config_file" value="$(find-pkg-share my_barista_rmf_gazebo)/dashboard_config/$(var map_name)/dashboard_config.json"/>
   </include>
 
-  <!-- Barista fleet adapter, and robot state aggregator. These should comunicate with the barista fleet server of FF -->
+  <!-- Barista fleet adapter, and robot state aggregator. These should communicate with the barista fleet server of FF -->
   <group>
     <let name="fleet_name" value="barista"/>
     <include file="$(find-pkg-share my_barista_rmf_gazebo)/adapter_config/barista_adapter.launch.xml">

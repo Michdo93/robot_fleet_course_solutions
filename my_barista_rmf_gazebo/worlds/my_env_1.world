@@ -16,7 +16,7 @@
 
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose frame=''>0.319654 -0.235002 9.29441 0 1.5138 0.009599</pose>
+        <pose>9.0448 -9.54739 9.78712 0 1.5138 0.009599</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>
@@ -48,11 +48,10 @@
       <include>
         <uri>model://turtlebot_env</uri>
       </include>
-      <pose>10.084251 -9.339186 -0.047784 0 0 0</pose>
+      <pose>10.084251 -9.339186 0 0 0 0</pose>
     </model>
 
-
-   
+    
     <light name='user_point_light_2' type='point'>
       <pose frame=''>9.5 -9.0 4.0 0 0 0</pose>
       <diffuse>0.2 0.2 0.2 1</diffuse>
@@ -66,14 +65,6 @@
       <cast_shadows>0</cast_shadows>
       <direction>0 0 -1</direction>
     </light>
-
-
-    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
-      <ros>
-        <namespace>/gazebo</namespace>
-      </ros>
-      <update_rate>5.0</update_rate>
-    </plugin>
 
 
   </world>

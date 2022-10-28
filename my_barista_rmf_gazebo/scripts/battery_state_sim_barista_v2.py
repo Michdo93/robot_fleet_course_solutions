@@ -12,8 +12,8 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 """
 # Constants are chosen to match the enums in the linux kernel
 # defined in include/linux/power_supply.h as of version 3.7
-# The one difference is for style reasons the constants are
-# all uppercase not mixed case.
+# The one difference is for style reasons. The constants are
+# all uppercase, not the mixed case.
 
 # Power supply status constants
 uint8 POWER_SUPPLY_STATUS_UNKNOWN = 0
@@ -45,24 +45,24 @@ uint8 POWER_SUPPLY_TECHNOLOGY_LIMN = 6
 std_msgs/Header  header
 	builtin_interfaces/Time stamp
 		int32 sec
-		uint32 nanosec
+		uint32 nano sec
 	string frame_id
-float32 voltage          # Voltage in Volts (Mandatory)
+float32 voltage          # Voltage in volts (Mandatory)
 float32 temperature      # Temperature in Degrees Celsius (If unmeasured NaN)
 float32 current          # Negative when discharging (A)  (If unmeasured NaN)
 float32 charge           # Current charge in Ah  (If unmeasured NaN)
 float32 capacity         # Capacity in Ah (last full capacity)  (If unmeasured NaN)
 float32 design_capacity  # Capacity in Ah (design capacity)  (If unmeasured NaN)
 float32 percentage       # Charge percentage on 0 to 1 range  (If unmeasured NaN)
-uint8   power_supply_status     # The charging status as reported. Values defined above
+uint8   power_supply_status     # The charging status is as reported. Values defined above
 uint8   power_supply_health     # The battery health metric. Values defined above
 uint8   power_supply_technology # The battery chemistry. Values defined above
 bool    present          # True if the battery is present
 
 float32[] cell_voltage   # An array of individual cell voltages for each cell in the pack
-                         # If individual voltages unknown but number of cells known set each to NaN
+                         # If individual voltages are unknown, but the number of cells is known, set each to NaN
 float32[] cell_temperature # An array of individual cell temperatures for each cell in the pack
-                           # If individual temperatures unknown but number of cells known set each to NaN
+                           # If individual temperatures are unknown, but the number of cells is known, set each to NaN
 string location          # The location into which the battery is inserted. (slot number or plug)
 string serial_number     # The best approximation of the battery serial number
 
@@ -110,7 +110,7 @@ class BatterySim(Node):
 
     def bat_state_listener_callback(self, msg):
         self.get_logger().info('I received as Charging State: "%s"' % str(msg))
-        # We check its vallid:
+        # Check that it is valid:
         if msg.data == "DISCHARGING" or msg.data == "CHARGING":
             self._battery_charge_state = msg.data
             self._nominal_current = self.original_nominal_current
@@ -144,9 +144,9 @@ class BatterySim(Node):
 
     def init_battery_values(self):
         """
-        We initialise the battery values fresh.
+        Initialize the battery values afresh.
         """
-        # We start discharging
+        # Start discharging
         self._battery_charge_state = "DISCHARGING"
 
         self.battery_msg.header.stamp = self.get_clock().now().to_msg()
@@ -154,7 +154,7 @@ class BatterySim(Node):
 
         self.battery_msg.voltage = random.uniform(5.0, 10.0)
         self.battery_msg.temperature = random.uniform(25.0, 26.0)
-        # We are discharging all the time in V1
+        # You are discharging all the time in V1
 
         if self._battery_charge_state == "CHARGING":
             self.battery_msg.current = 1.0*self._nominal_current
@@ -194,11 +194,11 @@ class BatterySim(Node):
 
     def update_pub_battery_values(self, delta_time=0.1):
         """
-        In this first version, the battery levels are updated by time and never recharge.
+        The battery levels are updated over time and never recharged in this first version.
         """
 
         self.battery_msg.header.stamp = self.get_clock().now().to_msg()
-        # We simulate that they vary
+        # Simulate that they vary
         self.battery_msg.voltage = random.uniform(5.0, 10.0)
         self.battery_msg.temperature = random.uniform(25.0, 26.0)
         # Status
@@ -206,7 +206,7 @@ class BatterySim(Node):
             self.battery_msg.voltage]*self.num_of_sim_cells
         self.battery_msg.cell_temperature = [
             self.battery_msg.temperature]*self.num_of_sim_cells
-        # We are discharging all the time in V1
+        # You are discharging all the time in V1
 
         if self._battery_charge_state == "CHARGING":
             self.battery_msg.current = 1.0*self._nominal_current
@@ -218,7 +218,7 @@ class BatterySim(Node):
         capacity_delta = self.battery_msg.current * delta_time
         self.battery_msg.charge += capacity_delta
 
-        # We sure we dont exceed limits in charge
+        # You ensure that you do not exceed limits in charge
         if self.battery_msg.charge >= self._max_charge:
             self.battery_msg.charge = self._max_charge
             self.battery_msg.power_supply_status = self.battery_msg.POWER_SUPPLY_STATUS_FULL

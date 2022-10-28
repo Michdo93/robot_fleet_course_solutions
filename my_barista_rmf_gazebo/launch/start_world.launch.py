@@ -14,7 +14,7 @@ def generate_launch_description():
 
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
 
-    # Add to path the models for Ingestors and Digestors
+    # Add to the path the models for Ingestors and Digestors
     extra_models_package = "my_barista_rmf_gazebo"
     extra_models_package_path = get_package_share_directory(
         extra_models_package)
@@ -55,7 +55,7 @@ def generate_launch_description():
             description='SDF world file'),
         DeclareLaunchArgument(
             'verbose', default_value='true',
-            description='Set "true" to increase messages written to terminal.'
+            description='Set "true" to increase messages written to the terminal.'
         ),
         gazebo
     ])

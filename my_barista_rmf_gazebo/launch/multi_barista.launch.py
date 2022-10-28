@@ -14,7 +14,7 @@ from launch.actions import OpaqueFunction
 def gen_robot_list(num_r):
 
     robots = []
-    pose_1 = [8.185514, -9.776036]
+    pose_1 = [7.709494, -9.752420]
     pose_2 = [8.590692, -8.685888]
     pose_3 = [9.556409, -7.642379]
 
@@ -50,7 +50,7 @@ def launch_setup(context, *args, **kwargs):
     # Names and poses of the robots
     robots = gen_robot_list(number_of_robots)
 
-    # We create the list of spawn robots commands
+    # Create the list of spawn robot commands
     spawn_robots_cmds = []
     for robot in robots:
         spawn_robots_cmds.append(

@@ -9,9 +9,9 @@
     "Delivery": {
       "option": {
         "portable_cup_2": {
-          "pickup_place_name": "spot_1",
+          "pickup_place_name": "spot_10_H",
           "pickup_dispenser": "bartender_dispenser_1",
-          "dropoff_place_name": "spot_2",
+          "dropoff_place_name": "spot_13_H",
           "dropoff_ingestor": "table_ingestor_1"
         }
       }

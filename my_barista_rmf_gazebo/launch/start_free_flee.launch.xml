@@ -4,10 +4,10 @@
   <!-- Start FF Server -->
   <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/ff_server_barista_fleet.launch.xml"/>
 
-  <!-- We start the clienst for each barista-->
+  <!-- Start the clients for each barista-->
   <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_multiple_ff_clients.launch.xml"/>
 
-  <!-- launch the battery simulator -->
+  <!-- Launch the battery simulator -->
   <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_multiple_sim_battery.launch.xml"/>
 
 

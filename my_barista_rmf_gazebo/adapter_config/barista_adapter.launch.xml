@@ -34,16 +34,16 @@
       <!-- Whether to use sim time -->
       <arg name="use_sim_time" value="$(var use_sim_time)"/>
 
-      <!-- How long it can be delayed before we give up and start over -->
+      <!-- How long it can be delayed before you give up and start over -->
       <arg name="delay_threshold" value="15.0"/>
 
-      <!-- Don't make the barista wait long to retry -->
+      <!-- Do not make the barista wait long to retry -->
       <arg name="retry_wait" value="10.0"/>
 
       <!-- Give everything time to discover -->
       <arg name="discovery_timeout" value="60.0"/>
 
-      <!-- Can the robot drive backwards -->
+      <!-- Can the robot drive backward -->
       <!-- <arg name="reversible" value="true"/> -->
       <arg name="reversible" value="false"/>
 
