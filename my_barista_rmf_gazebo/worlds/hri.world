@@ -52,14 +52,6 @@
     </model>
 
 
-    <!-- <model name="bartender_dispenser_1">
-      <static>1</static>
-      <include>
-        <uri>model://bartender_dispenser</uri>
-      </include>
-      <pose>9.000498 -10.419336 0 0 0 0</pose>
-    </model> -->
-
     <model name="manual_dispenser_0">
       <static>1</static>
       <include>

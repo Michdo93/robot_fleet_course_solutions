@@ -1,0 +1,16 @@
+<?xml version='1.0' ?>
+<launch>
+
+    <arg name="number_of_robots" default="1"/>
+    <arg name="slot_car_version" default="yes"/>
+
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_world_slotcar_hri_all_manual.launch.py"/>
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/multi_barista.launch.py">
+         <arg name="number_of_robots" value="$(var number_of_robots)"/>
+          <arg name="slot_car_version" value="$(var slot_car_version)"/>
+    </include>
+
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/slotcar_bat_system_one.launch.xml"/>
+
+
+</launch>
