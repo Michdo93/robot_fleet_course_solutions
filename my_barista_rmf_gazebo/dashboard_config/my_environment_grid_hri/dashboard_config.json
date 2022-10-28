@@ -8,7 +8,7 @@
   "task": {
     "Delivery": {
       "option": {
-        "portable_cup_2": {
+        "happy_mug": {
           "pickup_place_name": "spot_10_H",
           "pickup_dispenser": "manual_dispenser_0",
           "dropoff_place_name": "spot_13_H",
