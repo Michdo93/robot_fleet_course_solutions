@@ -66,7 +66,7 @@ class TaskRequester(Node):
             reliability=Reliability.RELIABLE,
             durability=Durability.TRANSIENT_LOCAL)
         self.pub = self.create_publisher(
-            ApiRequest, 'task_api_requests', transient_qos
+          ApiRequest, 'task_api_requests', transient_qos
         )
 
         # enable ros sim time

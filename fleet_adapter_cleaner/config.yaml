@@ -9,8 +9,8 @@ rmf_fleet:
     user: "some_user"
     password: "some_password"
   limits:
-    linear: [0.7, 0.5] # velocity, acceleration
-    angular: [0.4, 1.0] # velocity, acceleration
+    linear: [1.0, 1.0] # velocity, acceleration
+    angular: [0.8, 1.5] # velocity, acceleration
   profile: # Robot profile is modelled as a circle
     footprint: 0.1775685 # radius in m
     vicinity: 0.19532535 # radius in m

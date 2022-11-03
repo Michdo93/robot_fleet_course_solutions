@@ -175,15 +175,14 @@ class FleetManager(Node):
 
         self.docking_services_dict = {}
         for robot_name, robot_config in self.config["robots"].items():
+            
 
             # We create a service client for each robot
             self.dock_charging_station_server_name = robot_name + "/dock_charger_station"
-            self.dock_station_service_client = self.create_client(
-                DockChargerStation, self.dock_charging_station_server_name)
+            self.dock_station_service_client = self.create_client(DockChargerStation, self.dock_charging_station_server_name)
             while not self.dock_station_service_client.wait_for_service(timeout_sec=1.0):
                 # if it is not available, a message is displayed
-                self.get_logger().info(">>>>>>>>>> Service " +
-                                       self.dock_charging_station_server_name+" not available, waiting again...")
+                self.get_logger().info(">>>>>>>>>> Service "+self.dock_charging_station_server_name+" not available, waiting again...")
 
             self.docking_services_dict[robot_name] = self.dock_station_service_client
 
@@ -199,6 +198,9 @@ class FleetManager(Node):
             qos_profile_dock_fleet_subscriber)
 
         assert(len(self.robots) > 0)
+
+
+
 
         @app.get('/open-rmf/rmf_demos_fm/status/',
                  response_model=Response)
@@ -327,6 +329,7 @@ class FleetManager(Node):
             robot_is_docked_result = self.get_robot_is_docked(robot_name)
             data['success'] = robot_is_docked_result
             return data
+        
 
         @app.post('/open-rmf/rmf_demos_fm/start_task/',
                   response_model=Response)
@@ -361,6 +364,7 @@ class FleetManager(Node):
             data['success'] = True
             return data
 
+
     def dock_charging_station(self, robot_name, want_to_dock=True):
 
         # send the request
@@ -371,10 +375,10 @@ class FleetManager(Node):
         self.get_logger().info(f">>>>>>>>>>>>>>>>< Calling the Docking service...")
         robots_dock_service_client = self.docking_services_dict[robot_name]
         robots_dock_service_client.call_async(request_obj)
-        self.get_logger().info(
-            f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
+        self.get_logger().info(f">>>>>>>>>>>>>>>>< NO FUTURE Calling the Docking service...DONE spining and complete")
 
         return True, "WARNING:Service Called Without checking result"
+
 
     def robot_is_docked_cb(self, msg):
         """
@@ -382,14 +386,15 @@ class FleetManager(Node):
         string[] fleet_names_array
         """
 
-        self.robot_is_docked_dict = {
-            msg.fleet_names_array[i]: msg.fleet_dock_status_array[i] for i in range(len(msg.fleet_names_array))}
+        self.robot_is_docked_dict = {msg.fleet_names_array[i]: msg.fleet_dock_status_array[i] for i in range(len(msg.fleet_names_array))}
 
     def get_robot_is_docked(self, robot_name):
 
-        assert robot_name in self.robot_is_docked_dict, "The robot " + \
-            robot_name+", is NOT in this fleet"
+        assert robot_name in self.robot_is_docked_dict, "The robot "+robot_name+", is NOT in this fleet"
         return self.robot_is_docked_dict[robot_name]
+
+         
+
 
     def robot_state_cb(self, msg):
         if (msg.name in self.robots):
