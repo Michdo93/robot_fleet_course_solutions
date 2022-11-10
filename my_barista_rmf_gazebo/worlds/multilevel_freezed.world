@@ -10,7 +10,7 @@
     </include>
     <gui>
       <camera name="gui_camera">
-        <pose>2.611583719681499 -21.889197160861393 10 0 0.6 1.57</pose>
+        <pose>2.611106322160179 -21.88067424172283 10 0 0.6 1.57</pose>
       </camera>
       <plugin name="toggle_charging" filename="libtoggle_charging.so" />
       <plugin name="toggle_floors" filename="libtoggle_floors.so">
@@ -23,14 +23,43 @@
         </floor>
       </plugin>
     </gui>
+
+
+    <model name="human_worker_1">
+      <static>1</static>
+      <include>
+        <uri>model://human_worker</uri>
+      </include>
+      <pose>9.000498 -10.112605 0 0 0 0</pose>
+    </model>
+
+
+    <model name="customer_1">
+      <static>1</static>
+      <include>
+        <uri>model://customer</uri>
+      </include>
+      <pose>11.201511 -10.434817 0 0 0 0</pose>
+    </model>
+
+    <model name="customer_2">
+      <static>1</static>
+      <include>
+        <uri>model://customer</uri>
+      </include>
+      <pose>10.201511 -10.434817 0 0 0 0</pose>
+    </model>
+
+
+
     <model name="door1">
-      <pose>5.111583719681499 -2.889933206157801 0.0 0 0 -1.5675967003744902</pose>
+      <pose>5.110882837783333 -2.877829604868979 0.0 0 0 1.565694700945359</pose>
       <link name="right">
-        <pose>0 0 1.11 0 0 0</pose>
+        <pose>0.2563212921208765 0 0.11 0 0 0</pose>
         <visual name="right_visual">
           <geometry>
             <box>
-              <size>1.002582537351748 0.03 2.2</size>
+              <size>0.502642584241753 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -41,7 +70,7 @@
         <collision name="right_collision">
           <geometry>
             <box>
-              <size>1.002582537351748 0.03 2.2</size>
+              <size>0.502642584241753 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -53,31 +82,77 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>24.354882267511126</iyy>
-            <izz>4.191965600844456</izz>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>1.2193731978884492</iyy>
+            <izz>1.0564565312217824</izz>
           </inertia>
         </inertial>
       </link>
-      <joint name="right_joint" type="revolute">
+      <joint name="right_joint" type="prismatic">
         <parent>world</parent>
         <child>right</child>
         <axis>
-          <xyz>0 0 -1</xyz>
+          <xyz>1 0 0</xyz>
           <limit>
-            <lower>0</lower>
-            <upper>1.57</upper>
+            <lower>0.0</lower>
+            <upper>0.512642584241753</upper>
+            <effort>500.0</effort>
           </limit>
         </axis>
-        <pose>0.506291268675874 0 0 0 0 0</pose>
+      </joint>
+      <link name="left">
+        <pose>-0.2563212921208765 0 0.11 0 0 0</pose>
+        <visual name="left_visual">
+          <geometry>
+            <box>
+              <size>0.502642584241753 0.03 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.25 0 0.6</ambient>
+            <diffuse>0.5 0.25 0 0.6</diffuse>
+          </material>
+        </visual>
+        <collision name="left_collision">
+          <geometry>
+            <box>
+              <size>0.502642584241753 0.03 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <collide_bitmask>0x02</collide_bitmask>
+            </contact>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>50.0</mass>
+          <inertia>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>1.2193731978884492</iyy>
+            <izz>1.0564565312217824</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="left_joint" type="prismatic">
+        <parent>world</parent>
+        <child>left</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-0.512642584241753</lower>
+            <upper>0.0</upper>
+            <effort>500.0</effort>
+          </limit>
+        </axis>
       </joint>
       <plugin name="door1" filename="libdoor.so">
-        <v_max_door>0.5</v_max_door>
-        <a_max_door>0.3</a_max_door>
-        <a_nom_door>0.15</a_nom_door>
-        <dx_min_door>0.01</dx_min_door>
-        <f_max_door>500.0</f_max_door>
-        <door name="door1" type="SwingDoor" left_joint_name="empty_joint" right_joint_name="right_joint" />
+        <v_max_door>0.2</v_max_door>
+        <a_max_door>0.2</a_max_door>
+        <a_nom_door>0.08</a_nom_door>
+        <dx_min_door>0.001</dx_min_door>
+        <f_max_door>100.0</f_max_door>
+        <door name="door1" type="DoubleSlidingDoor" left_joint_name="left_joint" right_joint_name="right_joint" />
       </plugin>
     </model>
     <include>
@@ -91,13 +166,13 @@
       <pose>0 0 -4.0 0 0 0</pose>
     </include>
     <model name="ShaftDoor_starbots_lift_B1_main_lift_door">
-      <pose>7.069386386951662 -2.9374185359584013 0.0 0 0 1.57</pose>
+      <pose>7.044833732944682 -2.8768239251731735 0.0 0 0 1.5762</pose>
       <link name="right_door">
-        <pose>0.375 0 1.25 0 0 0</pose>
+        <pose>0.25 0 1.25 0 0 0</pose>
         <visual name="right_door_visual">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <material>
@@ -110,7 +185,7 @@
         <collision name="right_door_collision">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <surface>
@@ -127,16 +202,16 @@
           <xyz>1 0 0</xyz>
           <limit>
             <lower>0</lower>
-            <upper>0.75</upper>
+            <upper>0.5</upper>
           </limit>
         </axis>
       </joint>
       <link name="left_door">
-        <pose>-0.375 0 1.25 0 0 0</pose>
+        <pose>-0.25 0 1.25 0 0 0</pose>
         <visual name="left_door_visual">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <material>
@@ -149,7 +224,7 @@
         <collision name="left_door_collision">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <surface>
@@ -165,7 +240,7 @@
         <axis>
           <xyz>1 0 0</xyz>
           <limit>
-            <lower>-0.75</lower>
+            <lower>-0.5</lower>
             <upper>0</upper>
           </limit>
         </axis>
@@ -175,7 +250,7 @@
         <visual name="ramp_visual">
           <geometry>
             <box>
-              <size>1.5 0.1 0.05</size>
+              <size>1.0 0.1 0.05</size>
             </box>
           </geometry>
           <material>
@@ -188,7 +263,7 @@
         <collision name="ramp_collision">
           <geometry>
             <box>
-              <size>1.5 0.1 0.05</size>
+              <size>1.0 0.1 0.05</size>
             </box>
           </geometry>
           <surface>
@@ -212,13 +287,13 @@
       </plugin>
     </model>
     <model name="ShaftDoor_starbots_lift_S1_main_lift_door">
-      <pose>7.069386386951662 -2.9374185359584013 -4.0 0 0 1.57</pose>
+      <pose>7.044833732944682 -2.8768239251731735 -4.0 0 0 1.5762</pose>
       <link name="right_door">
-        <pose>0.375 0 1.25 0 0 0</pose>
+        <pose>0.25 0 1.25 0 0 0</pose>
         <visual name="right_door_visual">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <material>
@@ -231,7 +306,7 @@
         <collision name="right_door_collision">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <surface>
@@ -248,16 +323,16 @@
           <xyz>1 0 0</xyz>
           <limit>
             <lower>0</lower>
-            <upper>0.75</upper>
+            <upper>0.5</upper>
           </limit>
         </axis>
       </joint>
       <link name="left_door">
-        <pose>-0.375 0 1.25 0 0 0</pose>
+        <pose>-0.25 0 1.25 0 0 0</pose>
         <visual name="left_door_visual">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <material>
@@ -270,7 +345,7 @@
         <collision name="left_door_collision">
           <geometry>
             <box>
-              <size>0.75 0.03 2.5</size>
+              <size>0.5 0.03 2.5</size>
             </box>
           </geometry>
           <surface>
@@ -286,7 +361,7 @@
         <axis>
           <xyz>1 0 0</xyz>
           <limit>
-            <lower>-0.75</lower>
+            <lower>-0.5</lower>
             <upper>0</upper>
           </limit>
         </axis>
@@ -296,7 +371,7 @@
         <visual name="ramp_visual">
           <geometry>
             <box>
-              <size>1.5 0.1 0.05</size>
+              <size>1.0 0.1 0.05</size>
             </box>
           </geometry>
           <material>
@@ -309,7 +384,7 @@
         <collision name="ramp_collision">
           <geometry>
             <box>
-              <size>1.5 0.1 0.05</size>
+              <size>1.0 0.1 0.05</size>
             </box>
           </geometry>
           <surface>
@@ -424,10 +499,10 @@
           </surface>
         </collision>
         <visual name="leftwall1_visual">
-          <pose>-0.725 -0.725 1.25 0 0 1.5707963267948966</pose>
+          <pose>-0.725 -0.6 1.25 0 0 1.5707963267948966</pose>
           <geometry>
             <box>
-              <size>0.050000000000000044 0.05 2.5</size>
+              <size>0.19999999999999996 0.05 2.5</size>
             </box>
           </geometry>
           <material>
@@ -438,10 +513,10 @@
           </material>
         </visual>
         <collision name="leftwall1_collision">
-          <pose>-0.725 -0.725 1.25 0 0 1.5707963267948966</pose>
+          <pose>-0.725 -0.6 1.25 0 0 1.5707963267948966</pose>
           <geometry>
             <box>
-              <size>0.050000000000000044 0.05 2.5</size>
+              <size>0.19999999999999996 0.05 2.5</size>
             </box>
           </geometry>
           <surface>
@@ -451,10 +526,10 @@
           </surface>
         </collision>
         <visual name="leftwall2_visual">
-          <pose>-0.725 0.725 1.25 0 0 1.5707963267948966</pose>
+          <pose>-0.725 0.6 1.25 0 0 1.5707963267948966</pose>
           <geometry>
             <box>
-              <size>0.050000000000000044 0.05 2.5</size>
+              <size>0.19999999999999996 0.05 2.5</size>
             </box>
           </geometry>
           <material>
@@ -465,10 +540,10 @@
           </material>
         </visual>
         <collision name="leftwall2_collision">
-          <pose>-0.725 0.725 1.25 0 0 1.5707963267948966</pose>
+          <pose>-0.725 0.6 1.25 0 0 1.5707963267948966</pose>
           <geometry>
             <box>
-              <size>0.050000000000000044 0.05 2.5</size>
+              <size>0.19999999999999996 0.05 2.5</size>
             </box>
           </geometry>
           <surface>
@@ -513,13 +588,13 @@
         </axis>
       </joint>
       <model name="CabinDoor_starbots_lift_main_lift_door">
-        <pose>-0.725 0.0 0 0 0 1.57</pose>
+        <pose>-0.725 0.0 0 0 0 1.5762</pose>
         <link name="right_door">
-          <pose>0.375 0 1.25 0 0 0</pose>
+          <pose>0.25 0 1.25 0 0 0</pose>
           <visual name="right_door_visual">
             <geometry>
               <box>
-                <size>0.75 0.03 2.5</size>
+                <size>0.5 0.03 2.5</size>
               </box>
             </geometry>
             <material>
@@ -532,7 +607,7 @@
           <collision name="right_door_collision">
             <geometry>
               <box>
-                <size>0.75 0.03 2.5</size>
+                <size>0.5 0.03 2.5</size>
               </box>
             </geometry>
             <surface>
@@ -549,16 +624,16 @@
             <xyz>1 0 0</xyz>
             <limit>
               <lower>0</lower>
-              <upper>0.75</upper>
+              <upper>0.5</upper>
             </limit>
           </axis>
         </joint>
         <link name="left_door">
-          <pose>-0.375 0 1.25 0 0 0</pose>
+          <pose>-0.25 0 1.25 0 0 0</pose>
           <visual name="left_door_visual">
             <geometry>
               <box>
-                <size>0.75 0.03 2.5</size>
+                <size>0.5 0.03 2.5</size>
               </box>
             </geometry>
             <material>
@@ -571,7 +646,7 @@
           <collision name="left_door_collision">
             <geometry>
               <box>
-                <size>0.75 0.03 2.5</size>
+                <size>0.5 0.03 2.5</size>
               </box>
             </geometry>
             <surface>
@@ -587,7 +662,7 @@
           <axis>
             <xyz>1 0 0</xyz>
             <limit>
-              <lower>-0.75</lower>
+              <lower>-0.5</lower>
               <upper>0</upper>
             </limit>
           </axis>
@@ -617,10 +692,10 @@
         <f_max_cabin>25323.0</f_max_cabin>
         <cabin_joint_name>cabin_joint</cabin_joint_name>
       </plugin>
-      <pose>7.869386386951662 -2.9374185359584013 0 0 0 0.0</pose>
+      <pose>7.844833732944682 -2.8768239251731735 0 0 0 0.0</pose>
     </model>
     <rmf_charger_waypoints name="charger_waypoints">
-      <rmf_vertex name="barista_charging_station" x="0.5982261784847811" y="-2.9527406067810644" level="S1" />
+      <rmf_vertex name="barista_charging_station" x="0.8849999987721251" y="-3.0430524018257845" level="S1" />
     </rmf_charger_waypoints>
   </world>
 </sdf>

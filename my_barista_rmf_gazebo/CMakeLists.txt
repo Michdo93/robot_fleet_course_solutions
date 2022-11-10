@@ -100,7 +100,7 @@ foreach(path ${traffic_editor_paths})
 
   	string(REGEX REPLACE "\\.[^.]*\.[^.]*$" "" no_extension_path ${path})
 
-	if( "${output_world_name}" STREQUAL "passage")
+	if( "${output_world_name}" STREQUAL "passage" OR "${output_world_name}" STREQUAL "multilevel")
 		set(copyworld_phony ${no_extension_path}/phony)
 		message(NOTICE "....Copying World from ${output_world_path} ${no_extension_path}")
 		add_custom_command(
