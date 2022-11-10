@@ -16,7 +16,7 @@ class Door:
         self.cy = door_edge.y
         self.cz = level_elevation
         self.yaw = door_edge.yaw
-        self.height = 2.2  # parameterize someday?
+        self.height = 0.2  # parameterize someday?
         self.thickness = 0.03  # parameterize someday?
         print(f'Door({self.name})')
 
@@ -76,6 +76,7 @@ class Door:
     axis_pose = pose of the joint axis, in the door *section* frame
     axis = direction of the axis
     '''
+
     def generate_swing_section(
         self,
         name,

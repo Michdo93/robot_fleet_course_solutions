@@ -13,8 +13,8 @@ from .param_value import ParamValue
 class Wall:
     def __init__(self, yaml_node, wall_params):
 
-        self.wall_height = 0.8  # meters
-        self.wall_thickness = 0.2  # meters
+        self.wall_height = 0.2  # meters
+        self.wall_thickness = 0.1  # meters
         self.transformed_vertices = []  # check if use vertex indics?? todo
         self.walls = []
         self.wall_cnt = 0

@@ -94,6 +94,30 @@ foreach(path ${traffic_editor_paths})
 
   message(NOTICE "....Generating Lane Graphs in  ${output_nav_graphs_dir}...DONE")
 
+  ##############################################################################
+  # Copy Generated Map to package with different name
+  ##############################################################################
+
+  	string(REGEX REPLACE "\\.[^.]*\.[^.]*$" "" no_extension_path ${path})
+
+	if( "${output_world_name}" STREQUAL "passage")
+		set(copyworld_phony ${no_extension_path}/phony)
+		message(NOTICE "....Copying World from ${output_world_path} ${no_extension_path}")
+		add_custom_command(
+			OUTPUT ${copyworld_phony}
+			COMMAND cp -rf ${output_world_path} ${no_extension_path}_copy.world
+			DEPENDS ${output_world_path}
+		)
+
+		add_custom_target(${output_world_name}_generate_freezeworld ALL
+			DEPENDS ${copyworld_phony}
+		)
+	else()
+		message("Not Copying world file ${output_world_name}")
+	endif()
+
+  
+
 endforeach()
 
 install(DIRECTORY
