@@ -25,11 +25,11 @@
     <model name="door1">
       <pose>1.2512372613371359 -1.521436588986421 0.0 0 0 1.5707963267948966</pose>
       <link name="right">
-        <pose>0 0 1.11 0 0 0</pose>
+        <pose>0 0 0.11 0 0 0</pose>
         <visual name="right_visual">
           <geometry>
             <box>
-              <size>0.498040161179812 0.03 2.2</size>
+              <size>0.498040161179812 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -40,7 +40,7 @@
         <collision name="right_collision">
           <geometry>
             <box>
-              <size>0.498040161179812 0.03 2.2</size>
+              <size>0.498040161179812 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -52,8 +52,8 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>21.200183342283395</iyy>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>1.2001833422833879</iyy>
             <izz>1.0372666756167213</izz>
           </inertia>
         </inertial>
@@ -82,11 +82,11 @@
     <model name="door2">
       <pose>2.243904467967789 -1.5155840126443754 0.0 0 0 1.5707963267948966</pose>
       <link name="right">
-        <pose>0.12642478266074836 0 1.11 0 0 0</pose>
+        <pose>0.12642478266074836 0 0.11 0 0 0</pose>
         <visual name="right_visual">
           <geometry>
             <box>
-              <size>0.2428495653214967 0.03 2.2</size>
+              <size>0.2428495653214967 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -97,7 +97,7 @@
         <collision name="right_collision">
           <geometry>
             <box>
-              <size>0.2428495653214967 0.03 2.2</size>
+              <size>0.2428495653214967 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -109,8 +109,8 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>20.41239963073684</iyy>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>0.41239963073683295</iyy>
             <izz>0.24948296407016626</izz>
           </inertia>
         </inertial>
@@ -128,11 +128,11 @@
         <pose>0.12642478266074836 0 0 0 0 0</pose>
       </joint>
       <link name="left">
-        <pose>-0.12642478266074836 0 1.11 0 0 0</pose>
+        <pose>-0.12642478266074836 0 0.11 0 0 0</pose>
         <visual name="left_visual">
           <geometry>
             <box>
-              <size>0.2428495653214967 0.03 2.2</size>
+              <size>0.2428495653214967 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -143,7 +143,7 @@
         <collision name="left_collision">
           <geometry>
             <box>
-              <size>0.2428495653214967 0.03 2.2</size>
+              <size>0.2428495653214967 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -155,8 +155,8 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>20.41239963073684</iyy>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>0.41239963073683295</iyy>
             <izz>0.24948296407016626</izz>
           </inertia>
         </inertial>
@@ -185,11 +185,11 @@
     <model name="door3">
       <pose>3.2412537356720783 -1.5202660737180116 0.0 0 0 1.5707963267948966</pose>
       <link name="right">
-        <pose>0 0 1.11 0 0 0</pose>
+        <pose>0 0 0.11 0 0 0</pose>
         <visual name="right_visual">
           <geometry>
             <box>
-              <size>0.509745313863903 0.03 2.2</size>
+              <size>0.509745313863903 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -200,7 +200,7 @@
         <collision name="right_collision">
           <geometry>
             <box>
-              <size>0.509745313863903 0.03 2.2</size>
+              <size>0.509745313863903 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -212,8 +212,8 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>21.24933452085921</iyy>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>1.2493345208592042</iyy>
             <izz>1.0864178541925376</izz>
           </inertia>
         </inertial>
@@ -242,11 +242,11 @@
     <model name="door4">
       <pose>4.244839193966042 -1.5149179571375013 0.0 0 0 1.5649513417505416</pose>
       <link name="right">
-        <pose>0.1288593510827078 0 1.11 0 0 0</pose>
+        <pose>0.1288593510827078 0 0.11 0 0 0</pose>
         <visual name="right_visual">
           <geometry>
             <box>
-              <size>0.24771870216541558 0.03 2.2</size>
+              <size>0.24771870216541558 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -257,7 +257,7 @@
         <collision name="right_collision">
           <geometry>
             <box>
-              <size>0.24771870216541558 0.03 2.2</size>
+              <size>0.24771870216541558 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -269,8 +269,8 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>20.422352314177164</iyy>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>0.42235231417715785</iyy>
             <izz>0.25943564751049114</izz>
           </inertia>
         </inertial>
@@ -288,11 +288,11 @@
         </axis>
       </joint>
       <link name="left">
-        <pose>-0.1288593510827078 0 1.11 0 0 0</pose>
+        <pose>-0.1288593510827078 0 0.11 0 0 0</pose>
         <visual name="left_visual">
           <geometry>
             <box>
-              <size>0.24771870216541558 0.03 2.2</size>
+              <size>0.24771870216541558 0.03 0.2</size>
             </box>
           </geometry>
           <material>
@@ -303,7 +303,7 @@
         <collision name="left_collision">
           <geometry>
             <box>
-              <size>0.24771870216541558 0.03 2.2</size>
+              <size>0.24771870216541558 0.03 0.2</size>
             </box>
           </geometry>
           <surface>
@@ -315,8 +315,8 @@
         <inertial>
           <mass>50.0</mass>
           <inertia>
-            <ixx>20.17041666666667</ixx>
-            <iyy>20.422352314177164</iyy>
+            <ixx>0.17041666666666672</ixx>
+            <iyy>0.42235231417715785</iyy>
             <izz>0.25943564751049114</izz>
           </inertia>
         </inertial>

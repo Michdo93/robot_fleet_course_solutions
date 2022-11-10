@@ -1,0 +1,8 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/box_bot.launch.py">
+    <arg name="number_of_robots" value="1"/>
+  </include>
+
+</launch>

@@ -4,7 +4,7 @@
 
   <arg name="use_sim_time" default="false"/>
   <arg name="rate" default="10.0" description= "The rate in hz at which the scheduler markers should publish"/>
-  <arg name="map_name" default="B1" description="The name of the map to initialize the visualizer"/>
+  <arg name="map_name" default="L1" description="The name of the map to initialize the visualizer"/>
   <arg name="viz_config_file" default="$(find-pkg-share rmf_visualization_schedule)/config/rmf.rviz"/>
   <arg name="display_names" default="true"/>
   <arg name="websocket_port" default="8006"/>
@@ -40,6 +40,7 @@
       <param name="cleanerBotE_radius" value="1.0"/>
       <param name="caddy_radius" value="1.5"/>
       <param name="barista_radius" value="0.2"/>
+      <param name="box_bot_radius" value="0.1"/>
       <param name="initial_map_name" value="$(var map_name)"/>
     </node>
 

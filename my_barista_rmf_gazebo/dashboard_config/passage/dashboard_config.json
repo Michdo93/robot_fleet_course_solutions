@@ -1,0 +1,26 @@
+{
+  "world_name": "My passage World",
+  "valid_task": [
+    "Loop"
+  ],
+  "task": {
+    "Delivery": {},
+    "Loop": {
+      "places": [
+        "spot_door1",
+        "spot_door2_pre",
+        "spot_door2",
+        "spot_door3_pre",
+        "spot_door3",
+        "spot_door4_pre",
+        "spot_door4",
+        "goal",
+        "start"
+      ]
+    },
+    "Clean": {},
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}
