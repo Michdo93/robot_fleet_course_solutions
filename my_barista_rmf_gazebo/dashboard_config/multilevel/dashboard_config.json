@@ -1,43 +1,28 @@
 {
   "world_name": "My multilevel World",
   "valid_task": [
-    "Loop",
-    "Clean",
-    "Delivery"
+    "Loop"
   ],
   "task": {
-    "Delivery": {
-      "option": {
-        "portable_cup_2": {
-          "pickup_place_name": "spot_1",
-          "pickup_dispenser": "bartender_dispenser_1",
-          "dropoff_place_name": "spot_2",
-          "dropoff_ingestor": "table_ingestor_1"
-        }
-      }
-    },
+    "Delivery": {},
     "Loop": {
       "places": [
-        "barista_charging_station",
-        "kitchen_1",
-        "kitchen_pick_1",
-        "kitchen_2",
-        "kitchen_3",
-        "in_1",
-        "spot_1",
-        "spot_2",
-        "spot_3",
-        "spot_4",
-        "spot_5",
-        "door1_H"
+        "door1_H",
+        "spot2",
+        "table2",
+        "spot1",
+        "table1",
+        "lift_H_B1",
+        "lift_H_S1",
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "pick1",
+        "barista_charging_station"
       ]
     },
-    "Clean": {
-      "option": [
-        "target_1",
-        "target_2"
-      ]
-    },
+    "Clean": {},
     "Station": {},
     "Patrol": {},
     "Charging": {}
