@@ -58,6 +58,7 @@ class RmfToNav(Node):
         self.current_obey_approach_speed_limit = False
         self.current_approach_speed_limit = 0.0
         self.current_waypoint_location = None
+        self.current_battery_percent = 100.0
 
         self._timer_period = timer_period
         self._state_pub_period = timer_robot_state_pub_period
@@ -282,6 +283,9 @@ class RmfToNav(Node):
 
         new_robot_state.mode = new_mode
 
+        # Battery percent
+        new_robot_state.battery_percent = self.current_battery_percent
+
         # Robot Current Pose, where the robot think it is
         new_robot_state.location = self.current_location
 
@@ -311,7 +315,9 @@ class RmfToNav(Node):
                                    "//"+"self.robot_name="+str(self.robot_name))
 
     def bat_state_listener_callback(self, msg):
-        self.get_logger().debug('I received as Battery State: "%s"' % str(msg.percentage))
+        self.current_battery_percent = msg.percentage
+        self.get_logger().debug('I received as Battery State: "%s"' %
+                                str(self.current_battery_percent))
 
     def send_goal(self, new_pose):
         self.get_logger().info('Send Goal Start...')
