@@ -6,7 +6,7 @@ from sensor_msgs.msg import BatteryState
 
 from rclpy.qos import ReliabilityPolicy, QoSProfile
 from rclpy.executors import MultiThreadedExecutor
-from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.callback_groups import ReentrantCallbackGroup, MutuallyExclusiveCallbackGroup
 
 from rmf_fleet_msgs.msg import RobotState
 from rmf_fleet_msgs.msg import PathRequest
@@ -30,7 +30,7 @@ class RmfToNav(Node):
 
         self.group1 = ReentrantCallbackGroup()
         self.group2 = ReentrantCallbackGroup()
-        self.group3 = ReentrantCallbackGroup()
+        self.group3 = MutuallyExclusiveCallbackGroup()
 
         # self.init_subscribers()
 
@@ -75,13 +75,14 @@ class RmfToNav(Node):
 
         self.robot_current_pose = PoseStamped()
 
-        action_server_name = "/"+self.robot_name+"/navigate_to_pose"
+        self.action_server_name = "/"+self.robot_name+"/navigate_to_pose"
         self._action_client = ActionClient(
-            self, NavigateToPose, action_server_name)
+            self, NavigateToPose, self.action_server_name)
 
-        self.get_logger().info('Waiting for server.. "%s"' % str(action_server_name))
+        self.get_logger().info('Waiting for server.. "%s"' %
+                               str(self.action_server_name))
         self._action_client.wait_for_server()
-        self.get_logger().info('Found server.. "%s"' % str(action_server_name))
+        self.get_logger().info('Found server.. "%s"' % str(self.action_server_name))
 
     def send_nav_to_pose(self, new_pose):
 
@@ -90,6 +91,11 @@ class RmfToNav(Node):
         goal_msg.pose.header.stamp = self.get_clock().now().to_msg()
         goal_msg.pose.header.frame_id = "map"
         goal_msg.pose.pose = new_pose
+
+        self.get_logger().info('Waiting for server.. "%s"' %
+                               str(self.action_server_name))
+        self._action_client.wait_for_server()
+        self.get_logger().info('Found server.. "%s"' % str(self.action_server_name))
 
         self.get_logger().info("Sending NAV POSE")
         self.moving_to_waypoint = True
@@ -102,6 +108,7 @@ class RmfToNav(Node):
         goal_handle = future.result()
         if not goal_handle.accepted:
             self.get_logger().error('Goal rejected :(')
+            self.moving_to_waypoint = False
             return
 
         self.get_logger().info('Goal accepted :)')
@@ -113,7 +120,7 @@ class RmfToNav(Node):
         result = future.result().result
         self.get_logger().info(
             'GOAL REACHED >>>>>>>> Result: {0}'.format(result.status))
-        self.moving_to_waypoint = True
+        self.moving_to_waypoint = False
 
     def feedback_callback(self, feedback_msg):
         self.robot_current_pose = feedback_msg.feedback.current_pose
@@ -190,7 +197,7 @@ def main(args=None):
     try:
         rmf_to_nav_node = RmfToNav()
 
-        num_threads = 3
+        num_threads = 4
         executor = MultiThreadedExecutor(num_threads=num_threads)
         executor.add_node(rmf_to_nav_node)
 

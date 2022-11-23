@@ -1,0 +1,6 @@
+<launch>
+
+    <node pkg="rmf_to_nav" exec="rmf_to_nav_v2.py" name="rmf_to_nav_v2_node">
+    </node>
+
+</launch>
