@@ -3,11 +3,13 @@
     <arg name="robot_name" default="barista_1"/>
     <arg name="fleet_name" default="barista"/>
     <arg name="level_name" default="L1"/>
+    <arg name="timer_period" default="2.0"/>
 
     <node pkg="rmf_to_nav" exec="dummy_robot_path_requests.py" name="$(var robot_name)_rmf_to_nav_node">
         <param name="robot_name" value="$(var robot_name)"/>
         <param name="fleet_name" value="$(var fleet_name)"/>
         <param name="level_name" value="$(var level_name)"/>
+        <param name="timer_period" value="$(var timer_period)"/>
     </node>
 
 </launch>

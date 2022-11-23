@@ -5,7 +5,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 
 from nav2_msgs.action import NavigateToPose
-from geometry_msgs.msg import PoseStamped, Pose
+from geometry_msgs.msg import PoseStamped, Pose, Quaternion
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 
@@ -14,6 +14,8 @@ from sensor_msgs.msg import BatteryState
 from rmf_fleet_msgs.msg import PathRequest
 
 from rclpy.qos import ReliabilityPolicy, QoSProfile
+
+from tf_transformations import quaternion_from_euler
 
 """
 NavigateToPose.action
@@ -46,6 +48,7 @@ class RmfToNav(Node):
 
         self.moving_to_waypoint = False
         self.pos1 = True
+        self.robot_path_request_list = []
 
         # Load parameters
         self.declare_parameter('robot_name', "robot_X")
@@ -106,7 +109,9 @@ class RmfToNav(Node):
                                str(self.fleet_name)+","+self.robot_name)
 
         if msg.fleet_name == self.fleet_name and msg.robot_name == self.robot_name:
-            self.get_logger().info("I received New Robot Path Request: "+str(msg))
+            self.get_logger().info("I received New Robot Path Request: "+str(msg.path))
+            self.robot_path_request_list = msg.path
+            self.get_logger().info("NEW WAYPOINTS TO FOLLOW RECIEVED!")
         else:
             self.get_logger().info("Robot Request not for this robot")
             self.get_logger().info("msg.fleet_name="+str(msg.fleet_name) +
@@ -161,27 +166,33 @@ class RmfToNav(Node):
         #     'Received feedback: {0}'.format(feedback.current_pose.pose.position))
 
     def timer_callback(self):
-        self.get_logger().info("TIMER CALLBACK WAIT...")
 
+        # And if we are currently processing one
         if not self.moving_to_waypoint:
-            new_pose = Pose()
-            p_x = 0.0
-            p_y = 0.0
+            # We check if we have waypoints to be sent
+            if len(self.robot_path_request_list) > 0:
+                # We send the next waypoint, an dremove it from the list
+                new_pose = Pose()
+                new_location = self.robot_path_request_list.pop(0)
+                new_pose.position.x = new_location.x
+                new_pose.position.y = new_location.y
 
-            if self.pos1:
-                p_x = 11.45
-                p_y = -9.72
-                self.pos1 = False
+                new_pose.orientation = self.yaw_to_quat_msg(new_location.yaw)
+                self.get_logger().info("SENDING WAYPOINT...")
+                self.send_goal(new_pose)
             else:
-                p_x = 9.10
-                p_y = -11.00
-                self.pos1 = True
-
-            new_pose.position.x = p_x
-            new_pose.position.y = p_y
-            self.send_goal(new_pose)
+                self.get_logger().info("NO WAYPOINTS...")
         else:
-            self.get_logger().info("MOVING TO A WAYPOINT...")
+            self.get_logger().info("WAITING FOR GOAL TO BE REACHED....")
+
+    def yaw_to_quat_msg(self, yaw):
+        quaternion_v = quaternion_from_euler(0, 0, yaw)
+        q_msg = Quaternion()
+        q_msg.x = quaternion_v[0]
+        q_msg.y = quaternion_v[1]
+        q_msg.z = quaternion_v[2]
+        q_msg.w = quaternion_v[3]
+        return q_msg
 
 
 def main(args=None):

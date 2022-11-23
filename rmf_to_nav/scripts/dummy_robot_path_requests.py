@@ -15,7 +15,7 @@ import copy
 
 class DummyRobotPathRequests(Node):
 
-    def __init__(self, timer_period=5.0):
+    def __init__(self):
 
         super().__init__('dummy_robot_path_requests_node')
 
@@ -24,14 +24,16 @@ class DummyRobotPathRequests(Node):
         self.declare_parameter('robot_name', "robot_X")
         self.declare_parameter('fleet_name', "fleet_X")
         self.declare_parameter('level_name', "level_X")
+        self.declare_parameter('timer_period', 0.1)
         self.getting_params()
 
         self.init_publishers()
 
-        self._timer_period = timer_period
         self.timer = self.create_timer(
-            self._timer_period,
+            self.timer_period,
             self.timer_callback)
+
+        self.publish_waypoints()
 
     def getting_params(self):
 
@@ -49,6 +51,11 @@ class DummyRobotPathRequests(Node):
             'level_name').get_parameter_value().string_value
 
         self.get_logger().info("############### level_name ==="+str(self.level_name))
+
+        self.timer_period = self.get_parameter(
+            'timer_period').get_parameter_value().double_value
+
+        self.get_logger().info("############### timer_period ==="+str(self.timer_period))
 
     def init_publishers(self):
 
@@ -121,8 +128,10 @@ class DummyRobotPathRequests(Node):
         self.robot_state_msg_pub.publish(new_req_msg)
 
     def timer_callback(self):
-        self.get_logger().info("PUBLISHING NEW ROBOT_PATH_REQUEST...")
+        self.publish_waypoints()
 
+    def publish_waypoints(self):
+        self.get_logger().info("PUBLISHING NEW ROBOT_PATH_REQUEST...")
         p1 = Vector3()
         p1.x = 8.1
         p1.y = -9.9
@@ -146,7 +155,6 @@ class DummyRobotPathRequests(Node):
         time_array = [t1, t2, t3]
         self.task_id += 1
         self.publish_new_request(position_array, time_array)
-
         self.get_logger().info("PUBLISHING NEW ROBOT_PATH_REQUEST...DONE")
 
 
