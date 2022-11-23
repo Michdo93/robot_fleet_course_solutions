@@ -16,7 +16,7 @@ class Door:
         self.cy = door_edge.y
         self.cz = level_elevation
         self.yaw = door_edge.yaw
-        self.height = 0.2  # parameterize someday?
+        self.height = 2.0  # parameterize someday?
         self.thickness = 0.03  # parameterize someday?
         print(f'Door({self.name})')
 

@@ -1,0 +1,27 @@
+<?xml version='1.0' ?>
+
+<launch>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="easy_fleet" default="true" description="Set to true if using the EasyFullControl fleet adapter"/>
+
+  <!-- Common launch -->
+  <include file="$(find-pkg-share rmf_demos)/common.launch.xml">
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    <arg name="viz_config_file" value ="$(find-pkg-share my_barista_rmf_gazebo)/rviz_config/my_environment_grid.rviz"/>
+    <arg name="config_file" value="$(find-pkg-share my_barista_rmf_gazebo)/rmf_config/my_environment_grid.building.yaml"/>
+    <arg name="use_rmf_panel" value="true"/>
+    <arg name="dashboard_config_file" value="$(find-pkg-share my_barista_rmf_gazebo)/dashboard_config/my_environment_grid/dashboard_config.json"/>
+  </include>
+
+  <!-- Barista fleet adapter -->
+  <group>
+    <include file="$(find-pkg-share barista_fleet_adapter)/launch/fleet_adapter.launch.xml">
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+      <arg name="easy_fleet" value="$(var easy_fleet)"/>
+      <arg name="nav_graph_file" value="$(find-pkg-share my_barista_rmf_gazebo)/maps/my_environment_grid/nav_graphs/0.yaml" />
+      <arg name="config_file" value="$(find-pkg-share barista_fleet_adapter)/config.yaml"/>
+    </include>
+  </group>
+
+
+</launch>

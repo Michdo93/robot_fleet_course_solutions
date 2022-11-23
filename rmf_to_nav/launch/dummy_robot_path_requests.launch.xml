@@ -1,0 +1,13 @@
+<launch>
+
+    <arg name="robot_name" default="barista_2"/>
+    <arg name="fleet_name" default="barista"/>
+    <arg name="level_name" default="L1"/>
+
+    <node pkg="rmf_to_nav" exec="dummy_robot_path_requests.py" name="$(var robot_name)_rmf_to_nav_node">
+        <param name="robot_name" value="$(var robot_name)"/>
+        <param name="fleet_name" value="$(var fleet_name)"/>
+        <param name="level_name" value="$(var level_name)"/>
+    </node>
+
+</launch>
