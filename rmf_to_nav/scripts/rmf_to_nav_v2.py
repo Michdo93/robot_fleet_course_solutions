@@ -1,21 +1,24 @@
 #! /usr/bin/env python3
 
+from tf_transformations import quaternion_from_euler
+from tf_transformations import euler_from_quaternion
+from rclpy.qos import ReliabilityPolicy, QoSProfile, HistoryPolicy, DurabilityPolicy
+from rmf_fleet_msgs.msg import PathRequest
+from rmf_fleet_msgs.msg import Location
+from sensor_msgs.msg import BatteryState
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.node import Node
 
 from nav2_msgs.action import NavigateToPose
 from geometry_msgs.msg import PoseStamped, Pose, Quaternion
+from geometry_msgs.msg import PoseWithCovarianceStamped
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 
+from rmf_fleet_msgs.msg import RobotState, RobotMode
+import rmf_fleet_msgs
 
-from sensor_msgs.msg import BatteryState
-from rmf_fleet_msgs.msg import PathRequest
-
-from rclpy.qos import ReliabilityPolicy, QoSProfile
-
-from tf_transformations import quaternion_from_euler
 
 """
 NavigateToPose.action
@@ -24,15 +27,15 @@ NavigateToPose.action
 # Note: The expected priority order of the errors should match the message order
 uint16 NONE=0
 
-#goal definition
+# goal definition
 geometry_msgs/PoseStamped pose
 string behavior_tree
 ---
-#result definition
+# result definition
 std_msgs/Empty result
 uint16 error_code
 ---
-#feedback definition
+# feedback definition
 geometry_msgs/PoseStamped current_pose
 builtin_interfaces/Duration navigation_time
 builtin_interfaces/Duration estimated_time_remaining
@@ -43,12 +46,21 @@ float32 distance_remaining
 
 class RmfToNav(Node):
 
-    def __init__(self, name="barista_1", timer_period=0.1):
+    def __init__(self, name="barista_1", timer_period=0.1, timer_robot_state_pub_period=0.5):
         super().__init__('nav_to_pose_action_client')
 
         self.moving_to_waypoint = False
         self.pos1 = True
         self.robot_path_request_list = []
+        self.current_task_id = ""
+        self.current_location = Location()
+        self.current_level_name = "L1"
+        self.current_obey_approach_speed_limit = False
+        self.current_approach_speed_limit = 0.0
+        self.current_waypoint_location = None
+
+        self._timer_period = timer_period
+        self._state_pub_period = timer_robot_state_pub_period
 
         # Load parameters
         self.declare_parameter('robot_name', "robot_X")
@@ -60,13 +72,15 @@ class RmfToNav(Node):
             self, NavigateToPose, action_server_name)
 
         self.group3 = MutuallyExclusiveCallbackGroup()
-        self._timer_period = timer_period
+
         self.timer = self.create_timer(
             self._timer_period,
             self.timer_callback,
             callback_group=self.group3)
 
         self.init_subscribers()
+
+        self.init_publishers()
 
         self.get_logger().info('Client ready...')
 
@@ -86,6 +100,7 @@ class RmfToNav(Node):
 
         self.group1 = MutuallyExclusiveCallbackGroup()
         self.group2 = MutuallyExclusiveCallbackGroup()
+        self.group_amcl = MutuallyExclusiveCallbackGroup()
 
         # Init Subscribers
         battery_state_topic = "/" + self.robot_name + "/" + 'battery_state'
@@ -104,6 +119,181 @@ class RmfToNav(Node):
             QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE),
             callback_group=self.group2)
 
+        amcl_pose_topic = "/" + self.robot_name + "/amcl_pose"
+
+        self.create_subscription(
+            PoseWithCovarianceStamped,
+            amcl_pose_topic,
+            self.amcl_pose_listener_callback,
+            QoSProfile(depth=1,
+                       reliability=ReliabilityPolicy.RELIABLE,
+                       history=HistoryPolicy.KEEP_LAST,
+                       durability=DurabilityPolicy.TRANSIENT_LOCAL
+                       ),
+            callback_group=self.group_amcl)
+        self.get_logger().info("Create sub for amcl ="+str(amcl_pose_topic))
+
+    def amcl_pose_listener_callback(self, msg):
+        """
+        ### geometry_msgs/msg/PoseWithCovarianceStamped
+        # This expresses an estimated pose with a reference coordinate frame and timestamp
+
+        std_msgs/Header header
+                builtin_interfaces/Time stamp
+                        int32 sec
+                        uint32 nanosec
+                string frame_id
+        PoseWithCovariance pose
+                Pose pose
+                        Point position
+                                float64 x
+                                float64 y
+                                float64 z
+                        Quaternion orientation
+                                float64 x 0
+                                float64 y 0
+                                float64 z 0
+                                float64 w 1
+                float64[36] covariance
+        """
+
+        self.current_location = self.pose_to_location(msg.pose.pose)
+        self.get_logger().info("Updated Robot POSE ="+str(self.current_location))
+
+    def pose_to_location(self, in_pose):
+        """
+        Pose pose
+            Point position
+                    float64 x
+                    float64 y
+                    float64 z
+            Quaternion orientation
+                    float64 x 0
+                    float64 y 0
+                    float64 z 0
+                    float64 w 1
+    float64[36] covariance
+        """
+        """
+        location:
+        t:
+            sec: 40
+            nanosec: 576999999
+        x: 9.214224815368652
+        y: -9.836607933044434
+        yaw: 0.0066444906406104565
+        obey_approach_speed_limit: false
+        approach_speed_limit: 0.0
+        level_name: L1
+        index: 0
+        """
+        out_location = Location()
+
+        out_location.x = in_pose.position.x
+        out_location.y = in_pose.position.y
+
+        q = (in_pose.orientation.x, in_pose.orientation.y,
+             in_pose.orientation.z, in_pose.orientation.w)
+
+        roll, pitch, yaw = euler_from_quaternion(q)
+        out_location.yaw = yaw
+
+        out_location.obey_approach_speed_limit = self.current_obey_approach_speed_limit
+        out_location.approach_speed_limit = self.current_approach_speed_limit
+        out_location.level_name = self.current_level_name
+
+        return out_location
+
+    def init_publishers(self):
+        self.robot_state_msg = RobotState()
+
+        self.robot_request_seq = 0
+
+        name_robot_state_topic = "/robot_state"
+        self.robot_state_msg_pub = self.create_publisher(
+            RobotState, name_robot_state_topic, 1)
+
+        self.group4 = MutuallyExclusiveCallbackGroup()
+        self.timer_state_pub = self.create_timer(
+            self._state_pub_period,
+            self.robot_state_pub_callback,
+            callback_group=self.group3)
+
+    def robot_state_pub_callback(self):
+        """
+        Robot State def: https://github.com/open-rmf/rmf_internal_msgs/blob/main/rmf_fleet_msgs/msg/RobotState.msg
+
+        string name
+        string model
+
+        # task_id is copied in from the most recent Request message,
+        # such as ModeRequest, DestinationRequest, or PathRequest
+        string task_id
+
+        # The sequence number of this message. Every new message should increment the
+        # sequence number by 1.
+        uint64 seq
+
+        RobotMode mode
+        float32 battery_percent
+        Location location
+        Location[] path
+
+        # RobotMode.msg: https://github.com/open-rmf/rmf_internal_msgs/blob/main/rmf_fleet_msgs/msg/RobotMode.msg
+        uint32 mode
+        uint32 MODE_IDLE=0
+        uint32 MODE_CHARGING=1
+        uint32 MODE_MOVING=2
+        uint32 MODE_PAUSED=3
+        uint32 MODE_WAITING=4
+        uint32 MODE_EMERGENCY=5
+        uint32 MODE_GOING_HOME=6
+        uint32 MODE_DOCKING=7
+
+        # Use this when a command received from the fleet adapter
+        # has a problem and needs to be recomputed.
+        uint32 MODE_ADAPTER_ERROR=8
+
+        uint32 MODE_CLEANING=9
+
+        uint64 mode_request_id
+
+        # How to use enums?
+        rmf_fleet_msgs.msg.RobotMode.MODE_IDLE
+        rmf_fleet_msgs.msg.RobotMode.MODE_MOVING
+        """
+        new_robot_state = RobotState()
+        # We get the latest data
+        new_robot_state.name = self.robot_name
+        new_robot_state.model = self.fleet_name
+
+        new_robot_state.task_id = self.current_task_id
+
+        new_robot_state.seq = self.robot_request_seq
+        self.robot_request_seq += 1
+
+        # Robot Mode, if moving or not for the moment
+        # TODO: Add charging mode when detecting charge
+        new_mode = RobotMode()
+        if self.moving_to_waypoint:
+            new_mode.mode = rmf_fleet_msgs.msg.RobotMode.MODE_MOVING
+        else:
+            new_mode.mode = rmf_fleet_msgs.msg.RobotMode.MODE_IDLE
+
+        new_robot_state.mode = new_mode
+
+        # Robot Current Pose, where the robot think it is
+        new_robot_state.location = self.current_location
+
+        # Current Waypoint that is being followed.
+        # Empty if robot is IDDLE
+        if self.current_waypoint_location:
+            new_robot_state.path.append(self.current_waypoint_location)
+        else:
+            new_robot_state.path = []
+
+        self.robot_state_msg_pub.publish(new_robot_state)
+
     def robot_req_listener_callback(self, msg):
         self.get_logger().info("Evaluating if Request if for us " +
                                str(self.fleet_name)+","+self.robot_name)
@@ -111,6 +301,7 @@ class RmfToNav(Node):
         if msg.fleet_name == self.fleet_name and msg.robot_name == self.robot_name:
             self.get_logger().info("I received New Robot Path Request: "+str(msg.path))
             self.robot_path_request_list = msg.path
+            self.current_task_id = msg.task_id
             self.get_logger().info("NEW WAYPOINTS TO FOLLOW RECIEVED!")
         else:
             self.get_logger().info("Robot Request not for this robot")
@@ -159,6 +350,10 @@ class RmfToNav(Node):
         result = future.result().result
         self.get_logger().info('Result: {0}'.format(result))
         self.moving_to_waypoint = False
+        self.clean_locations()
+
+    def clean_locations(self):
+        self.current_waypoint_location = None
 
     def feedback_callback(self, feedback_msg):
         feedback = feedback_msg.feedback
@@ -173,11 +368,18 @@ class RmfToNav(Node):
             if len(self.robot_path_request_list) > 0:
                 # We send the next waypoint, an dremove it from the list
                 new_pose = Pose()
-                new_location = self.robot_path_request_list.pop(0)
-                new_pose.position.x = new_location.x
-                new_pose.position.y = new_location.y
+                self.current_waypoint_location = self.robot_path_request_list.pop(
+                    0)
+                new_pose.position.x = self.current_waypoint_location.x
+                new_pose.position.y = self.current_waypoint_location.y
 
-                new_pose.orientation = self.yaw_to_quat_msg(new_location.yaw)
+                new_pose.orientation = self.yaw_to_quat_msg(
+                    self.current_waypoint_location.yaw)
+
+                self.current_obey_approach_speed_limit = self.current_waypoint_location.obey_approach_speed_limit
+                self.current_approach_speed_limit = self.current_waypoint_location.approach_speed_limit
+                self.current_level_name = self.current_waypoint_location.level_name
+
                 self.get_logger().info("SENDING WAYPOINT...")
                 self.send_goal(new_pose)
             else:
@@ -200,7 +402,7 @@ def main(args=None):
     try:
         action_client = RmfToNav()
 
-        num_threads = 4
+        num_threads = 6
         executor = MultiThreadedExecutor(num_threads=num_threads)
         executor.add_node(action_client)
 
