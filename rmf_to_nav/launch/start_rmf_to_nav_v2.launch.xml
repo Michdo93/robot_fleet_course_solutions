@@ -1,6 +1,10 @@
 <launch>
 
-    <node pkg="rmf_to_nav" exec="rmf_to_nav_v2.py" name="rmf_to_nav_v2_node">
-    </node>
+    <arg name="robot_name" default="barista_1"/>
+    <arg name="fleet_name" default="barista"/>
 
+    <node pkg="rmf_to_nav" exec="rmf_to_nav_v2.py" name="$(var robot_name)_rmf_to_nav_node">
+        <param name="robot_name" value="$(var robot_name)"/>
+        <param name="fleet_name" value="$(var fleet_name)"/>
+    </node>
 </launch>

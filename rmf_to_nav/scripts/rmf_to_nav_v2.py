@@ -41,7 +41,11 @@ class NavToPoseClient(Node):
         self.moving_to_waypoint = False
         self.pos1 = True
 
-        self.robot_name = name
+        # Load parameters
+        self.declare_parameter('robot_name', "robot_X")
+        self.declare_parameter('fleet_name', "fleet_X")
+        self.getting_params()
+
         action_server_name = "/"+self.robot_name+"/navigate_to_pose"
         self._action_client = ActionClient(
             self, NavigateToPose, action_server_name)
@@ -54,6 +58,18 @@ class NavToPoseClient(Node):
             callback_group=self.group3)
 
         self.get_logger().info('Client ready...')
+
+    def getting_params(self):
+
+        self.robot_name = self.get_parameter(
+            'robot_name').get_parameter_value().string_value
+
+        self.get_logger().info("############### robot_name ==="+str(self.robot_name))
+
+        self.fleet_name = self.get_parameter(
+            'fleet_name').get_parameter_value().string_value
+
+        self.get_logger().info("############### fleet_name ==="+str(self.fleet_name))
 
     def send_goal(self, new_pose):
         self.get_logger().info('Send Goal Start...')
