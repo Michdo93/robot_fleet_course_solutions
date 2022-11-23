@@ -9,6 +9,12 @@ from geometry_msgs.msg import PoseStamped, Pose
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 
+
+from sensor_msgs.msg import BatteryState
+from rmf_fleet_msgs.msg import PathRequest
+
+from rclpy.qos import ReliabilityPolicy, QoSProfile
+
 """
 NavigateToPose.action
 
@@ -57,6 +63,8 @@ class RmfToNav(Node):
             self.timer_callback,
             callback_group=self.group3)
 
+        self.init_subscribers()
+
         self.get_logger().info('Client ready...')
 
     def getting_params(self):
@@ -70,6 +78,40 @@ class RmfToNav(Node):
             'fleet_name').get_parameter_value().string_value
 
         self.get_logger().info("############### fleet_name ==="+str(self.fleet_name))
+
+    def init_subscribers(self):
+
+        self.group1 = MutuallyExclusiveCallbackGroup()
+        self.group2 = MutuallyExclusiveCallbackGroup()
+
+        # Init Subscribers
+        battery_state_topic = "/" + self.robot_name + "/" + 'battery_state'
+        self.create_subscription(
+            BatteryState,
+            battery_state_topic,
+            self.bat_state_listener_callback,
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT),
+            callback_group=self.group1)
+
+        robot_request_topic = "/robot_path_requests"
+        self.create_subscription(
+            PathRequest,
+            robot_request_topic,
+            self.robot_req_listener_callback,
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE),
+            callback_group=self.group2)
+
+    def robot_req_listener_callback(self, msg):
+        self.get_logger().info("Evaluating if Request if for us " +
+                               str(self.fleet_name)+","+self.robot_name)
+
+        if msg.fleet_name == self.fleet_name and msg.robot_name == self.robot_name:
+            self.get_logger().info("I received New Robot Path Request: "+str(msg))
+        else:
+            self.get_logger().info("Robot Request not for this robot")
+
+    def bat_state_listener_callback(self, msg):
+        self.get_logger().info('I received as Battery State: "%s"' % str(msg.percentage))
 
     def send_goal(self, new_pose):
         self.get_logger().info('Send Goal Start...')
