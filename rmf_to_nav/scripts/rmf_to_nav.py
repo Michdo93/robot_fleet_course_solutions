@@ -71,6 +71,8 @@ class RmfToNav(Node):
 
     def init_action_clients(self):
 
+        self.moving_to_waypoint = False
+
         self.robot_current_pose = PoseStamped()
 
         action_server_name = "/"+self.robot_name+"/navigate_to_pose"
@@ -89,6 +91,9 @@ class RmfToNav(Node):
         goal_msg.pose.header.frame_id = "map"
         goal_msg.pose.pose = new_pose
 
+        self.get_logger().info("Sending NAV POSE")
+        self.moving_to_waypoint = True
+
         self._send_goal_future = self._action_client.send_goal_async(
             goal_msg, feedback_callback=self.feedback_callback)
         self._send_goal_future.add_done_callback(self.goal_response_callback)
@@ -106,7 +111,9 @@ class RmfToNav(Node):
 
     def get_result_callback(self, future):
         result = future.result().result
-        self.get_logger().info('Result: {0}'.format(result.status))
+        self.get_logger().info(
+            'GOAL REACHED >>>>>>>> Result: {0}'.format(result.status))
+        self.moving_to_waypoint = True
 
     def feedback_callback(self, feedback_msg):
         self.robot_current_pose = feedback_msg.feedback.current_pose
@@ -136,7 +143,7 @@ class RmfToNav(Node):
 
         self.get_logger().info("############### fleet_name ==="+str(self.fleet_name))
 
-    def timer_callback(self):
+    def timer_callback_automatic(self):
         self.get_logger().info("TIMER CALLBACK...")
         new_pose = Pose()
         p_x = 0.0
@@ -153,6 +160,29 @@ class RmfToNav(Node):
         new_pose.position.x = p_x
         new_pose.position.y = p_y
         self.send_nav_to_pose(new_pose)
+
+    def timer_callback(self):
+        self.get_logger().info("TIMER CALLBACK WAIT...")
+
+        if not self.moving_to_waypoint:
+            new_pose = Pose()
+            p_x = 0.0
+            p_y = 0.0
+
+            if self.pos1:
+                p_x = 11.45
+                p_y = -9.72
+                self.pos1 = False
+            else:
+                p_x = 9.10
+                p_y = -11.00
+                self.pos1 = True
+
+            new_pose.position.x = p_x
+            new_pose.position.y = p_y
+            self.send_nav_to_pose(new_pose)
+        else:
+            self.get_logger().info("MOVING TO A WAYPOINT...")
 
 
 def main(args=None):
