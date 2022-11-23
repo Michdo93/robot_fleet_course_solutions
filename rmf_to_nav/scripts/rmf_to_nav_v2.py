@@ -33,7 +33,7 @@ float32 distance_remaining
 """
 
 
-class NavToPoseClient(Node):
+class RmfToNav(Node):
 
     def __init__(self, name="barista_1", timer_period=0.1):
         super().__init__('nav_to_pose_action_client')
@@ -141,7 +141,7 @@ class NavToPoseClient(Node):
 def main(args=None):
     rclpy.init(args=args)
     try:
-        action_client = NavToPoseClient()
+        action_client = RmfToNav()
 
         num_threads = 4
         executor = MultiThreadedExecutor(num_threads=num_threads)
