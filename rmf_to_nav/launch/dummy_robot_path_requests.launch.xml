@@ -1,6 +1,6 @@
 <launch>
 
-    <arg name="robot_name" default="barista_2"/>
+    <arg name="robot_name" default="barista_1"/>
     <arg name="fleet_name" default="barista"/>
     <arg name="level_name" default="L1"/>
 

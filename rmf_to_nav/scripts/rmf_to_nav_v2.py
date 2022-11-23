@@ -109,9 +109,13 @@ class RmfToNav(Node):
             self.get_logger().info("I received New Robot Path Request: "+str(msg))
         else:
             self.get_logger().info("Robot Request not for this robot")
+            self.get_logger().info("msg.fleet_name="+str(msg.fleet_name) +
+                                   "//"+"self.fleet_name="+str(self.fleet_name))
+            self.get_logger().info("msg.robot_name="+str(msg.robot_name) +
+                                   "//"+"self.robot_name="+str(self.robot_name))
 
     def bat_state_listener_callback(self, msg):
-        self.get_logger().info('I received as Battery State: "%s"' % str(msg.percentage))
+        self.get_logger().debug('I received as Battery State: "%s"' % str(msg.percentage))
 
     def send_goal(self, new_pose):
         self.get_logger().info('Send Goal Start...')
