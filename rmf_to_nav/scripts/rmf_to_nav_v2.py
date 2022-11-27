@@ -60,6 +60,9 @@ class RmfToNav(Node):
         self.current_waypoint_location = None
         self.current_battery_percent = 100.0
 
+        self.translation_x = 0.0
+        self.translation_y = 0.0
+
         self._timer_period = timer_period
         self._state_pub_period = timer_robot_state_pub_period
 
@@ -190,8 +193,11 @@ class RmfToNav(Node):
         """
         out_location = Location()
 
-        out_location.x = in_pose.position.x
-        out_location.y = in_pose.position.y
+        try:
+            out_location.x = in_pose.position.x + self.translation_x
+            out_location.y = in_pose.position.y + self.translation_y
+        except Exception as ex:
+            self.get_logger().error('EXCEPTION='+str(ex))
 
         q = (in_pose.orientation.x, in_pose.orientation.y,
              in_pose.orientation.z, in_pose.orientation.w)
@@ -376,8 +382,12 @@ class RmfToNav(Node):
                 new_pose = Pose()
                 self.current_waypoint_location = self.robot_path_request_list.pop(
                     0)
-                new_pose.position.x = self.current_waypoint_location.x
-                new_pose.position.y = self.current_waypoint_location.y
+
+                try:
+                    new_pose.position.x = self.current_waypoint_location.x - + self.translation_x
+                    new_pose.position.y = self.current_waypoint_location.y - + self.translation_y
+                except Exception as ex:
+                    self.get_logger().error('EXCEPTION2='+str(ex))
 
                 new_pose.orientation = self.yaw_to_quat_msg(
                     self.current_waypoint_location.yaw)
