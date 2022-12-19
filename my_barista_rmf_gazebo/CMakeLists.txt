@@ -129,6 +129,7 @@ install(DIRECTORY
   dashboard_config
   adapter_config
   scripts
+  launch_experimental
   DESTINATION share/${PROJECT_NAME}
 )
 

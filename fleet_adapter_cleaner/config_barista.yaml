@@ -2,7 +2,7 @@
 # RMF Fleet parameters
 
 rmf_fleet:
-  name: "cleaner"
+  name: "barista"
   fleet_manager:
     ip: "127.0.0.1"
     port: 22013

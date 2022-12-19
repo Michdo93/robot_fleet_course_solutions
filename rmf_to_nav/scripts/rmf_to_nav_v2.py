@@ -60,7 +60,7 @@ class RmfToNav(Node):
         self.current_waypoint_location = None
         self.current_battery_percent = 100.0
 
-        self.translation_x = 0.0
+        self.translation_x = -0.5
         self.translation_y = 0.0
 
         self._timer_period = timer_period
@@ -99,6 +99,9 @@ class RmfToNav(Node):
             'fleet_name').get_parameter_value().string_value
 
         self.get_logger().info("############### fleet_name ==="+str(self.fleet_name))
+
+        self.get_logger().info("############### translation_x ==="+str(self.translation_x))
+        self.get_logger().info("############### translation_y ==="+str(self.translation_y))
 
     def init_subscribers(self):
 
@@ -194,8 +197,9 @@ class RmfToNav(Node):
         out_location = Location()
 
         try:
-            out_location.x = in_pose.position.x + self.translation_x
-            out_location.y = in_pose.position.y + self.translation_y
+            # TODO: COMMENTES TO GO STEP BY STEP
+            out_location.x = in_pose.position.x - self.translation_x
+            out_location.y = in_pose.position.y - self.translation_y
         except Exception as ex:
             self.get_logger().error('EXCEPTION='+str(ex))
 
@@ -321,7 +325,11 @@ class RmfToNav(Node):
                                    "//"+"self.robot_name="+str(self.robot_name))
 
     def bat_state_listener_callback(self, msg):
-        self.current_battery_percent = msg.percentage
+        """
+        We multiply by 100 because teh custom adapter reads in 100%
+        not in 1 percent
+        """
+        self.current_battery_percent = msg.percentage * 100.0
         self.get_logger().debug('I received as Battery State: "%s"' %
                                 str(self.current_battery_percent))
 
@@ -383,9 +391,11 @@ class RmfToNav(Node):
                 self.current_waypoint_location = self.robot_path_request_list.pop(
                     0)
 
+                # Location ALWAYS is in RMF coordinates
+                # BUT TH EPOSE WE HAVE TO SEND HAS TO BE IN MAP NAV COORDINATES
                 try:
-                    new_pose.position.x = self.current_waypoint_location.x - + self.translation_x
-                    new_pose.position.y = self.current_waypoint_location.y - + self.translation_y
+                    new_pose.position.x = self.current_waypoint_location.x + self.translation_x
+                    new_pose.position.y = self.current_waypoint_location.y + self.translation_y
                 except Exception as ex:
                     self.get_logger().error('EXCEPTION2='+str(ex))
 

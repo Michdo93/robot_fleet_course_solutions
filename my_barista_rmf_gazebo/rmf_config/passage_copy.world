@@ -76,7 +76,6 @@
         <a_nom_door>0.15</a_nom_door>
         <dx_min_door>0.01</dx_min_door>
         <f_max_door>500.0</f_max_door>
-        <namespace>sim</namespace>
         <door name="door1" type="SwingDoor" left_joint_name="empty_joint" right_joint_name="right_joint" />
       </plugin>
     </model>
@@ -180,7 +179,6 @@
         <a_nom_door>0.15</a_nom_door>
         <dx_min_door>0.01</dx_min_door>
         <f_max_door>500.0</f_max_door>
-        <namespace>sim</namespace>
         <door name="door2" type="DoubleSwingDoor" left_joint_name="left_joint" right_joint_name="right_joint" />
       </plugin>
     </model>
@@ -238,7 +236,6 @@
         <a_nom_door>0.08</a_nom_door>
         <dx_min_door>0.001</dx_min_door>
         <f_max_door>100.0</f_max_door>
-        <namespace>sim</namespace>
         <door name="door3" type="SlidingDoor" left_joint_name="empty_joint" right_joint_name="right_joint" />
       </plugin>
     </model>
@@ -342,7 +339,6 @@
         <a_nom_door>0.08</a_nom_door>
         <dx_min_door>0.001</dx_min_door>
         <f_max_door>100.0</f_max_door>
-        <namespace>sim</namespace>
         <door name="door4" type="DoubleSlidingDoor" left_joint_name="left_joint" right_joint_name="right_joint" />
       </plugin>
     </model>

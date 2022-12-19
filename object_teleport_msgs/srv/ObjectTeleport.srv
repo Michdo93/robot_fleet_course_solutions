@@ -1,0 +1,4 @@
+geometry_msgs/Pose new_pose
+string object_name
+---
+bool success

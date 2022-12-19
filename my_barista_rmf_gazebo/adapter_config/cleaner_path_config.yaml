@@ -23,3 +23,13 @@ cleaner:
             [10.6786, -11.4808, 0.0],
             [9.4754, -11.5309, 0.0]]
     finish_waypoint: "cleaning_zone_1"
+
+barista:
+  cleaning_zone_1:
+    level_name: "L1"
+    path: [ [9.4754, -10.7789, 0.0],
+            [10.0770, -11.2301, 0.0],
+            [10.6786, -11.2802, 0.0],
+            [10.6786, -11.4808, 0.0],
+            [9.4754, -11.5309, 0.0]]
+    finish_waypoint: "cleaning_zone_1"

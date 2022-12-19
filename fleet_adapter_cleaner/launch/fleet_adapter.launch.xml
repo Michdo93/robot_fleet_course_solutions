@@ -21,10 +21,10 @@
   </node>
 
     <!-- Is docked Fleet Publisher -->
-    <include file="$(find-pkg-share barista_dock_charger_station)/launch/start_fleet_robots_are_docked.launch.xml">
+    <!-- <include file="$(find-pkg-share barista_dock_charger_station)/launch/start_fleet_robots_are_docked.launch.xml">
       <arg name="fleet_name" value="$(var fleet_name)"/>
       <arg name="fleet_robots_number" value="$(var fleet_robots_number)"/>
-    </include>
+    </include> -->
 
   <!-- Fleet adapter -->
   <group if="$(var use_sim_time)">

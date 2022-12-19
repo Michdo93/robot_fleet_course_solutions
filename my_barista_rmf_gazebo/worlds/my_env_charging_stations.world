@@ -80,8 +80,51 @@
       <pose>8.464098 -7.599634 0.063208 0 0 2.619797</pose>
     </model>
 
+    <model name="manual_ingestor_0">
+      <static>1</static>
+      <include>
+        <uri>model://customer</uri>
+      </include>
+      <pose>11.201511 -10.434817 0 0 0 0</pose>
+    </model>
+
+    <model name="cute_mug">
+      <static>0</static>
+      <include>
+        <uri>model://cute_mug</uri>
+      </include>
+      <pose>9.000498 -10.419336 0.825669 0 0 0</pose>
+    </model>
 
 
+    <actor name="actor1">
+        <pose>9.5 -10.5 1.9 1.57 0 0</pose>
+        <skin>
+            <filename>kuma_ex2_idle.dae</filename>
+            <scale>0.05</scale>
+        </skin>
+
+        <animation name="idle">
+            <filename>kuma_ex2_idle.dae</filename>
+            <scale>1.0</scale>
+            <interpolate_x>false</interpolate_x>
+        </animation>
+        <animation name="waving">
+            <filename>kuma_ex2_wave.dae</filename>
+            <scale>1.0</scale>
+            <interpolate_x>false</interpolate_x>
+        </animation>
+        <animation name="working">
+            <filename>kuma_ex2_work.dae</filename>
+            <scale>1.0</scale>
+            <interpolate_x>false</interpolate_x>
+        </animation>
+
+
+        <plugin name="actor1_plugin" filename="libanimated_dispenser.so">
+            <animation_factor>5.1</animation_factor>
+        </plugin>
+    </actor>
 
     
     <light name='user_point_light_2' type='point'>

@@ -8,11 +8,11 @@
   "task": {
     "Delivery": {
       "option": {
-        "portable_cup_2": {
+        "happy_mug_deliver": {
           "pickup_place_name": "spot_10_H",
-          "pickup_dispenser": "bartender_dispenser_1",
+          "pickup_dispenser": "robot_arm_dispenser",
           "dropoff_place_name": "spot_13_H",
-          "dropoff_ingestor": "table_ingestor_1"
+          "dropoff_ingestor": "manual_ingestor_0"
         }
       }
     },

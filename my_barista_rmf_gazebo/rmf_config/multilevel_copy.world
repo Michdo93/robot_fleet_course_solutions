@@ -123,7 +123,6 @@
         <a_nom_door>0.08</a_nom_door>
         <dx_min_door>0.001</dx_min_door>
         <f_max_door>100.0</f_max_door>
-        <namespace>sim</namespace>
         <door name="door1" type="DoubleSlidingDoor" left_joint_name="left_joint" right_joint_name="right_joint" />
       </plugin>
     </model>
@@ -650,7 +649,6 @@
       </model>
       <plugin name="lift" filename="liblift.so">
         <lift_name>starbots_lift</lift_name>
-        <namespace>sim</namespace>
         <floor name="B1" elevation="0.0">
           <door_pair cabin_door="CabinDoor_starbots_lift_main_lift_door" shaft_door="ShaftDoor_starbots_lift_B1_main_lift_door" />
         </floor>
