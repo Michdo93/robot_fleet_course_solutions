@@ -20,6 +20,8 @@ from rclpy.action import ActionClient
 from panda_action_msgs.action import PandaMove
 from geometry_msgs.msg import Pose
 
+from object_teleport_msgs.srv import ObjectTeleport
+
 
 class PandaArmClient(Node):
 
@@ -59,6 +61,13 @@ class PandaRobotArmDispenser(Node):
             self.dispenser_request_cb,
             QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE),
             callback_group=self.group1)
+
+        self.object_teleport_client = self.create_client(
+            ObjectTeleport, '/object_teleporter')
+        while not self.object_teleport_client.wait_for_service(timeout_sec=1.0):
+            self.get_logger().info('service not available, waiting again...')
+
+        self.req = ObjectTeleport.Request()
 
         self.timer_period = 0.1
         self.timer = self.create_timer(
@@ -190,7 +199,21 @@ class PandaRobotArmDispenser(Node):
         result = future.result().result
         self.get_logger().info('Result: {0}'.format(result.result_status))
         self.dispensing_now_flag = False
+        # We call the teleport service to teleport the mug
+        self.send_request()
+        # We tell RMF that we finished
         self.send_dispenser_response(DispenserResult.SUCCESS)
+
+    def send_request(self):
+
+        self.req.new_pose.position.x = -1.0
+        self.req.new_pose.position.y = 1.0
+        self.req.new_pose.position.z = 0.2
+        self.req.object_name = "cute_mug_1"
+
+        self.get_logger().info("Teleport Object ="+str(self.req))
+        self.future = self.object_teleport_client.call_async(self.req)
+        self.get_logger().info("NO WAIT Teleport Object DONE")
 
     def feedback_callback(self, feedback_msg):
         feedback = feedback_msg.feedback
