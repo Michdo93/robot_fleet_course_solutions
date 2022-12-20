@@ -1,0 +1,10 @@
+<?xml version='1.0' ?>
+<launch>
+
+
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch_experimental/start_world_panda_arm.launch.py"/>
+
+    <!-- Barista Stuff -->
+    <!-- <include file="$(find-pkg-share barista_gazebo)/launch/start_barista_1_stuff.launch.xml"/> -->
+
+</launch>
