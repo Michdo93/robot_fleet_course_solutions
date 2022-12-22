@@ -53,12 +53,21 @@ def generate_launch_description():
 
     ###########################
 
+    ##############
+    # Barista
+    barista_description_package_name = "barista_description"
+    barista_description_install_dir = get_package_prefix(
+        barista_description_package_name)
+    ##############
+
     if 'GAZEBO_MODEL_PATH' in os.environ:
         os.environ['GAZEBO_MODEL_PATH'] = os.environ['GAZEBO_MODEL_PATH'] + ':' + install_dir + \
-            '/share' + ':' + extra_models_path + ':' + panda_install_dir + "/share"
+            '/share' + ':' + extra_models_path + ':' + panda_install_dir + \
+            "/share" + ':' + barista_description_install_dir + "/share"
     else:
         os.environ['GAZEBO_MODEL_PATH'] = install_dir + \
-            "/share" + ':' + extra_models_path + ':' + panda_install_dir + "/share"
+            "/share" + ':' + extra_models_path + ':' + panda_install_dir + \
+            "/share" + ':' + barista_description_install_dir + "/share"
 
     if 'GAZEBO_PLUGIN_PATH' in os.environ:
         os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + ':' + install_dir + '/lib' + ':' + \
