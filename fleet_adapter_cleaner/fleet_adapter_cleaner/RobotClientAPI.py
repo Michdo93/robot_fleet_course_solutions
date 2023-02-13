@@ -104,7 +104,7 @@ class RobotAPI:
             and the use case. For example, load/unload a cart for Deliverybot
             or begin cleaning a zone for a cleaning robot.
             Return True if the robot has accepted the request, else False'''
-        
+
         info = None
 
         url = self.prefix +\
@@ -177,9 +177,9 @@ class RobotAPI:
         except Exception as err:
             print(f'Other error: {err}')
         return False
-    
 
     # Ask the robot if its docked
+
     def robot_is_docked(self, robot_name: str):
         ''' Coomand to know if the robot is docked or not
             Return True if robot is docked. Else False'''
@@ -248,7 +248,7 @@ class RobotAPI:
         return None
 
     # Added for docking system
-    def call_docking_service(self,mode="DOCK"):
+    def call_docking_service(self, mode="DOCK"):
         """
         We call the service to dock or undock, depending on the mode
         It will dock the nearest station.

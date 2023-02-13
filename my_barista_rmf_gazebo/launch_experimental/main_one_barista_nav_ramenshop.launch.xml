@@ -1,0 +1,13 @@
+<?xml version='1.0' ?>
+<launch>
+
+ 
+    <include file="$(find-pkg-share barista_gazebo)/launch/start_ramenshop_world.launch.py"/>
+    <include file="$(find-pkg-share barista_gazebo)/launch/barista_1_ramenshop.launch.py"/>
+
+    <include file="$(find-pkg-share main_navigation)/launch/start_nav_barista_1_ramenshop.launch.xml"/>
+
+    <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch_experimental/barista_1_bat_system.launch.xml"/>
+
+
+</launch>

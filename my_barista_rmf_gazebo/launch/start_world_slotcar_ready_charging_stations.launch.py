@@ -20,6 +20,10 @@ def generate_launch_description():
     description_package_name = "dummy_barista_description"
     install_dir = get_package_prefix(description_package_name)
 
+    # Where the dummy barsita description models of the robots are
+    barista_description_package_name = "barista_description"
+    barista_install_dir = get_package_prefix(barista_description_package_name)
+
     # Add to path the models for Ingestors and Digestors
     extra_models_package = "my_barista_rmf_gazebo"
     extra_models_package_path = get_package_share_directory(
@@ -42,10 +46,10 @@ def generate_launch_description():
 
     if 'GAZEBO_MODEL_PATH' in os.environ:
         os.environ['GAZEBO_MODEL_PATH'] = os.environ['GAZEBO_MODEL_PATH'] + ':' + install_dir + \
-            '/share' + ':' + extra_models_path
+            '/share' + ':' + extra_models_path + ':' + barista_install_dir + '/share'
     else:
         os.environ['GAZEBO_MODEL_PATH'] = install_dir + \
-            "/share" + ':' + extra_models_path
+            "/share" + ':' + extra_models_path + ':' + barista_install_dir + '/share'
 
     if 'GAZEBO_PLUGIN_PATH' in os.environ:
         os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + ':' + install_dir + '/lib' + ':' + \
