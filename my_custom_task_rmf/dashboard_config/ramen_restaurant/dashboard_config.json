@@ -1,0 +1,28 @@
+{
+  "world_name": "Ramem Shop",
+  "valid_task": [
+    "Loop"
+  ],
+  "task": {
+    "Delivery": {},
+    "Loop": {
+      "places": [
+        "box_bot_1_charging_station",
+        "box_bot_2_charging_station",
+        "box_bot_3_charging_station",
+        "box_bot_1_in",
+        "box_bot_2_in",
+        "box_bot_3_in",
+        "table1",
+        "table2",
+        "table3",
+        "pantry_1",
+        "photo_1"
+      ]
+    },
+    "Clean": {},
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}
