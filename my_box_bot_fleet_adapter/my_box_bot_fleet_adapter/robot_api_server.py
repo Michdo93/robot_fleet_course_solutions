@@ -15,6 +15,7 @@ from std_msgs.msg import String
 from pydantic import BaseModel
 from typing import Optional
 from rmf_fleet_msgs.msg import RobotMode
+from box_bot_photo.srv import TakePhoto
 
 app = FastAPI(title="ROS2 Robot Rest API",
               description="This is the API for a ROS2 Fleet of robots using RMF",
@@ -128,18 +129,23 @@ class SimpleRobotApiServer(Node):
             else:
 
                 process_name = task.task
-
-                if "pick" in process_name:
-                    self.get_logger().info('Starting pick task..')
+                result = True
+                if "photo" in process_name:
+                    self.get_logger().info('>>>>>> Starting photo task..')
+                    # We set the task to false so that RMF waits until its done
+                    self.task_in_progress = False
+                    result = self.take_photo(robot_name)
                     self.publish_task_done(
-                        object_picked_name="cube_rubish", robot_name=robot_name)
-                    self.get_logger().info('Starting pick task..DONE')
+                        object_picked_name=process_name, robot_name=robot_name)
+                    self.task_in_progress = True
+                    self.get_logger().info('>>>>>> Take Photo task..DONE')
                 else:
                     self.get_logger().info('Process not supported by RobotHWI ='+str(process_name))
+                    result = False
 
                 self.get_logger().info('Process Done...')
 
-                data['success'] = True
+                data['success'] = result
                 return data
 
         @app.get('/'+self._fleet_name+'/stop_robot/',
@@ -190,6 +196,9 @@ class SimpleRobotApiServer(Node):
         dest_duration_list = len(self._robot_in_fleet_list) * [0.0]
         self.robot_dest_duration = dict(
             zip(self._robot_in_fleet_list, dest_duration_list))
+
+        # Init Taks vars
+        self.task_in_progress = True
 
     def init_subscribers(self):
 
@@ -243,6 +252,31 @@ class SimpleRobotApiServer(Node):
             '/robot_path_requests',
             qos_profile=qos_profile_system_default)
 
+        self.photo_publishers_dict = {}
+        for robot_name in self._robot_in_fleet_list:
+            topic_name = "/"+robot_name+"/take_photo"
+            pub = self.create_publisher(
+                String,
+                topic_name,
+                qos_profile=qos_profile_system_default)
+            self.photo_publishers_dict[robot_name] = pub
+
+    def take_photo(self, robot_name):
+        self.get_logger().error(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
+        if robot_name not in self.photo_publishers_dict:
+            self.get_logger().error("Robot not in dict==" +
+                                    str(self.photo_publishers_dict)+"-"+robot_name)
+            return False
+        else:
+            self.get_logger().error(">>>> Start Pub Take foto ")
+            take_photo_pub = self.photo_publishers_dict[robot_name]
+            take_photo_msg = String()
+            take_photo_msg.data = "/home/user/ros2_ws/src/box_bot_img"
+            take_photo_pub.publish(take_photo_msg)
+            self.get_logger().error(">>>>>>>>>>>>>>>>>>>>>>>>>> END take_photo PUBLISH")
+
+            return True  # Warning we are sending request without checking
+
     def get_robot_state(self, state, robot_name):
         """
         We format from the following message: RobotState
@@ -259,9 +293,11 @@ class SimpleRobotApiServer(Node):
         data['destination_arrival_duration'] = self.robot_dest_duration[robot_name]
         data['completed_nav_request'] = self.robot_completed_request(
             robot_name)
-        # TODO: We supose all teh tasks are finished inmediatelly when executed
-        data['completed_task_request'] = True
+        data['completed_task_request'] = self.check_completed_task()
         return data
+
+    def check_completed_task(self):
+        return self.task_in_progress
 
     def publish_task_done(self, object_picked_name, robot_name):
 

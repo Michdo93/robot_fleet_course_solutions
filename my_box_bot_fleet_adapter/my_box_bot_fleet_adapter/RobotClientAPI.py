@@ -168,7 +168,7 @@ class RobotAPI:
     def process_completed(self, robot_name: str):
         ''' Return True if the robot has successfully completed its previous
             process request. Else False.'''
-        # TODO: In reality this should be  related to the task, not the slotcar generated state
+
         response = self.data(robot_name)
         if response is not None and response.get('data') is not None:
             return response['data']['completed_task_request']

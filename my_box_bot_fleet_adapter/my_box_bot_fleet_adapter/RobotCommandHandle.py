@@ -74,7 +74,8 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         self.update_handle = None  # RobotUpdateHandle
         self.battery_soc = 1.0
         self.api = api
-        self.position = position  # (x,y,theta) in RMF coordinates (meters, radians)
+        # (x,y,theta) in RMF coordinates (meters, radians)
+        self.position = position
         self.initialized = False
         self.state = RobotState.IDLE
         self.dock_name = ""
@@ -126,7 +127,7 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
 
     def sleep_for(self, seconds):
         goal_time =\
-          self.node.get_clock().now() + Duration(nanoseconds=1e9*seconds)
+            self.node.get_clock().now() + Duration(nanoseconds=1e9*seconds)
         while (self.node.get_clock().now() <= goal_time):
             time.sleep(0.001)
 
@@ -154,10 +155,10 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
             self.clear()
 
     def follow_new_path(
-        self,
-        waypoints,
-        next_arrival_estimator,
-        path_finished_callback):
+            self,
+            waypoints,
+            next_arrival_estimator,
+            path_finished_callback):
 
         self.stop()
         self._quit_path_event.clear()
@@ -173,9 +174,9 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
         def _follow_path():
             target_pose = []
             while (
-                self.remaining_waypoints or
-                self.state == RobotState.MOVING or
-                self.state == RobotState.WAITING):
+                    self.remaining_waypoints or
+                    self.state == RobotState.MOVING or
+                    self.state == RobotState.WAITING):
                 # Check if we need to abort
                 if self._quit_path_event.is_set():
                     self.node.get_logger().info("Aborting previously followed "
@@ -252,12 +253,12 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                                 # The robot may either be on the previous
                                 # waypoint or the target one
                                 if self.target_waypoint.graph_index is not \
-                                    None and self.dist(self.position, target_pose) < 0.5:
+                                        None and self.dist(self.position, target_pose) < 0.5:
                                     self.on_waypoint = self.target_waypoint.graph_index
                                 elif self.last_known_waypoint_index is not \
                                     None and self.dist(
-                                    self.position, self.graph.get_waypoint(
-                                      self.last_known_waypoint_index).location) < 0.5:
+                                        self.position, self.graph.get_waypoint(
+                                        self.last_known_waypoint_index).location) < 0.5:
                                     self.on_waypoint = self.last_known_waypoint_index
                                 else:
                                     self.on_lane = None  # update_off_grid()
@@ -268,7 +269,8 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                         # remaining travel duration, replace the API call
                         # below with an estimation
                         # ------------------------ #
-                        duration = self.api.navigation_remaining_duration(self.name)
+                        duration = self.api.navigation_remaining_duration(
+                            self.name)
                         if self.path_index is not None:
                             self.next_arrival_estimator(
                                 self.path_index, timedelta(seconds=duration))
@@ -316,23 +318,20 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                 self.on_waypoint = None
                 self.on_lane = None
             self.sleep_for(0.1)
-            # ------------------------ #
-            # IMPLEMENT YOUR CODE HERE #
-            # With whatever logic you need for docking #
-            # ------------------------ #
-            while (not self.api.docking_completed(self.name)):
+
+            while (not self.api.process_completed(self.name)):
                 # Check if we need to abort
                 if self._quit_dock_event.is_set():
                     self.node.get_logger().info("Aborting docking")
                     return
-                self.node.get_logger().info("Robot is docking...")
+                self.node.get_logger().info("Robot is processing Task...")
                 self.sleep_for(0.1)
 
             with self._lock:
                 self.on_waypoint = self.dock_waypoint_index
                 self.dock_waypoint_index = None
                 self.docking_finished_callback()
-                self.node.get_logger().info("Docking completed")
+                self.node.get_logger().info(">>>>>>> Task completed")
 
         self._dock_thread = threading.Thread(target=_dock)
         self._dock_thread.start()
@@ -418,7 +417,7 @@ class RobotCommandHandle(adpt.RobotCommandHandle):
                     self.position, self.dock_waypoint_index)
             # if robot is merging into a waypoint
             elif (self.target_waypoint is not None and
-                self.target_waypoint.graph_index is not None):
+                  self.target_waypoint.graph_index is not None):
                 self.update_handle.update_off_grid_position(
                     self.position, self.target_waypoint.graph_index)
             else:  # if robot is lost
