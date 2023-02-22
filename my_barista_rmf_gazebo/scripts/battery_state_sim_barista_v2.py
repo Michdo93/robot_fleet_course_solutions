@@ -95,20 +95,18 @@ class BatterySim(Node):
         self.init_battery_values()
 
         self.timer = self.create_timer(
-            self._battery_update_period, 
-            self.timer_callback, 
+            self._battery_update_period,
+            self.timer_callback,
             callback_group=self.group1)
-        
 
-        name_of_update_batery_topic = "/" + self.barista_name + "/" + 'update_battery_charge_state'
-        self.subscriber= self.create_subscription(
+        name_of_update_batery_topic = "/" + self.barista_name + \
+            "/" + 'update_battery_charge_state'
+        self.subscriber = self.create_subscription(
             String,
             name_of_update_batery_topic,
             self.bat_state_listener_callback,
             QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT),
             callback_group=self.group1)
-        
-
 
     def bat_state_listener_callback(self, msg):
         self.get_logger().info('I received as Charging State: "%s"' % str(msg))
@@ -133,7 +131,6 @@ class BatterySim(Node):
                 self.get_logger().warning("FAST DISCHARGE STARTED")
             else:
                 self.get_logger().error("############### CHARGING STATE ERROR ==="+str(msg.data))
-
 
     def getting_params(self):
 
@@ -179,7 +176,7 @@ class BatterySim(Node):
             self.battery_msg.charge / self.battery_msg.design_capacity)
 
         # Status
-        
+
         self.battery_msg.power_supply_health = self.battery_msg.POWER_SUPPLY_HEALTH_GOOD
         self.battery_msg.power_supply_technology = self.battery_msg.POWER_SUPPLY_TECHNOLOGY_LION
         self.battery_msg.present = True
@@ -189,12 +186,11 @@ class BatterySim(Node):
             self.battery_msg.voltage]*self.num_of_sim_cells
         self.battery_msg.cell_temperature = [
             self.battery_msg.temperature]*self.num_of_sim_cells
-        
+
         self.battery_msg.location = "SIM-SLOT-1"
         self.battery_msg.serial_number = "TheConstructs-" + self.barista_name
 
         self.battery_msg_pub.publish(self.battery_msg)
-
 
     def update_pub_battery_values(self, delta_time=0.1):
         """
@@ -230,7 +226,6 @@ class BatterySim(Node):
             self.battery_msg.charge = self._min_charge
             self.battery_msg.power_supply_status = self.battery_msg.POWER_SUPPLY_STATUS_UNKNOWN
 
-
         self.battery_msg.percentage = (
             self.battery_msg.charge / self.battery_msg.design_capacity)
 
@@ -242,11 +237,11 @@ def main(args=None):
     try:
         battery_state_node = BatterySim(battery_update_period=0.1,
                                         nominal_current=0.01)
-        
+
         num_threads = 2
         executor = MultiThreadedExecutor(num_threads=num_threads)
         executor.add_node(battery_state_node)
-        
+
         try:
             executor.spin()
         finally:
@@ -255,6 +250,7 @@ def main(args=None):
 
     finally:
         rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

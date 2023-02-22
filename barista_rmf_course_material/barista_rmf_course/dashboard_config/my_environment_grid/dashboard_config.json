@@ -1,0 +1,49 @@
+{
+  "world_name": "My environment World",
+  "valid_task": [
+    "Loop",
+    "Clean",
+    "Delivery"
+  ],
+  "task": {
+    "Delivery": {
+      "option": {
+        "portable_cup_2": {
+          "pickup_place_name": "spot_10_H",
+          "pickup_dispenser": "bartender_dispenser_1",
+          "dropoff_place_name": "spot_13_H",
+          "dropoff_ingestor": "table_ingestor_1"
+        }
+      }
+    },
+    "Loop": {
+      "places": [
+        "barista_1_charging_station",
+        "barista_2_charging_station",
+        "mule_charging_station",
+        "spot_1",
+        "spot_2",
+        "spot_3_H",
+        "spot_4",
+        "spot_5",
+        "spot_6",
+        "spot_7",
+        "spot_8",
+        "spot_9",
+        "spot_10_H",
+        "spot_11",
+        "spot_12",
+        "spot_13_H"
+      ]
+    },
+    "Clean": {
+      "option": [
+        "target_1",
+        "target_2"
+      ]
+    },
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}

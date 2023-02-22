@@ -94,7 +94,7 @@ foreach(path ${traffic_editor_paths})
 
   message(NOTICE "....Generating Lane Graphs in  ${output_nav_graphs_dir}...DONE")
 
-  ##############################################################################
+##############################################################################
   # Copy Generated Map to package with different name
   ##############################################################################
 
@@ -129,12 +129,10 @@ install(DIRECTORY
   dashboard_config
   adapter_config
   scripts
-  launch_experimental
   DESTINATION share/${PROJECT_NAME}
 )
 
 install(PROGRAMS
   scripts/battery_state_sim_barista_v2.py
-  scripts/dispatch_patrol.py
   DESTINATION lib/${PROJECT_NAME}
 )

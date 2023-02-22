@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+
+<robot name="kobuki_sim" xmlns:xacro="http://ros.org/wiki/xacro">
+
+	<gazebo reference="wheel_left_link">
+		<mu1>1.0</mu1>
+		<mu2>1.0</mu2>
+		<kp>1000000.0</kp>
+		<kd>100.0</kd>
+		<minDepth>0.001</minDepth>
+		<maxVel>1.0</maxVel>
+		</gazebo>
+
+		<gazebo reference="wheel_right_link">
+		<mu1>1.0</mu1>
+		<mu2>1.0</mu2>
+		<kp>1000000.0</kp>
+		<kd>100.0</kd>
+		<minDepth>0.001</minDepth>
+		<maxVel>1.0</maxVel>
+		</gazebo>
+		
+		<gazebo reference="caster_front_link">
+		<mu1>0.0</mu1>
+		<mu2>0.0</mu2>
+		<kp>1000000.0</kp>
+		<kd>100.0</kd>
+		<minDepth>0.001</minDepth>
+		<maxVel>1.0</maxVel>
+		</gazebo>
+		
+		<gazebo reference="caster_back_link">
+		<mu1>0.0</mu1>
+		<mu2>0.0</mu2>
+		<kp>1000000.0</kp>
+		<kd>100.0</kd>
+		<minDepth>0.001</minDepth>
+		<maxVel>1.0</maxVel>
+		</gazebo>
+
+
+	<xacro:arg name="robot_name" default="barista_X"/>
+
+ 	 <xacro:macro name="kobuki_sim" params="robot_name">
+
+		<gazebo>
+			<plugin name='${robot_name}_diff_drive' filename='libgazebo_ros_diff_drive.so'>
+				<ros>
+					<namespace>/</namespace>
+					<argument>cmd_vel:=${robot_name}/cmd_vel</argument>
+					<argument>odom:=${robot_name}/odom</argument>
+				</ros>
+
+				<!-- wheels -->
+				<left_joint>${robot_name}/joint_tire_left</left_joint>
+				<right_joint>${robot_name}/joint_tire_right</right_joint>
+
+				<!-- kinematics -->
+				<wheel_separation>0.4</wheel_separation>
+				<wheel_diameter>0.1</wheel_diameter>
+
+				<!-- limits -->
+				<max_wheel_torque>20</max_wheel_torque>
+				<max_wheel_acceleration>1.0</max_wheel_acceleration>
+
+				<!-- output -->
+				<publish_odom>true</publish_odom>
+				<publish_odom_tf>true</publish_odom_tf>
+				<publish_wheel_tf>false</publish_wheel_tf>
+				
+
+				<odometry_frame>${robot_name}/odom</odometry_frame>
+				<robot_base_frame>${robot_name}/base_footprint</robot_base_frame>
+			</plugin>
+		</gazebo>
+	
+	
+          
+  </xacro:macro>
+
+
+  <xacro:macro name="kobuki_sim_slotcar" params="robot_name">
+	 
+		<gazebo>
+			<plugin name="${robot_name}_slotcar" filename="libslotcar.so">
+				<nominal_drive_speed>0.7</nominal_drive_speed>
+				<nominal_drive_acceleration>0.25</nominal_drive_acceleration>
+				<max_drive_acceleration>0.75</max_drive_acceleration>
+				<nominal_turn_speed>0.6</nominal_turn_speed>
+				<nominal_turn_acceleration>1.5</nominal_turn_acceleration>
+				<max_turn_acceleration>2.0</max_turn_acceleration>
+				<tire_radius>0.1</tire_radius>
+				<base_width>0.3206</base_width>
+				<stop_distance>0.01</stop_distance>
+				<stop_radius>0.01</stop_radius>
+			</plugin>
+		</gazebo>	
+  </xacro:macro>
+</robot>

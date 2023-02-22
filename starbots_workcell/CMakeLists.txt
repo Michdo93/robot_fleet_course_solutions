@@ -11,8 +11,6 @@ find_package(rclpy REQUIRED)
 find_package(rmf_fleet_msgs REQUIRED)
 find_package(rmf_dispenser_msgs REQUIRED)
 find_package(rmf_ingestor_msgs REQUIRED)
-find_package(object_teleport_msgs REQUIRED)
-
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -33,8 +31,5 @@ install(PROGRAMS
   scripts/manual_dispenser_v2.py
   scripts/ros2_human_interface.py
   scripts/manual_ingestor_v2.py
-  scripts/robot_arm_panda_dispenser.py
-  scripts/object_teleporter_server.py
-  scripts/object_teleporter_client.py
   DESTINATION lib/${PROJECT_NAME}
 )

@@ -24,7 +24,8 @@
       </plugin>
     </gui>
 
-    <model name="human_worker_1">
+
+   <model name="human_worker_1">
       <static>1</static>
       <include>
         <uri>model://human_worker</uri>
@@ -50,6 +51,16 @@
     </model>
 
 
+    <model name="charging_station_1">
+      <static>1</static>
+      <include>
+        <uri>model://charging_station_v2</uri>
+      </include>
+      <pose>0.447 -2.9546 -3.938 0 0 3.1416</pose>
+    </model>
+
+
+    
     <model name="door1">
       <pose>5.110882837783333 -2.877829604868979 0.0 0 0 1.565694700945359</pose>
       <link name="right">

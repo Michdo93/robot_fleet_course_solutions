@@ -1,8 +1,0 @@
-<?xml version='1.0' ?>
-<launch>
-
-  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_free_flee.launch.xml"/>
-  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_free_fleet_mule.launch.xml"/>
-
-
-</launch>

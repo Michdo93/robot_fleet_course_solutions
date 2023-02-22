@@ -1,0 +1,994 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <asset>
+    <contributor>
+      <author>Blender User</author>
+      <authoring_tool>Blender 3.4.1 commit date:2022-12-19, commit time:17:00, hash:55485cb379f7</authoring_tool>
+    </contributor>
+    <created>2023-02-16T12:12:28</created>
+    <modified>2023-02-16T12:12:28</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="Material_003-effect">
+      <profile_COMMON>
+        <newparam sid="shelves_png-surface">
+          <surface type="2D">
+            <init_from>shelves_png</init_from>
+          </surface>
+        </newparam>
+        <newparam sid="shelves_png-sampler">
+          <sampler2D>
+            <source>shelves_png-surface</source>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <texture texture="shelves_png-sampler" texcoord="Cube_003-mesh-map-0"/>
+            </diffuse>
+            <index_of_refraction>
+              <float sid="ior">1.45</float>
+            </index_of_refraction>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="Material_001-effect">
+      <profile_COMMON>
+        <newparam sid="boxes_png-surface">
+          <surface type="2D">
+            <init_from>boxes_png</init_from>
+          </surface>
+        </newparam>
+        <newparam sid="boxes_png-sampler">
+          <sampler2D>
+            <source>boxes_png-surface</source>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <texture texture="boxes_png-sampler" texcoord="Cube_012-mesh-map-0"/>
+            </diffuse>
+            <index_of_refraction>
+              <float sid="ior">1.45</float>
+            </index_of_refraction>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="Material_002-effect">
+      <profile_COMMON>
+        <newparam sid="floor_png-surface">
+          <surface type="2D">
+            <init_from>floor_png</init_from>
+          </surface>
+        </newparam>
+        <newparam sid="floor_png-sampler">
+          <sampler2D>
+            <source>floor_png-surface</source>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <texture texture="floor_png-sampler" texcoord="Cube_020-mesh-map-0"/>
+            </diffuse>
+            <index_of_refraction>
+              <float sid="ior">1.45</float>
+            </index_of_refraction>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_images>
+    <image id="boxes_png" name="boxes_png">
+      <init_from>boxes.png</init_from>
+    </image>
+    <image id="floor_png" name="floor_png">
+      <init_from>floor.png</init_from>
+    </image>
+    <image id="shelves_png" name="shelves_png">
+      <init_from>shelves.png</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="Material_003-material" name="Material.003">
+      <instance_effect url="#Material_003-effect"/>
+    </material>
+    <material id="Material_001-material" name="Material.001">
+      <instance_effect url="#Material_001-effect"/>
+    </material>
+    <material id="Material_002-material" name="Material.002">
+      <instance_effect url="#Material_002-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="Cube_003-mesh" name="Cube.003">
+      <mesh>
+        <source id="Cube_003-mesh-positions">
+          <float_array id="Cube_003-mesh-positions-array" count="24">0.5055192 0.007615387 -11.31418 0.5055192 0.007570981 1.885917 0.5055195 -0.6611526 -11.31418 0.5055195 -0.6611526 1.885917 -6.15705e-4 0.007570803 -11.31418 -6.15705e-4 0.007570803 1.885917 -6.15487e-4 -0.6611528 -11.31418 -6.15487e-4 -0.6611528 1.885917</float_array>
+          <technique_common>
+            <accessor source="#Cube_003-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_003-mesh-normals">
+          <float_array id="Cube_003-mesh-normals-array" count="36">1 5.40154e-7 0 3.53293e-7 -1 0 -1 -3.25802e-7 0 -8.79709e-5 1 0 -1.48612e-6 0 -1 0 0 1 1 3.24114e-7 0 3.53293e-7 -1 0 -1 -3.26224e-7 0 -3.53291e-7 1 3.35956e-6 0 0 -1 -1.20542e-7 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_003-mesh-normals-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_003-mesh-map-0">
+          <float_array id="Cube_003-mesh-map-0-array" count="72">0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_003-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_003-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_003-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_003-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_003-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_003-mesh-map-0" offset="2" set="0"/>
+          <p>1 0 0 2 0 1 0 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 2 4 12 4 4 13 0 4 14 3 5 15 5 5 16 7 5 17 1 6 18 3 6 19 2 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 2 10 30 6 10 31 4 10 32 3 11 33 1 11 34 5 11 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_002-mesh" name="Cube.002">
+      <mesh>
+        <source id="Cube_002-mesh-positions">
+          <float_array id="Cube_002-mesh-positions-array" count="24">0.5055192 0.007567763 -11.31418 0.5055192 0.007570981 1.904892 0.5055195 -0.6611526 -11.31418 0.5055195 -0.6611526 1.904892 -6.15705e-4 0.007570803 -11.31418 -6.15705e-4 0.007570803 1.904892 -6.15487e-4 -0.6611528 -11.31418 -6.15487e-4 -0.6611528 1.904892</float_array>
+          <technique_common>
+            <accessor source="#Cube_002-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_002-mesh-normals">
+          <float_array id="Cube_002-mesh-normals-array" count="36">1 3.2365e-7 0 3.53293e-7 -1 0 -1 -3.25966e-7 0 6.12283e-6 1 0 0 0 -1 0 0 1 1 5.39414e-7 0 3.53293e-7 -1 0 -1 -3.25966e-7 0 -3.53293e-7 1 -2.47981e-7 -1.49651e-6 0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_002-mesh-normals-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_002-mesh-map-0">
+          <float_array id="Cube_002-mesh-map-0-array" count="72">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_002-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_002-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_002-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_002-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_002-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_002-mesh-map-0" offset="2" set="0"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 6 10 30 4 10 31 0 10 32 3 11 33 1 11 34 5 11 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_001-mesh" name="Cube.001">
+      <mesh>
+        <source id="Cube_001-mesh-positions">
+          <float_array id="Cube_001-mesh-positions-array" count="24">0.5055192 0.007615387 -11.31418 0.5055192 0.007570981 1.885917 0.5055195 -0.6611526 -11.31418 0.5055195 -0.6611526 1.885917 -6.15705e-4 0.007570803 -11.31418 -6.15705e-4 0.007570803 1.885917 -6.15487e-4 -0.6611528 -11.31418 -6.15487e-4 -0.6611528 1.885917</float_array>
+          <technique_common>
+            <accessor source="#Cube_001-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_001-mesh-normals">
+          <float_array id="Cube_001-mesh-normals-array" count="36">1 5.40154e-7 0 3.53293e-7 -1 0 -1 -3.25802e-7 0 -8.79709e-5 1 0 -1.48612e-6 0 -1 0 0 1 1 3.24114e-7 0 3.53293e-7 -1 0 -1 -3.26224e-7 0 -3.53291e-7 1 3.35956e-6 0 0 -1 -1.20542e-7 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_001-mesh-normals-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_001-mesh-map-0">
+          <float_array id="Cube_001-mesh-map-0-array" count="72">0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_001-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_001-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_001-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_001-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_001-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_001-mesh-map-0" offset="2" set="0"/>
+          <p>1 0 0 2 0 1 0 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 2 4 12 4 4 13 0 4 14 3 5 15 5 5 16 7 5 17 1 6 18 3 6 19 2 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 2 10 30 6 10 31 4 10 32 3 11 33 1 11 34 5 11 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_006-mesh" name="Cube.006">
+      <mesh>
+        <source id="Cube_006-mesh-positions">
+          <float_array id="Cube_006-mesh-positions-array" count="24">0.5055192 0.007567763 -11.31418 0.5055192 0.007570981 1.904892 0.5055195 -0.6611526 -11.31418 0.5055195 -0.6611526 1.904892 -6.15705e-4 0.007570803 -11.31418 -6.15705e-4 0.007570803 1.904892 -6.15487e-4 -0.6611528 -11.31418 -6.15487e-4 -0.6611528 1.904892</float_array>
+          <technique_common>
+            <accessor source="#Cube_006-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_006-mesh-normals">
+          <float_array id="Cube_006-mesh-normals-array" count="36">1 3.2365e-7 0 3.53293e-7 -1 0 -1 -3.25966e-7 0 6.12283e-6 1 0 0 0 -1 0 0 1 1 5.39414e-7 0 3.53293e-7 -1 0 -1 -3.25966e-7 0 -3.53293e-7 1 -2.47981e-7 -1.49651e-6 0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_006-mesh-normals-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_006-mesh-map-0">
+          <float_array id="Cube_006-mesh-map-0-array" count="72">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_006-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_006-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_006-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_006-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_006-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_006-mesh-map-0" offset="2" set="0"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 6 10 30 4 10 31 0 10 32 3 11 33 1 11 34 5 11 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_007-mesh" name="Cube.007">
+      <mesh>
+        <source id="Cube_007-mesh-positions">
+          <float_array id="Cube_007-mesh-positions-array" count="24">3.050971 0.01322561 -0.311486 3.050971 0.01328611 0.05352771 3.041552 -12.02541 -0.311486 3.041552 -12.02541 0.05352771 -0.003704488 0.0132851 -0.311486 -0.003704488 0.0132851 0.05352771 -0.003700554 -12.02788 -0.311486 -0.003700554 -12.02788 0.05352771</float_array>
+          <technique_common>
+            <accessor source="#Cube_007-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_007-mesh-normals">
+          <float_array id="Cube_007-mesh-normals-array" count="36">0.9999997 -7.82382e-4 0 8.11104e-4 -0.9999997 0 -1 -3.26743e-7 0 1.94751e-5 1 0 0 0 -1 0 0 1 0.9999997 -7.82378e-4 1.28859e-7 8.11104e-4 -0.9999997 0 -1 -3.2669e-7 0 -3.30495e-7 1 -1.65744e-4 0 0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_007-mesh-normals-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_007-mesh-map-0">
+          <float_array id="Cube_007-mesh-map-0-array" count="72">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_007-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_007-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_007-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_007-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_007-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_007-mesh-map-0" offset="2" set="0"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 2 4 12 4 4 13 0 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 2 10 30 6 10 31 4 10 32 3 11 33 1 11 34 5 11 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_008-mesh" name="Cube.008">
+      <mesh>
+        <source id="Cube_008-mesh-positions">
+          <float_array id="Cube_008-mesh-positions-array" count="24">3.041548 0.1383221 -0.3196681 3.041548 0.138382 0.05493372 3.041552 -11.89931 -0.3196681 3.041552 -11.89931 0.05493372 -0.003704488 0.138381 -0.3196681 -0.003704488 0.138381 0.05493372 -0.003700554 -11.89931 -0.3196681 -0.003700554 -11.89931 0.05493372</float_array>
+          <technique_common>
+            <accessor source="#Cube_008-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_008-mesh-normals">
+          <float_array id="Cube_008-mesh-normals-array" count="33">1 3.17234e-7 0 0 -1 0 -1 -3.26785e-7 0 1.9343e-5 1 0 0 0 -1 0 0 1 1 3.17233e-7 0 -1 -3.26785e-7 0 -3.27848e-7 1 -1.59937e-4 0 0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_008-mesh-normals-array" count="11" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_008-mesh-map-0">
+          <float_array id="Cube_008-mesh-map-0-array" count="72">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_008-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_008-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_008-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_008-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_008-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_008-mesh-map-0" offset="2" set="0"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 1 21 7 1 22 6 1 23 7 7 24 5 7 25 4 7 26 5 8 27 1 8 28 0 8 29 6 9 30 4 9 31 0 9 32 3 10 33 1 10 34 5 10 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_009-mesh" name="Cube.009">
+      <mesh>
+        <source id="Cube_009-mesh-positions">
+          <float_array id="Cube_009-mesh-positions-array" count="24">3.041548 0.01341861 -0.3037217 3.041548 0.01328533 0.0521934 3.041552 -12.03231 -0.3037217 3.041552 -12.03231 0.0521934 -0.003704488 0.01347595 -0.3037217 -0.003704488 0.01328432 0.0521934 -0.003700554 -12.03231 -0.3037217 -0.003700554 -12.03231 0.0521934</float_array>
+          <technique_common>
+            <accessor source="#Cube_009-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_009-mesh-normals">
+          <float_array id="Cube_009-mesh-normals-array" count="33">1 3.33666e-7 0 0 -1 0 -1 -3.26604e-7 0 1.88292e-5 1 5.38255e-4 0 0 -1 0 0 1 1 3.3367e-7 0 -1 -3.26555e-7 0 -3.3182e-7 1 3.74299e-4 0 0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_009-mesh-normals-array" count="11" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_009-mesh-map-0">
+          <float_array id="Cube_009-mesh-map-0-array" count="72">0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.375 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_009-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_009-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_009-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_009-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_009-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_009-mesh-map-0" offset="2" set="0"/>
+          <p>1 0 0 2 0 1 0 0 2 3 1 3 6 1 4 2 1 5 6 2 6 5 2 7 4 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 1 6 18 3 6 19 2 6 20 3 1 21 7 1 22 6 1 23 6 7 24 7 7 25 5 7 26 5 8 27 1 8 28 0 8 29 6 9 30 4 9 31 0 9 32 3 10 33 1 10 34 5 10 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_010-mesh" name="Cube.010">
+      <mesh>
+        <source id="Cube_010-mesh-positions">
+          <float_array id="Cube_010-mesh-positions-array" count="24">3.041548 0.1403024 -0.3152193 3.041548 0.140363 0.05416917 3.041552 -11.90299 -0.3152193 3.041552 -11.90299 0.05416917 -0.003704488 0.140362 -0.3152193 -0.003704488 0.140362 0.05416917 -0.003700554 -11.90299 -0.3152193 -0.003700554 -11.90299 0.05416917</float_array>
+          <technique_common>
+            <accessor source="#Cube_010-mesh-positions-array" count="8" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_010-mesh-normals">
+          <float_array id="Cube_010-mesh-normals-array" count="33">1 3.21561e-7 0 0 -1 0 -1 -3.26688e-7 0 1.95681e-5 1 0 0 0 -1 0 0 1 1 3.75152e-7 0 -1 -3.26636e-7 0 -3.27847e-7 1 -1.64102e-4 0 0 -1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_010-mesh-normals-array" count="11" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_010-mesh-map-0">
+          <float_array id="Cube_010-mesh-map-0-array" count="72">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_010-mesh-map-0-array" count="36" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_010-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_010-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="12">
+          <input semantic="VERTEX" source="#Cube_010-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_010-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_010-mesh-map-0" offset="2" set="0"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 1 21 7 1 22 6 1 23 7 7 24 5 7 25 4 7 26 5 8 27 1 8 28 0 8 29 6 9 30 4 9 31 0 9 32 3 10 33 1 10 34 5 10 35</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_012-mesh" name="Cube.012">
+      <mesh>
+        <source id="Cube_012-mesh-positions">
+          <float_array id="Cube_012-mesh-positions-array" count="768">0.8601795 0.9587715 -0.9108107 0.8601795 0.9587715 0.9108107 0.9587715 -0.8601795 -0.9108107 0.9587715 -0.8601795 0.9108107 -0.9587715 0.8601795 -0.9108107 -0.9587715 0.8601795 0.9108107 -0.8601795 -0.9587715 -0.9108107 -0.8601795 -0.9587715 0.9108107 1.057419 3.182029 -0.9108116 1.057419 3.182029 0.9108098 0.7355294 1.389072 -0.9108116 0.7355294 1.389072 0.9108098 -0.7355371 3.503918 -0.9108116 -0.7355371 3.503918 0.9108098 -1.057427 1.710962 -0.9108116 -1.057427 1.710962 0.9108098 0.9325123 8.922273 -0.9238243 0.9325123 8.922273 0.8977971 0.8885652 7.101179 -0.9238243 0.8885652 7.101179 0.8977971 -0.8885783 8.966219 -0.9238243 -0.8885783 8.966219 0.8977971 -0.9325259 7.145127 -0.9238243 -0.9325259 7.145127 0.8977971 1.185509 2.598831 2.199362 1.185509 2.598831 4.020983 0.5036908 0.9096219 2.199362 0.5036908 0.9096219 4.020983 -0.5037 3.280649 2.199362 -0.5037 3.280649 4.020983 -1.185518 1.59144 2.199362 -1.185518 1.59144 4.020983 0.8516353 6.575084 2.199362 0.8516353 6.575084 4.020983 0.9663594 4.757079 2.199362 0.9663594 4.757079 4.020983 -0.9663695 6.460361 2.199362 -0.9663695 6.460361 4.020983 -0.8516457 4.642356 2.199362 -0.8516457 4.642356 4.020983 0.2275589 6.876539 -0.9238243 0.2275589 6.876539 0.8977971 1.267814 5.381156 -0.9238243 1.267814 5.381156 0.8977971 -1.267824 5.836285 -0.9238243 -1.267824 5.836285 0.8977971 -0.2275689 4.3409 -0.9238243 -0.2275689 4.3409 0.8977971 1.286688 0.6361265 8.478686 1.286688 0.6361265 10.3003 0.05981671 -0.7103844 8.478686 0.05981671 -0.7103844 10.3003 -0.05982291 1.862997 8.478686 -0.05982291 1.862997 10.3003 -1.286694 0.5164868 8.478686 -1.286694 0.5164868 10.3003 0.6641899 7.623023 5.33468 0.6641899 7.623023 7.156301 1.103624 5.8552 5.33468 1.103624 5.8552 7.156301 -1.103634 7.183588 5.33468 -1.103634 7.183588 7.156301 -0.6641995 5.415765 5.33468 -0.6641995 5.415765 7.156301 0.8601715 15.62703 -0.9108116 0.8601715 15.62703 0.9108098 0.9587636 13.80808 -0.9108116 0.9587636 13.80808 0.9108098 -0.9587795 15.52844 -0.9108116 -0.9587795 15.52844 0.9108098 -0.8601874 13.70949 -0.9108116 -0.8601874 13.70949 0.9108098 1.057412 17.85029 -0.9108125 1.057412 17.85029 0.9108089 0.7355227 16.05734 -0.9108125 0.7355227 16.05734 0.9108089 -0.7355438 18.17219 -0.9108125 -0.7355438 18.17219 0.9108089 -1.057433 16.37923 -0.9108125 -1.057433 16.37923 0.9108089 0.9325061 23.59053 -0.9238253 0.9325061 23.59053 0.8977962 0.8885588 21.76945 -0.9238253 0.8885588 21.76945 0.8977962 -0.8885849 23.63449 -0.9238253 -0.8885849 23.63449 0.8977962 -0.9325324 21.81339 -0.9238253 -0.9325324 21.81339 0.8977962 1.185503 17.26709 2.199361 1.185503 17.26709 4.020982 0.5036844 15.57789 2.199361 0.5036844 15.57789 4.020982 -0.5037066 17.94892 2.199361 -0.5037066 17.94892 4.020982 -1.185525 16.25971 2.199361 -1.185525 16.25971 4.020982 0.8516293 21.24335 2.199361 0.8516293 21.24335 4.020982 0.9663531 19.42534 2.199361 0.9663531 19.42534 4.020982 -0.966376 21.12862 2.199361 -0.966376 21.12862 4.020982 -0.8516522 19.31062 2.199361 -0.8516522 19.31062 4.020982 0.2275525 21.54481 -0.9238253 0.2275525 21.54481 0.8977962 1.267808 20.04942 -0.9238253 1.267808 20.04942 0.8977962 -1.267831 20.50455 -0.9238253 -1.267831 20.50455 0.8977962 -0.2275756 19.00917 -0.9238253 -0.2275756 19.00917 0.8977962 0.6641821 22.29129 5.334679 0.6641821 22.29129 7.156301 1.103616 20.52347 5.334679 1.103616 20.52347 7.156301 -1.103642 21.85185 5.334679 -1.103642 21.85185 7.156301 -0.6642076 20.08403 5.334679 -0.6642076 20.08403 7.156301 10.73199 30.69954 -0.9238243 10.73199 30.69954 0.8977971 8.910954 30.7457 -0.9238243 8.910954 30.7457 0.8977971 10.77814 32.52058 -0.9238243 10.77814 32.52058 0.8977971 8.957107 32.56673 -0.9238243 8.957107 32.56673 0.8977971 9.433072 30.96944 5.33468 9.433072 30.96944 7.156301 7.664722 30.53214 5.33468 7.664722 30.53214 7.156301 8.995779 32.73779 5.33468 8.995779 32.73779 7.156301 7.227422 32.3005 5.33468 7.227422 32.3005 7.156301 1.467946 30.73982 8.478686 1.467946 30.73982 10.3003 1.484838 32.56136 8.478686 1.484838 32.56136 10.3003 3.289489 30.72293 8.478686 3.289489 30.72293 10.3003 3.30638 32.54447 8.478686 3.30638 32.54447 10.3003 8.687117 31.40698 -0.9238243 8.687117 31.40698 0.8977971 7.190481 30.36853 -0.9238243 7.190481 30.36853 0.8977971 7.648669 32.90361 -0.9238243 7.648669 32.90361 0.8977971 6.152032 31.86516 -0.9238243 6.152032 31.86516 0.8977971 8.384907 30.78326 2.199362 8.384907 30.78326 4.020983 6.566766 30.67073 2.199362 6.566766 30.67073 4.020983 8.272385 32.6014 2.199362 8.272385 32.6014 4.020983 6.454239 32.48888 2.199362 6.454239 32.48888 4.020983 4.408254 30.45419 2.199362 4.408254 30.45419 4.020983 2.71987 31.13806 2.199362 2.71987 31.13806 4.020983 5.092113 32.14257 2.199362 5.092113 32.14257 4.020983 3.403729 32.82643 2.199362 3.403729 32.82643 4.020983 4.991604 30.58158 -0.9108116 4.991604 30.58158 0.9108098 3.199039 30.90564 -0.9108116 3.199039 30.90564 0.9108098 5.315661 32.37414 -0.9108116 5.315661 32.37414 0.9108098 3.523095 32.6982 -0.9108116 3.523095 32.6982 0.9108098 2.768585 30.78151 -0.9108116 2.768585 30.78151 0.9108098 0.9495157 30.68511 -0.9108116 0.9495157 30.68511 0.9108098 2.67219 32.60058 -0.9108116 2.67219 32.60058 0.9108098 0.8531207 32.50418 -0.9108116 0.8531207 32.50418 0.9108098 9.328835 31.3512 8.478686 9.328835 31.3512 10.3003 7.783096 30.38736 8.478686 7.783096 30.38736 10.3003 8.364995 32.89694 8.478686 8.364995 32.89694 10.3003 6.819254 31.9331 8.478686 6.819254 31.9331 10.3003 30.59109 30.89405 -0.9238243 30.59109 30.89405 0.8977971 28.77005 30.9402 -0.9238243 28.77005 30.9402 0.8977971 30.63723 32.71508 -0.9238243 30.63723 32.71508 0.8977971 28.8162 32.76124 -0.9238243 28.8162 32.76124 0.8977971 22.62768 30.97602 -0.9108116 22.62768 30.97602 0.9108098 20.80862 30.87962 -0.9108116 20.80862 30.87962 0.9108098 22.53129 32.79508 -0.9108116 22.53129 32.79508 0.9108098 20.71222 32.69868 -0.9108116 20.71222 32.69868 0.9108098 24.8507 30.77608 -0.9108116 24.8507 30.77608 0.9108098 23.05813 31.10014 -0.9108116 23.05813 31.10014 0.9108098 25.17476 32.56865 -0.9108116 25.17476 32.56865 0.9108098 23.38219 32.8927 -0.9108116 23.38219 32.8927 0.9108098 24.26735 30.6487 2.199362 24.26735 30.6487 4.020983 22.57896 31.33255 2.199362 22.57896 31.33255 4.020983 24.95121 32.33708 2.199362 24.95121 32.33708 4.020983 23.26283 33.02093 2.199362 23.26283 33.02093 4.020983 28.244 30.97777 2.199362 28.244 30.97777 4.020983 26.42586 30.86524 2.199362 26.42586 30.86524 4.020983 28.13147 32.7959 2.199362 28.13147 32.7959 4.020983 26.31333 32.68338 2.199362 26.31333 32.68338 4.020983 28.54621 31.60148 -0.9238243 28.54621 31.60148 0.8977971 27.04957 30.56303 -0.9238243 27.04957 30.56303 0.8977971 27.50776 33.09812 -0.9238243 27.50776 33.09812 0.8977971 26.01112 32.05967 -0.9238243 26.01112 32.05967 0.8977971 26.22355 30.29216 8.478686 26.22355 30.29216 10.3003 24.87852 31.52066 8.478686 24.87852 31.52066 10.3003 27.45204 31.63719 8.478686 27.45204 31.63719 10.3003 26.10702 32.86568 8.478686 26.10702 32.86568 10.3003 29.29217 31.16395 5.33468 29.29217 31.16395 7.156301 27.52381 30.72666 5.33468 27.52381 30.72666 7.156301 28.85486 32.9323 5.33468 28.85486 32.9323 7.156301 27.08651 32.49501 5.33468 27.08651 32.49501 7.156301</float_array>
+          <technique_common>
+            <accessor source="#Cube_012-mesh-positions-array" count="256" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_012-mesh-normals">
+          <float_array id="Cube_012-mesh-normals-array" count="894">0.9985343 0.05412322 0 0.05412322 -0.9985343 0 -0.9985343 -0.05412322 0 -0.05412322 0.9985343 0 0 0 -1 0 0 1 0.9842639 -0.1767048 0 -0.1767051 -0.9842638 0 -0.9842638 0.1767051 0 0.1767046 0.984264 0 0.999709 -0.02412521 0 -0.02412557 -0.999709 0 -0.999709 0.02412551 0 0.0241248 0.999709 0 0 0 -1 0.927311 -0.374292 0 -0.3742921 -0.9273109 0 -0.927311 0.3742919 0 0.374292 0.9273109 0 -1.43699e-7 0 -1 0.9980149 0.06297916 0 0.06297862 -0.9980149 0 -0.9980149 -0.06297892 0 -0.06297862 0.9980149 0 1.43699e-7 0 -1 -1.79624e-7 0 1 0.8209081 0.5710604 0 0.5710607 -0.8209079 0 -0.8209086 -0.5710598 0 -0.5710598 0.8209086 0 0.7391824 -0.6735053 0 -0.6735051 -0.7391826 0 -0.7391822 0.6735056 0 0.6735044 0.7391833 0 0.9704675 0.2412325 0 0.241233 -0.9704673 0 -0.9704673 -0.2412326 0 -0.2412329 0.9704673 0 -1.43699e-7 0 -1 0.9985343 0.05412334 0 0.05412203 -0.9985344 0 -0.9985343 -0.05412328 0 -0.05412203 0.9985344 0 0 0 1 0.9842638 -0.1767053 0 -0.1767061 -0.9842636 0 -0.984264 0.1767045 0 0.1767102 0.984263 0 0 0 1 0.999709 -0.02412545 0 -0.0241211 -0.9997091 0 -0.999709 0.02412533 0 0.0241326 0.9997088 0 0 0 -1 0 0 1 0.9273102 -0.3742939 0 -0.3742932 -0.9273104 0 -0.9273109 0.3742921 0 0.3742972 0.9273089 0 2.87398e-7 0 1 0.9980149 0.06297874 0 0.06297647 -0.9980151 0 -0.9980149 -0.0629791 0 -0.06298172 0.9980148 0 0 0 1 0.8209093 0.5710586 0 0.5710586 -0.8209094 0 -0.8209076 -0.5710611 0 -0.5710621 0.8209068 0 0 0 -1 0.9704673 0.2412329 0 0.2412354 -0.9704666 0 -0.9704672 -0.2412332 0 -0.2412363 0.9704664 0 5.74797e-7 0 -1 -1.43699e-7 0 1 -0.0253399 -0.9996789 0 -0.999679 0.02533704 0 0.02533471 0.999679 0 0.9996791 -0.02533346 0 0 0 -1 0 0 1 0.2400614 -0.9707577 0 -0.970758 -0.2400605 0 -0.2400553 0.9707593 0 0.9707588 0.2400574 0 5.74798e-7 0 -1 -0.999957 0.009273052 0 0.009272754 0.999957 0 0.999957 -0.009272634 0 -0.009271681 -0.999957 0 -5.74798e-7 0 -1 1.79624e-7 0 1 0.5700699 -0.8215962 0 -0.8215959 -0.5700704 0 -0.5700694 0.8215967 0 0.8215962 0.57007 0 0 0 1 0.06177455 -0.9980902 0 -0.9980903 -0.061773 0 -0.06176811 0.9980906 0 0.9980905 0.06177055 0 -1.43699e-7 0 -1 0 0 1 -0.3754177 -0.9268559 0 -0.9268568 0.3754155 0 0.3754114 0.9268583 0 0.9268578 -0.3754126 0 -0.1778967 -0.9840492 0 -0.9840496 0.1778947 0 0.1778976 0.984049 0 0.9840495 -0.1778954 0 0 0 1 0.0529195 -0.9985989 0 -0.9985989 -0.05291712 0 -0.05291843 0.9985989 0 0.9985989 0.05291712 0 0 0 -1 0.5291119 -0.8485521 0 -0.8485519 -0.5291121 0 -0.5291106 0.8485529 0 0.8485516 0.5291126 0 -5.74799e-7 0 1 -0.02533459 -0.999679 0 -0.9996791 0.02533465 0 0.02533888 0.9996789 0 0.9996792 -0.02533018 0 0 0 -1 0 0 1 0.05291962 -0.9985988 0 -0.9985988 -0.05292052 0 -0.05291849 0.9985989 0 0.998599 0.05291599 0 0 0 -1 -0.1778963 -0.9840492 0 -0.9840494 0.1778953 0 0.1778913 0.9840502 0 0.9840496 -0.1778944 0 0 0 -1 -0.3754067 -0.9268602 0 -0.9268555 0.3754183 0 0.3754082 0.9268596 0 0.9268572 -0.375414 0 0.06177449 -0.9980902 0 -0.9980902 -0.06177455 0 -0.06176823 0.9980906 0 0.99809 0.06177723 0 -1.79624e-7 0 1 0.5700688 -0.821597 0 -0.8215984 -0.5700668 0 -0.5700681 0.8215975 0 0.8215959 0.5700703 0 0 0 1 -0.6743961 -0.7383698 0 -0.7383658 0.6744005 0 0.6743971 0.7383689 0 0.7383711 -0.6743947 0 0.2400548 -0.9707593 0 -0.9707579 -0.2400606 0 -0.2400564 0.970759 0 0.9707569 0.2400649 0 5.74795e-7 0 -1 0.984264 -0.1767049 0 -0.9842639 0.1767052 0 0.1767047 0.984264 0 0 0 -1 0 0 1 -0.02412557 -0.999709 0 -0.999709 0.02412551 0 0.0241248 0.999709 0 0 0 1 0.927311 -0.374292 0 -0.3742919 -0.927311 0 -0.927311 0.374292 0 0.3742919 0.927311 0 1.43699e-7 0 1 0.9980149 0.06297904 0 0.06297856 -0.9980149 0 -0.9980149 -0.06297898 0 -0.06297862 0.9980149 0 -1.25737e-7 0 -1 2.87398e-7 0 1 0.8209081 0.5710603 0 0.5710607 -0.8209079 0 -0.8209086 -0.5710598 0 0 0 -1 0 0 1 0.739183 -0.6735047 0 -0.6735051 -0.7391826 0 -0.7391827 0.673505 0 0.6735051 0.7391826 0 -5.74796e-7 0 -1 5.74796e-7 0 1 0.2412328 -0.9704673 0 -0.9704673 -0.2412328 0 -0.2412328 0.9704673 0 -2.87398e-7 0 1 0.9985343 0.05412328 0 0.05412203 -0.9985344 0 -0.9985343 -0.05412334 0 -0.05412203 0.9985344 0 0 0 -1 0 0 1 0.9842638 -0.1767053 0 -0.1767061 -0.9842637 0 -0.984264 0.1767044 0 -0.0241211 -0.9997091 0 0.0241326 0.9997088 0 0 0 -1 0.9273102 -0.3742938 0 -0.3742932 -0.9273104 0 -0.9273109 0.374292 0 0.3742973 0.9273088 0 0.9980149 0.0629788 0 0.06297653 -0.9980151 0 -0.9980149 -0.06297904 0 -0.8209077 -0.571061 0 -0.5710622 0.8209069 0 0 0 -1 0 0 1 0.9704674 0.2412326 0 0.2412353 -0.9704667 0 -1.43699e-7 0 -1 5.74797e-7 0 1 -0.0253399 -0.999679 0 -0.999679 0.0253359 0 0.02533471 0.999679 0 0.9996791 -0.02533465 0 0 0 -1 0 0 1 0.2400612 -0.9707579 0 -0.9707581 -0.2400598 0 -2.87397e-7 0 -1 5.74798e-7 0 1 -0.999957 0.009272933 0 0.009272754 0.999957 0 0.9999571 -0.009272336 0 -0.009271681 -0.9999571 0 2.78417e-7 0 -1 1.1496e-6 0 1 -0.8215956 -0.5700708 0 -0.5700696 0.8215964 0 0 0 1 0.06177455 -0.9980902 0 -0.9980903 -0.06177246 0 -0.06176811 0.9980906 0 0.9980904 0.06177055 0 1.25736e-7 0 -1 -0.3754175 -0.9268559 0 -0.9268566 0.3754155 0 0.3754113 0.9268584 0 0.9268578 -0.3754128 0 2.87397e-7 0 1 -0.1778967 -0.9840492 0 -0.9840496 0.1778947 0 0.1778976 0.984049 0 0.9840495 -0.1778955 0 0 0 -1 0.0529195 -0.9985989 0 -0.9985989 -0.052917 0 0 0 1 0.5291121 -0.8485519 0 -0.8485519 -0.5291123 0 -0.5291113 0.8485525 0 0.8485522 0.5291117 0 5.74799e-7 0 -1 -5.74795e-7 0 1 -0.9996792 0.02533233 0 0.025339 0.9996789 0 0.9996793 -0.02532786 0 0.05291974 -0.9985988 0 -0.9985989 -0.05291825 0 -0.05291837 0.9985989 0 0.9985991 0.05291372 0 0 0 1 -0.1778963 -0.9840492 0 -0.9840494 0.1778953 0 0.1778909 0.9840502 0 0.9840492 -0.1778966 0 -0.3754083 -0.9268596 0 -0.9268555 0.3754184 0 0.3754082 0.9268597 0 0.9268572 -0.375414 0 -1.437e-7 0 -1 0.06177449 -0.9980902 0 -0.9980902 -0.06177455 0 -0.06176835 0.9980905 0 0.9980902 0.06177496 0 1.25737e-7 0 -1 -0.8215963 -0.5700699 0 0.8215981 0.5700672 0 0 0 -1 -0.6743984 -0.7383677 0 -0.7383664 0.6743999 0 0.6743988 0.7383673 0 0.7383705 -0.6743954 0 0.9707558 0.2400693 0 -2.874e-7 0 -1</float_array>
+          <technique_common>
+            <accessor source="#Cube_012-mesh-normals-array" count="298" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_012-mesh-map-0">
+          <float_array id="Cube_012-mesh-map-0-array" count="2304">0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.625 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.625 0.5 0.8750001 0.5 0.8750001 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_012-mesh-map-0-array" count="1152" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_012-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_012-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_001-material" count="384">
+          <input semantic="VERTEX" source="#Cube_012-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_012-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_012-mesh-map-0" offset="2" set="0"/>
+          <p>1 0 0 2 0 1 0 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 9 6 18 10 6 19 8 6 20 11 7 21 14 7 22 10 7 23 15 8 24 12 8 25 14 8 26 13 9 27 8 9 28 12 9 29 14 4 30 8 4 31 10 4 32 11 5 33 13 5 34 15 5 35 17 10 36 18 10 37 16 10 38 19 11 39 22 11 40 18 11 41 23 12 42 20 12 43 22 12 44 21 13 45 16 13 46 20 13 47 18 14 48 20 14 49 16 14 50 19 5 51 21 5 52 23 5 53 25 15 54 26 15 55 24 15 56 27 16 57 30 16 58 26 16 59 31 17 60 28 17 61 30 17 62 29 18 63 24 18 64 28 18 65 30 19 66 24 19 67 26 19 68 27 5 69 29 5 70 31 5 71 33 20 72 34 20 73 32 20 74 35 21 75 38 21 76 34 21 77 39 22 78 36 22 79 38 22 80 37 23 81 32 23 82 36 23 83 38 24 84 32 24 85 34 24 86 39 25 87 33 25 88 37 25 89 41 26 90 42 26 91 40 26 92 43 27 93 46 27 94 42 27 95 47 28 96 44 28 97 46 28 98 45 29 99 40 29 100 44 29 101 46 4 102 40 4 103 42 4 104 43 5 105 45 5 106 47 5 107 49 30 108 50 30 109 48 30 110 51 31 111 54 31 112 50 31 113 55 32 114 52 32 115 54 32 116 53 33 117 48 33 118 52 33 119 54 4 120 48 4 121 50 4 122 51 5 123 53 5 124 55 5 125 57 34 126 58 34 127 56 34 128 59 35 129 62 35 130 58 35 131 63 36 132 60 36 133 62 36 134 61 37 135 56 37 136 60 37 137 58 38 138 60 38 139 56 38 140 59 5 141 61 5 142 63 5 143 65 39 144 66 39 145 64 39 146 67 40 147 70 40 148 66 40 149 71 41 150 68 41 151 70 41 152 69 42 153 64 42 154 68 42 155 70 4 156 64 4 157 66 4 158 67 43 159 69 43 160 71 43 161 73 44 162 74 44 163 72 44 164 75 45 165 78 45 166 74 45 167 79 46 168 76 46 169 78 46 170 77 47 171 72 47 172 76 47 173 78 4 174 72 4 175 74 4 176 79 48 177 73 48 178 77 48 179 81 49 180 82 49 181 80 49 182 83 50 183 86 50 184 82 50 185 87 51 186 84 51 187 86 51 188 85 52 189 80 52 190 84 52 191 86 53 192 80 53 193 82 53 194 87 54 195 81 54 196 85 54 197 89 55 198 90 55 199 88 55 200 91 56 201 94 56 202 90 56 203 95 57 204 92 57 205 94 57 206 93 58 207 88 58 208 92 58 209 90 4 210 92 4 211 88 4 212 91 59 213 93 59 214 95 59 215 97 60 216 98 60 217 96 60 218 99 61 219 102 61 220 98 61 221 103 62 222 100 62 223 102 62 224 101 63 225 96 63 226 100 63 227 102 4 228 96 4 229 98 4 230 103 64 231 97 64 232 101 64 233 105 65 234 106 65 235 104 65 236 107 66 237 110 66 238 106 66 239 111 67 240 108 67 241 110 67 242 109 68 243 104 68 244 108 68 245 110 69 246 104 69 247 106 69 248 107 5 249 109 5 250 111 5 251 113 70 252 114 70 253 112 70 254 115 71 255 118 71 256 114 71 257 119 72 258 116 72 259 118 72 260 117 73 261 112 73 262 116 73 263 118 74 264 112 74 265 114 74 266 119 75 267 113 75 268 117 75 269 121 76 270 122 76 271 120 76 272 123 77 273 126 77 274 122 77 275 127 78 276 124 78 277 126 78 278 125 79 279 120 79 280 124 79 281 122 80 282 124 80 283 120 80 284 123 81 285 125 81 286 127 81 287 129 82 288 130 82 289 128 82 290 131 83 291 134 83 292 130 83 293 135 84 294 132 84 295 134 84 296 133 85 297 128 85 298 132 85 299 130 86 300 132 86 301 128 86 302 131 5 303 133 5 304 135 5 305 137 87 306 138 87 307 136 87 308 139 88 309 142 88 310 138 88 311 143 89 312 140 89 313 142 89 314 141 90 315 136 90 316 140 90 317 142 91 318 136 91 319 138 91 320 143 92 321 137 92 322 141 92 323 145 93 324 146 93 325 144 93 326 147 94 327 150 94 328 146 94 329 151 95 330 148 95 331 150 95 332 149 96 333 144 96 334 148 96 335 146 4 336 148 4 337 144 4 338 147 97 339 149 97 340 151 97 341 153 98 342 154 98 343 152 98 344 155 99 345 158 99 346 154 99 347 159 100 348 156 100 349 158 100 350 157 101 351 152 101 352 156 101 353 154 102 354 156 102 355 152 102 356 155 103 357 157 103 358 159 103 359 161 104 360 162 104 361 160 104 362 163 105 363 166 105 364 162 105 365 167 106 366 164 106 367 166 106 368 165 107 369 160 107 370 164 107 371 162 4 372 164 4 373 160 4 374 163 5 375 165 5 376 167 5 377 169 108 378 170 108 379 168 108 380 171 109 381 174 109 382 170 109 383 175 110 384 172 110 385 174 110 386 173 111 387 168 111 388 172 111 389 170 4 390 172 4 391 168 4 392 171 112 393 173 112 394 175 112 395 177 113 396 178 113 397 176 113 398 179 114 399 182 114 400 178 114 401 183 115 402 180 115 403 182 115 404 181 116 405 176 116 406 180 116 407 182 117 408 176 117 409 178 117 410 183 5 411 177 5 412 181 5 413 185 118 414 186 118 415 184 118 416 187 119 417 190 119 418 186 119 419 191 120 420 188 120 421 190 120 422 189 121 423 184 121 424 188 121 425 190 4 426 184 4 427 186 4 428 191 122 429 185 122 430 189 122 431 193 123 432 194 123 433 192 123 434 195 124 435 198 124 436 194 124 437 199 125 438 196 125 439 198 125 440 197 126 441 192 126 442 196 126 443 198 127 444 192 127 445 194 127 446 195 128 447 197 128 448 199 128 449 201 129 450 202 129 451 200 129 452 203 130 453 206 130 454 202 130 455 207 131 456 204 131 457 206 131 458 205 132 459 200 132 460 204 132 461 206 133 462 200 133 463 202 133 464 207 5 465 201 5 466 205 5 467 209 134 468 210 134 469 208 134 470 211 135 471 214 135 472 210 135 473 215 136 474 212 136 475 214 136 476 213 137 477 208 137 478 212 137 479 214 138 480 208 138 481 210 138 482 215 5 483 209 5 484 213 5 485 217 139 486 218 139 487 216 139 488 219 140 489 222 140 490 218 140 491 223 141 492 220 141 493 222 141 494 221 142 495 216 142 496 220 142 497 222 4 498 216 4 499 218 4 500 223 5 501 217 5 502 221 5 503 225 143 504 226 143 505 224 143 506 227 144 507 230 144 508 226 144 509 231 145 510 228 145 511 230 145 512 229 146 513 224 146 514 228 146 515 226 4 516 228 4 517 224 4 518 227 147 519 229 147 520 231 147 521 233 148 522 234 148 523 232 148 524 235 149 525 238 149 526 234 149 527 239 150 528 236 150 529 238 150 530 237 151 531 232 151 532 236 151 533 238 4 534 232 4 535 234 4 536 235 152 537 237 152 538 239 152 539 241 153 540 242 153 541 240 153 542 243 154 543 246 154 544 242 154 545 247 155 546 244 155 547 246 155 548 245 156 549 240 156 550 244 156 551 246 4 552 240 4 553 242 4 554 243 5 555 245 5 556 247 5 557 249 157 558 250 157 559 248 157 560 251 158 561 254 158 562 250 158 563 255 159 564 252 159 565 254 159 566 253 160 567 248 160 568 252 160 569 250 161 570 252 161 571 248 161 572 251 5 573 253 5 574 255 5 575 1 0 576 3 0 577 2 0 578 3 1 579 7 1 580 6 1 581 7 2 582 5 2 583 4 2 584 5 3 585 1 3 586 0 3 587 6 4 588 4 4 589 0 4 590 3 5 591 1 5 592 5 5 593 9 162 594 11 162 595 10 162 596 11 7 597 15 7 598 14 7 599 15 163 600 13 163 601 12 163 602 13 164 603 9 164 604 8 164 605 14 165 606 12 165 607 8 165 608 11 166 609 9 166 610 13 166 611 17 10 612 19 10 613 18 10 614 19 167 615 23 167 616 22 167 617 23 168 618 21 168 619 20 168 620 21 169 621 17 169 622 16 169 623 18 4 624 22 4 625 20 4 626 19 170 627 17 170 628 21 170 629 25 171 630 27 171 631 26 171 632 27 172 633 31 172 634 30 172 635 31 173 636 29 173 637 28 173 638 29 174 639 25 174 640 24 174 641 30 4 642 28 4 643 24 4 644 27 175 645 25 175 646 29 175 647 33 176 648 35 176 649 34 176 650 35 177 651 39 177 652 38 177 653 39 178 654 37 178 655 36 178 656 37 179 657 33 179 658 32 179 659 38 180 660 36 180 661 32 180 662 39 181 663 35 181 664 33 181 665 41 182 666 43 182 667 42 182 668 43 183 669 47 183 670 46 183 671 47 184 672 45 184 673 44 184 674 45 29 675 41 29 676 40 29 677 46 185 678 44 185 679 40 185 680 43 186 681 41 186 682 45 186 683 49 187 684 51 187 685 50 187 686 51 188 687 55 188 688 54 188 689 55 189 690 53 189 691 52 189 692 53 190 693 49 190 694 48 190 695 54 191 696 52 191 697 48 191 698 51 192 699 49 192 700 53 192 701 57 34 702 59 34 703 58 34 704 59 193 705 63 193 706 62 193 707 63 194 708 61 194 709 60 194 710 61 195 711 57 195 712 56 195 713 58 4 714 62 4 715 60 4 716 59 196 717 57 196 718 61 196 719 65 197 720 67 197 721 66 197 722 67 198 723 71 198 724 70 198 725 71 199 726 69 199 727 68 199 728 69 200 729 65 200 730 64 200 731 70 201 732 68 201 733 64 201 734 67 202 735 65 202 736 69 202 737 73 203 738 75 203 739 74 203 740 75 204 741 79 204 742 78 204 743 79 205 744 77 205 745 76 205 746 77 47 747 73 47 748 72 47 749 78 4 750 76 4 751 72 4 752 79 5 753 75 5 754 73 5 755 81 49 756 83 49 757 82 49 758 83 206 759 87 206 760 86 206 761 87 51 762 85 51 763 84 51 764 85 207 765 81 207 766 80 207 767 86 208 768 84 208 769 80 208 770 87 5 771 83 5 772 81 5 773 89 209 774 91 209 775 90 209 776 91 210 777 95 210 778 94 210 779 95 211 780 93 211 781 92 211 782 93 212 783 89 212 784 88 212 785 90 4 786 94 4 787 92 4 788 91 5 789 89 5 790 93 5 791 97 213 792 99 213 793 98 213 794 99 214 795 103 214 796 102 214 797 103 215 798 101 215 799 100 215 800 101 63 801 97 63 802 96 63 803 102 138 804 100 138 805 96 138 806 103 5 807 99 5 808 97 5 809 105 65 810 107 65 811 106 65 812 107 66 813 111 66 814 110 66 815 111 216 816 109 216 817 108 216 818 109 217 819 105 217 820 104 217 821 110 218 822 108 218 823 104 218 824 107 219 825 105 219 826 109 219 827 113 220 828 115 220 829 114 220 830 115 221 831 119 221 832 118 221 833 119 72 834 117 72 835 116 72 836 117 73 837 113 73 838 112 73 839 118 222 840 116 222 841 112 222 842 119 223 843 115 223 844 113 223 845 121 224 846 123 224 847 122 224 848 123 225 849 127 225 850 126 225 851 127 226 852 125 226 853 124 226 854 125 227 855 121 227 856 120 227 857 122 228 858 126 228 859 124 228 860 123 229 861 121 229 862 125 229 863 129 230 864 131 230 865 130 230 866 131 231 867 135 231 868 134 231 869 135 84 870 133 84 871 132 84 872 133 85 873 129 85 874 128 85 875 130 232 876 134 232 877 132 232 878 131 233 879 129 233 880 133 233 881 137 234 882 139 234 883 138 234 884 139 235 885 143 235 886 142 235 887 143 236 888 141 236 889 140 236 890 141 237 891 137 237 892 136 237 893 142 238 894 140 238 895 136 238 896 143 239 897 139 239 898 137 239 899 145 93 900 147 93 901 146 93 902 147 240 903 151 240 904 150 240 905 151 241 906 149 241 907 148 241 908 149 96 909 145 96 910 144 96 911 146 4 912 150 4 913 148 4 914 147 242 915 145 242 916 149 242 917 153 243 918 155 243 919 154 243 920 155 244 921 159 244 922 158 244 923 159 245 924 157 245 925 156 245 926 157 246 927 153 246 928 152 246 929 154 247 930 158 247 931 156 247 932 155 5 933 153 5 934 157 5 935 161 248 936 163 248 937 162 248 938 163 249 939 167 249 940 166 249 941 167 250 942 165 250 943 164 250 944 165 251 945 161 251 946 160 251 947 162 4 948 166 4 949 164 4 950 163 252 951 161 252 952 165 252 953 169 253 954 171 253 955 170 253 956 171 254 957 175 254 958 174 254 959 175 255 960 173 255 961 172 255 962 173 256 963 169 256 964 168 256 965 170 257 966 174 257 967 172 257 968 171 5 969 169 5 970 173 5 971 177 258 972 179 258 973 178 258 974 179 259 975 183 259 976 182 259 977 183 115 978 181 115 979 180 115 980 181 116 981 177 116 982 176 116 983 182 4 984 180 4 985 176 4 986 183 260 987 179 260 988 177 260 989 185 261 990 187 261 991 186 261 992 187 262 993 191 262 994 190 262 995 191 263 996 189 263 997 188 263 998 189 264 999 185 264 1000 184 264 1001 190 265 1002 188 265 1003 184 265 1004 191 266 1005 187 266 1006 185 266 1007 193 123 1008 195 123 1009 194 123 1010 195 267 1011 199 267 1012 198 267 1013 199 268 1014 197 268 1015 196 268 1016 197 269 1017 193 269 1018 192 269 1019 198 4 1020 196 4 1021 192 4 1022 195 5 1023 193 5 1024 197 5 1025 201 270 1026 203 270 1027 202 270 1028 203 271 1029 207 271 1030 206 271 1031 207 272 1032 205 272 1033 204 272 1034 205 273 1035 201 273 1036 200 273 1037 206 4 1038 204 4 1039 200 4 1040 207 274 1041 203 274 1042 201 274 1043 209 275 1044 211 275 1045 210 275 1046 211 276 1047 215 276 1048 214 276 1049 215 277 1050 213 277 1051 212 277 1052 213 278 1053 209 278 1054 208 278 1055 214 4 1056 212 4 1057 208 4 1058 215 5 1059 211 5 1060 209 5 1061 217 279 1062 219 279 1063 218 279 1064 219 280 1065 223 280 1066 222 280 1067 223 281 1068 221 281 1069 220 281 1070 221 282 1071 217 282 1072 216 282 1073 222 283 1074 220 283 1075 216 283 1076 223 5 1077 219 5 1078 217 5 1079 225 284 1080 227 284 1081 226 284 1082 227 285 1083 231 285 1084 230 285 1085 231 286 1086 229 286 1087 228 286 1088 229 287 1089 225 287 1090 224 287 1091 226 288 1092 230 288 1093 228 288 1094 227 5 1095 225 5 1096 229 5 1097 233 148 1098 235 148 1099 234 148 1100 235 289 1101 239 289 1102 238 289 1103 239 150 1104 237 150 1105 236 150 1106 237 290 1107 233 290 1108 232 290 1109 238 291 1110 236 291 1111 232 291 1112 235 5 1113 233 5 1114 237 5 1115 241 292 1116 243 292 1117 242 292 1118 243 293 1119 247 293 1120 246 293 1121 247 294 1122 245 294 1123 244 294 1124 245 295 1125 241 295 1126 240 295 1127 246 4 1128 244 4 1129 240 4 1130 243 5 1131 241 5 1132 245 5 1133 249 157 1134 251 157 1135 250 157 1136 251 158 1137 255 158 1138 254 158 1139 255 159 1140 253 159 1141 252 159 1142 253 296 1143 249 296 1144 248 296 1145 250 297 1146 254 297 1147 252 297 1148 251 5 1149 249 5 1150 253 5 1151</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_020-mesh" name="Cube.020">
+      <mesh>
+        <source id="Cube_020-mesh-positions">
+          <float_array id="Cube_020-mesh-positions-array" count="57">15.87244 21.74071 -21.74071 15.87244 21.74071 3.527684 15.87245 -16.13671 -21.74071 -21.74072 21.7407 -21.74071 -21.74072 21.7407 3.527684 -21.7407 -16.13672 -21.74071 -21.7407 -16.13672 3.527684 15.87244 21.74071 -22.83541 15.87245 -16.13671 -22.83541 -21.74072 21.7407 -22.83541 -21.7407 -16.13672 -22.83541 15.87244 22.98664 -21.74071 15.87244 22.98664 3.527684 -21.74072 22.98663 -21.74071 -21.74072 22.98663 3.527684 -23.04666 21.7407 -21.74071 -23.04666 21.7407 3.527684 -23.04664 -16.13672 -21.74071 -23.04664 -16.13672 3.527684</float_array>
+          <technique_common>
+            <accessor source="#Cube_020-mesh-positions-array" count="19" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_020-mesh-normals">
+          <float_array id="Cube_020-mesh-normals-array" count="84">0 1 0 -1 0 0 2.53548e-7 -1 0 0 -1 0 1 0 0 1 2.75997e-7 0 0 0 -1 0 0 -1 -1 -4.59996e-7 0 -2.53548e-7 1 0 2.53549e-7 -1 0 1 2.75998e-7 0 -1 -5.51997e-7 0 -2.53549e-7 1 0 0 0 1 -2.53548e-7 1 0 -2.53548e-7 1 0 0 0 -1 0 0 1 -1 -5.10167e-7 0 -1 -5.10167e-7 0 0 0 1 1 5.10167e-7 0 2.53548e-7 -1 0 0 0 -1 0 0 1 1 5.10167e-7 0 2.53548e-7 -1 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_020-mesh-normals-array" count="28" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_020-mesh-map-0">
+          <float_array id="Cube_020-mesh-map-0-array" count="216">0.375 0.75 0.625 0.75 0.625 0.75 0.625 0.75 0.375 0.75 0.375 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0.5 0.125 0.75 0.125 0.5 0.375 0.5 0.375 0.75 0.125 0.75 0.375 0.75 0.375 0.5 0.375 0.5 0.375 1 0.375 0.75 0.375 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0.75 0.375 0.75 0.375 0.5 0.375 1 0.375 1 0.375 0.75 0 0 0 0 0 0 0.625 0.75 0.375 1 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.75 0.375 1 0.375 1 0 0 0 0 0 0 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0 0 0 0 0 0 0.375 0.75 0.375 0.5 0.375 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0.75 0.375 0.75 0.625 0.75 0.625 0.75 0.625 0.75 0.375 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0.75 0.375 0.75 0.375 1 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0.75 0.375 0.5 0.375 0.5 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_020-mesh-map-0-array" count="108" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_020-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_020-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_002-material" count="36">
+          <input semantic="VERTEX" source="#Cube_020-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_020-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_020-mesh-map-0" offset="2" set="0"/>
+          <p>3 0 0 16 0 1 4 0 2 4 1 3 13 1 4 3 1 5 5 2 6 8 2 7 2 2 8 6 3 9 17 3 10 5 3 11 0 4 12 12 4 13 1 4 14 2 5 15 7 5 16 0 5 17 10 6 18 7 6 19 8 6 20 10 7 21 9 7 22 7 7 23 3 8 24 10 8 25 5 8 26 0 9 27 9 9 28 3 9 29 5 10 30 10 10 31 8 10 32 2 11 33 8 11 34 7 11 35 3 12 36 9 12 37 10 12 38 0 13 39 7 13 40 9 13 41 0 14 42 5 14 43 2 14 44 14 15 45 11 15 46 13 15 47 14 16 48 12 16 49 11 16 50 3 17 51 11 17 52 0 17 53 1 18 54 14 18 55 4 18 56 18 19 57 15 19 58 17 19 59 18 20 60 16 20 61 15 20 62 4 21 63 18 21 64 6 21 65 3 17 66 17 17 67 15 17 68 3 22 69 6 22 70 5 22 71 0 23 72 4 23 73 3 23 74 3 0 75 15 0 76 16 0 77 4 1 78 14 1 79 13 1 80 6 3 81 18 3 82 17 3 83 0 4 84 11 4 85 12 4 86 0 21 87 3 21 88 5 21 89 3 24 90 13 24 91 11 24 92 1 25 93 12 25 94 14 25 95 4 21 96 16 21 97 18 21 98 3 17 99 5 17 100 17 17 101 3 26 102 4 26 103 6 26 104 0 27 105 1 27 106 4 27 107</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_028-mesh" name="Cube.028">
+      <mesh>
+        <source id="Cube_028-mesh-positions">
+          <float_array id="Cube_028-mesh-positions-array" count="192">0.1366266 -3.041716 -0.3152193 0.1366873 -3.041716 0.05416917 -11.90665 -3.027166 -0.3152193 -11.90665 -3.027166 0.05416917 0.1403664 0.003534853 -0.3152193 0.1403664 0.003534853 0.05416917 -11.90297 0.01808494 -0.3152193 -11.90297 0.01808494 0.05416917 0.1375085 -3.035667 2.770472 0.1373748 -3.035667 3.126387 -11.90822 -3.021114 2.770472 -11.90822 -3.021114 3.126387 0.1412467 0.009583115 2.770472 0.1410539 0.009583353 3.126387 -11.90454 0.02413612 2.770472 -11.90454 0.02413612 3.126387 0.1282318 -3.034587 5.966884 0.1282917 -3.034587 6.341484 -11.9094 -3.020044 5.966884 -11.9094 -3.020044 6.341484 0.1319708 0.01066321 5.966884 0.1319708 0.01066321 6.341484 -11.90572 0.02520638 5.966884 -11.90572 0.02520638 6.341484 0.1373094 -3.039625 9.118339 0.1373693 -3.039625 9.48335 -11.90131 -3.015658 9.118339 -11.90131 -3.015658 9.48335 0.1410598 0.01504808 9.118339 0.1410598 0.01504808 9.48335 -11.9001 0.02959561 9.118339 -11.9001 0.02959561 9.48335 0.1374928 -3.043167 -3.736994 0.1374958 -3.043167 9.482073 -0.5312264 -3.04236 -3.736994 -0.5312264 -3.04236 9.482073 0.1381072 -2.537033 -3.736994 0.1381072 -2.537033 9.482073 -0.5306149 -2.536225 -3.736994 -0.5306149 -2.536225 9.482073 0.1358261 -0.4956138 -3.720565 0.1357816 -0.4956138 9.47953 -0.5329407 -0.4948059 -3.720565 -0.5329407 -0.4948059 9.47953 0.1363931 0.01052039 -3.720565 0.1363931 0.01052039 9.47953 -0.5323292 0.01132827 -3.720565 -0.5323292 0.01132827 9.47953 -11.15868 -3.04317 -3.736994 -11.15868 -3.04317 9.482073 -11.8274 -3.042363 -3.736994 -11.8274 -3.042363 9.482073 -11.15807 -2.537036 -3.736994 -11.15807 -2.537036 9.482073 -11.82679 -2.536228 -3.736994 -11.82679 -2.536228 9.482073 -11.16035 -0.4956157 -3.720565 -11.16039 -0.4956157 9.47953 -11.82912 -0.4948078 -3.720565 -11.82912 -0.4948078 9.47953 -11.15978 0.01051884 -3.720565 -11.15978 0.01051884 9.47953 -11.8285 0.01132678 -3.720565 -11.8285 0.01132678 9.47953</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-positions-array" count="64" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-normals">
+          <float_array id="Cube_028-mesh-normals-array" count="246">-0.001208126 -0.9999993 0 -0.9999994 0.001208066 0 0.001208126 0.9999993 0 0.9999994 -0.001228034 0 0 0 -1 0 0 1 -0.001208126 -0.9999994 -1.71498e-6 -0.9999994 0.001208961 0 0.001208126 0.9999993 0 0.9999994 -0.001208126 -1.64345e-4 0 0 -1 0 0 1 -0.001208126 -0.9999994 0 -0.9999994 0.001208066 0 0.001208126 0.9999994 0 0.9999991 -0.001227557 5.41972e-4 0 0 -1 0 0 1 -0.001208126 -0.9999994 0 0.001208126 0.9999993 0 0.9999993 -0.001208126 3.75633e-4 0 0 -1 -0.001208066 -0.9999994 0 -0.9999993 0.001208007 0 0.001208126 0.9999994 0 0.9999993 -0.001227796 0 0 0 -1 0 0 1 -0.001208066 -0.9999993 0 -0.9999993 0.001208841 0 0.001208126 0.9999993 0 0.9999994 -0.001208126 -1.59871e-4 0 0 -1 -0.001990795 -0.999998 0 -1 3.9638e-4 0 0.001208126 0.9999993 0 0.9999994 -0.001227736 0 0 0 1 -0.001990795 -0.999998 0 -1 3.98097e-4 0 0.9999994 -0.001208126 -1.64112e-4 0 0 -1 -0.001206815 -0.9999993 0 -0.9999993 0.001208126 0 0.001208245 0.9999994 0 0.9999994 -0.001213848 0 -3.8798e-7 0 -1 1.76929e-6 0 1 -0.001206815 -0.9999993 0 -0.9999993 0.001208007 0 0.001208245 0.9999994 0 0.9999994 -0.001208007 -2.26566e-7 7.04415e-7 0 -1 -2.81766e-6 0 1 -0.001208007 -0.9999994 0 -0.9999994 0.001208007 0 0.001208066 0.9999993 0 0.9999994 -0.001120269 0 -7.04367e-7 0 -1 -1.89862e-6 0 1 -0.001208126 -0.9999993 0 -0.9999993 0.001208305 0 0.9999994 -0.001208126 3.3708e-6 -1.69224e-7 0 -1 -0.9999993 0.001204133 0 0.001208245 0.9999994 0 0.9999994 -0.001204133 0 3.16437e-7 0 -1 -1.04837e-6 0 1 -0.9999993 0.001204133 0 0.001208245 0.9999993 0 0.9999994 -0.001208722 0 -0.001208007 -0.9999994 0 -0.9999994 0.00122416 0 0.001208186 0.9999994 0 0.9999995 -0.001128196 0 3.96234e-7 0 1 -0.001208066 -0.9999993 0 -0.9999994 0.00122416 0 0.9999993 -0.001205861 3.0344e-6 0 0 -1 2.81762e-6 0 1</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-normals-array" count="82" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-map-0">
+          <float_array id="Cube_028-mesh-map-0-array" count="576">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-map-0-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-map-1">
+          <float_array id="Cube_028-mesh-map-1-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.375 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-map-1-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-map-2">
+          <float_array id="Cube_028-mesh-map-2-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-map-2-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-map-3">
+          <float_array id="Cube_028-mesh-map-3-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-map-3-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-map-4">
+          <float_array id="Cube_028-mesh-map-4-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-map-4-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_028-mesh-map-5">
+          <float_array id="Cube_028-mesh-map-5-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_028-mesh-map-5-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_028-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_028-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="96">
+          <input semantic="VERTEX" source="#Cube_028-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_028-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_028-mesh-map-0" offset="2" set="0"/>
+          <input semantic="TEXCOORD" source="#Cube_028-mesh-map-1" offset="2" set="1"/>
+          <input semantic="TEXCOORD" source="#Cube_028-mesh-map-2" offset="2" set="2"/>
+          <input semantic="TEXCOORD" source="#Cube_028-mesh-map-3" offset="2" set="3"/>
+          <input semantic="TEXCOORD" source="#Cube_028-mesh-map-4" offset="2" set="4"/>
+          <input semantic="TEXCOORD" source="#Cube_028-mesh-map-5" offset="2" set="5"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 6 10 30 4 10 31 0 10 32 3 11 33 1 11 34 5 11 35 9 12 36 10 12 37 8 12 38 11 13 39 14 13 40 10 13 41 14 14 42 13 14 43 12 14 44 13 15 45 8 15 46 12 15 47 14 16 48 8 16 49 10 16 50 11 17 51 13 17 52 15 17 53 9 18 54 11 18 55 10 18 56 11 13 57 15 13 58 14 13 59 14 19 60 15 19 61 13 19 62 13 20 63 9 20 64 8 20 65 14 21 66 12 21 67 8 21 68 11 11 69 9 11 70 13 11 71 16 22 72 19 22 73 18 22 74 19 23 75 22 23 76 18 23 77 23 24 78 20 24 79 22 24 80 21 25 81 16 25 82 20 25 83 22 26 84 16 26 85 18 26 86 19 27 87 21 27 88 23 27 89 16 28 90 17 28 91 19 28 92 19 29 93 23 29 94 22 29 95 23 30 96 21 30 97 20 30 98 21 31 99 17 31 100 16 31 101 22 32 102 20 32 103 16 32 104 19 11 105 17 11 106 21 11 107 24 33 108 27 33 109 26 33 110 27 34 111 30 34 112 26 34 113 31 35 114 28 35 115 30 35 116 29 36 117 24 36 118 28 36 119 26 21 120 28 21 121 24 21 122 27 37 123 29 37 124 31 37 125 24 38 126 25 38 127 27 38 128 27 39 129 31 39 130 30 39 131 31 35 132 29 35 133 28 35 134 29 40 135 25 40 136 24 40 137 26 41 138 30 41 139 28 41 140 27 11 141 25 11 142 29 11 143 32 42 144 35 42 145 34 42 146 35 43 147 38 43 148 34 43 149 39 44 150 36 44 151 38 44 152 37 45 153 32 45 154 36 45 155 38 46 156 32 46 157 34 46 158 35 47 159 37 47 160 39 47 161 32 48 162 33 48 163 35 48 164 35 49 165 39 49 166 38 49 167 39 50 168 37 50 169 36 50 170 37 51 171 33 51 172 32 51 173 38 52 174 36 52 175 32 52 176 35 53 177 33 53 178 37 53 179 41 54 180 42 54 181 40 54 182 43 55 183 46 55 184 42 55 185 47 56 186 44 56 187 46 56 188 45 57 189 40 57 190 44 57 191 42 58 192 44 58 193 40 58 194 43 59 195 45 59 196 47 59 197 41 60 198 43 60 199 42 60 200 43 61 201 47 61 202 46 61 203 47 56 204 45 56 205 44 56 206 45 62 207 41 62 208 40 62 209 42 63 210 46 63 211 44 63 212 43 11 213 41 11 214 45 11 215 48 42 216 51 42 217 50 42 218 51 64 219 54 64 220 50 64 221 55 65 222 52 65 223 54 65 224 53 66 225 48 66 226 52 66 227 54 67 228 48 67 229 50 67 230 51 68 231 53 68 232 55 68 233 48 42 234 49 42 235 51 42 236 51 69 237 55 69 238 54 69 239 55 70 240 53 70 241 52 70 242 53 71 243 49 71 244 48 71 245 54 21 246 52 21 247 48 21 248 51 11 249 49 11 250 53 11 251 57 72 252 58 72 253 56 72 254 59 73 255 62 73 256 58 73 257 63 74 258 60 74 259 62 74 260 61 75 261 56 75 262 60 75 263 58 21 264 60 21 265 56 21 266 59 76 267 61 76 268 63 76 269 57 77 270 59 77 271 58 77 272 59 78 273 63 78 274 62 78 275 63 74 276 61 74 277 60 74 278 61 79 279 57 79 280 56 79 281 58 80 282 62 80 283 60 80 284 59 81 285 57 81 286 61 81 287</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_042-mesh" name="Cube.042">
+      <mesh>
+        <source id="Cube_042-mesh-positions">
+          <float_array id="Cube_042-mesh-positions-array" count="192">3.041548 0.1403024 -0.3152193 3.041548 0.140363 0.05416917 3.041552 -11.90299 -0.3152193 3.041552 -11.90299 0.05416917 -0.003704488 0.140362 -0.3152193 -0.003704488 0.140362 0.05416917 -0.003700554 -11.90299 -0.3152193 -0.003700554 -11.90299 0.05416917 3.035497 0.1411725 2.770472 3.035497 0.1410388 3.126387 3.035501 -11.90456 2.770472 3.035501 -11.90456 3.126387 -0.009755253 0.14123 2.770472 -0.009755253 0.1410378 3.126387 -0.009751319 -11.90456 2.770472 -0.009751319 -11.90456 3.126387 3.034426 0.1318975 5.966884 3.034426 0.1319574 6.341484 3.03443 -11.90574 5.966884 3.03443 -11.90574 6.341484 -0.01082706 0.1319563 5.966884 -0.01082706 0.1319563 6.341484 -0.01082313 -11.90574 5.966884 -0.01082313 -11.90574 6.341484 3.039457 0.1409797 9.118339 3.039457 0.1410395 9.48335 3.030038 -11.89766 9.118339 3.030038 -11.89766 9.48335 -0.01521855 0.1410385 9.118339 -0.01521855 0.1410385 9.48335 -0.01521468 -11.90013 9.118339 -0.01521468 -11.90013 9.48335 3.042999 0.1411718 -3.736994 3.042999 0.1411747 9.482073 3.042999 -0.527548 -3.736994 3.042999 -0.527548 9.482073 2.536864 0.1411746 -3.736994 2.536864 0.1411746 9.482073 2.536864 -0.5275482 -3.736994 2.536864 -0.5275482 9.482073 0.4954481 0.1364272 -3.720565 0.4954481 0.1363825 9.47953 0.4954483 -0.5323402 -3.720565 0.4954483 -0.5323402 9.47953 -0.01068663 0.1363824 -3.720565 -0.01068663 0.1363824 9.47953 -0.01068645 -0.5323404 -3.720565 -0.01068645 -0.5323404 9.47953 3.043003 -11.155 -3.736994 3.043003 -11.155 9.482073 3.043003 -11.82372 -3.736994 3.043003 -11.82372 9.482073 2.536868 -11.155 -3.736994 2.536868 -11.155 9.482073 2.536868 -11.82372 -3.736994 2.536868 -11.82372 9.482073 0.4954518 -11.15975 -3.720565 0.4954518 -11.15979 9.47953 0.495452 -11.82852 -3.720565 0.495452 -11.82852 9.47953 -0.010683 -11.15979 -3.720565 -0.010683 -11.15979 9.47953 -0.01068282 -11.82852 -3.720565 -0.01068282 -11.82852 9.47953</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-positions-array" count="64" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-normals">
+          <float_array id="Cube_042-mesh-normals-array" count="192">1 3.21561e-7 0 0 -1 0 -1 -3.26688e-7 0 1.95681e-5 1 0 0 0 -1 0 0 1 1 3.75152e-7 0 -1 -3.26636e-7 0 -3.27847e-7 1 -1.64102e-4 0 0 -1 0 0 1 1 3.33666e-7 0 -1 -3.26604e-7 0 1.8883e-5 0.9999999 5.4009e-4 1 3.3367e-7 0 -1 -3.2661e-7 0 -3.27866e-7 1 3.75605e-4 0 0 -1 0 0 1 1 3.17235e-7 0 -1 -3.26528e-7 0 1.9343e-5 1 0 1 3.70108e-7 0 -1 -3.26323e-7 0 -3.2784e-7 1 -1.59938e-4 0 0 -1 0 0 1 0.9999998 -7.82441e-4 0 8.11104e-4 -0.9999998 0 -1 -3.26534e-7 0 1.92492e-5 1 0 -3.00693e-7 0 -1 4.16129e-7 0 1 0.9999998 -7.82381e-4 1.2886e-7 8.11107e-4 -0.9999997 0 -1 -3.26321e-7 0 -3.26801e-7 1 -1.63847e-4 -3.14938e-7 0 1 1 0 0 3.53293e-7 -1 0 -1 0 0 5.53492e-6 1 0 3.53293e-7 -1 0 -2.06088e-7 1 -2.2049e-7 1.27246e-7 0 -1 -2.60857e-6 0 1 1 2.16062e-7 0 3.53293e-7 -1 0 -1 -2.70095e-7 0 -8.85294e-5 1 0 3.29226e-7 0 -1 1 3.24114e-7 0 -1 -2.66719e-7 0 -2.06087e-7 1 3.38793e-6 -1.40883e-6 0 -1 -2.61014e-6 0 1 0 1 0 1 3.24091e-7 0 -1 -3.44368e-7 0 -7.91376e-5 1 0 0 0 -1 1 2.16074e-7 0 -1 -3.44368e-7 0 0 1 2.99762e-6</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-normals-array" count="64" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-map-0">
+          <float_array id="Cube_042-mesh-map-0-array" count="576">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-map-0-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-map-1">
+          <float_array id="Cube_042-mesh-map-1-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.375 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-map-1-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-map-2">
+          <float_array id="Cube_042-mesh-map-2-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-map-2-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-map-3">
+          <float_array id="Cube_042-mesh-map-3-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-map-3-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-map-4">
+          <float_array id="Cube_042-mesh-map-4-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-map-4-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_042-mesh-map-5">
+          <float_array id="Cube_042-mesh-map-5-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_042-mesh-map-5-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_042-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_042-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="96">
+          <input semantic="VERTEX" source="#Cube_042-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_042-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_042-mesh-map-0" offset="2" set="0"/>
+          <input semantic="TEXCOORD" source="#Cube_042-mesh-map-1" offset="2" set="1"/>
+          <input semantic="TEXCOORD" source="#Cube_042-mesh-map-2" offset="2" set="2"/>
+          <input semantic="TEXCOORD" source="#Cube_042-mesh-map-3" offset="2" set="3"/>
+          <input semantic="TEXCOORD" source="#Cube_042-mesh-map-4" offset="2" set="4"/>
+          <input semantic="TEXCOORD" source="#Cube_042-mesh-map-5" offset="2" set="5"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 1 21 7 1 22 6 1 23 7 7 24 5 7 25 4 7 26 5 8 27 1 8 28 0 8 29 6 9 30 4 9 31 0 9 32 3 10 33 1 10 34 5 10 35 9 11 36 10 11 37 8 11 38 11 1 39 14 1 40 10 1 41 14 12 42 13 12 43 12 12 44 13 13 45 8 13 46 12 13 47 14 4 48 8 4 49 10 4 50 11 5 51 13 5 52 15 5 53 9 14 54 11 14 55 10 14 56 11 1 57 15 1 58 14 1 59 14 15 60 15 15 61 13 15 62 13 16 63 9 16 64 8 16 65 14 17 66 12 17 67 8 17 68 11 18 69 9 18 70 13 18 71 16 19 72 19 19 73 18 19 74 19 1 75 22 1 76 18 1 77 23 20 78 20 20 79 22 20 80 21 21 81 16 21 82 20 21 83 22 4 84 16 4 85 18 4 86 19 5 87 21 5 88 23 5 89 16 22 90 17 22 91 19 22 92 19 1 93 23 1 94 22 1 95 23 23 96 21 23 97 20 23 98 21 24 99 17 24 100 16 24 101 22 25 102 20 25 103 16 25 104 19 26 105 17 26 106 21 26 107 24 27 108 27 27 109 26 27 110 27 28 111 30 28 112 26 28 113 31 29 114 28 29 115 30 29 116 29 30 117 24 30 118 28 30 119 26 31 120 28 31 121 24 31 122 27 32 123 29 32 124 31 32 125 24 33 126 25 33 127 27 33 128 27 34 129 31 34 130 30 34 131 31 35 132 29 35 133 28 35 134 29 36 135 25 36 136 24 36 137 26 4 138 30 4 139 28 4 140 27 37 141 25 37 142 29 37 143 32 38 144 35 38 145 34 38 146 35 39 147 38 39 148 34 39 149 39 40 150 36 40 151 38 40 152 37 41 153 32 41 154 36 41 155 38 4 156 32 4 157 34 4 158 35 5 159 37 5 160 39 5 161 32 38 162 33 38 163 35 38 164 35 42 165 39 42 166 38 42 167 39 40 168 37 40 169 36 40 170 37 43 171 33 43 172 32 43 173 38 44 174 36 44 175 32 44 176 35 45 177 33 45 178 37 45 179 41 46 180 42 46 181 40 46 182 43 47 183 46 47 184 42 47 185 47 48 186 44 48 187 46 48 188 45 49 189 40 49 190 44 49 191 42 50 192 44 50 193 40 50 194 43 5 195 45 5 196 47 5 197 41 51 198 43 51 199 42 51 200 43 47 201 47 47 202 46 47 203 47 52 204 45 52 205 44 52 206 45 53 207 41 53 208 40 53 209 42 54 210 46 54 211 44 54 212 43 55 213 41 55 214 45 55 215 48 38 216 51 38 217 50 38 218 51 1 219 54 1 220 50 1 221 55 40 222 52 40 223 54 40 224 53 56 225 48 56 226 52 56 227 54 4 228 48 4 229 50 4 230 51 5 231 53 5 232 55 5 233 48 38 234 49 38 235 51 38 236 51 1 237 55 1 238 54 1 239 55 40 240 53 40 241 52 40 242 53 56 243 49 56 244 48 56 245 54 4 246 52 4 247 48 4 248 51 5 249 49 5 250 53 5 251 57 57 252 58 57 253 56 57 254 59 1 255 62 1 256 58 1 257 63 58 258 60 58 259 62 58 260 61 59 261 56 59 262 60 59 263 58 60 264 60 60 265 56 60 266 59 5 267 61 5 268 63 5 269 57 61 270 59 61 271 58 61 272 59 1 273 63 1 274 62 1 275 63 62 276 61 62 277 60 62 278 61 63 279 57 63 280 56 63 281 58 4 282 62 4 283 60 4 284 59 5 285 57 5 286 61 5 287</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="Cube_055-mesh" name="Cube.055">
+      <mesh>
+        <source id="Cube_055-mesh-positions">
+          <float_array id="Cube_055-mesh-positions-array" count="192">0.1366266 -3.041716 -0.3152193 0.1366873 -3.041716 0.05416917 -11.90665 -3.027166 -0.3152193 -11.90665 -3.027166 0.05416917 0.1403664 0.003534853 -0.3152193 0.1403664 0.003534853 0.05416917 -11.90297 0.01808494 -0.3152193 -11.90297 0.01808494 0.05416917 0.1358298 -0.4956154 -3.720565 0.1357852 -0.4956153 9.47953 -0.5329371 -0.4948074 -3.720565 -0.5329371 -0.4948074 9.47953 0.1363967 0.01051896 -3.720565 0.1363967 0.01051896 9.47953 -0.5323256 0.01132684 -3.720565 -0.5323256 0.01132684 9.47953 0.1374965 -3.043164 -3.736994 0.1374995 -3.043164 9.482073 -0.5312228 -3.042356 -3.736994 -0.5312228 -3.042356 9.482073 0.1381109 -2.537028 -3.736994 0.1381109 -2.537028 9.482073 -0.5306113 -2.536221 -3.736994 -0.5306113 -2.536221 9.482073 0.137313 -3.039626 9.118339 0.137373 -3.039627 9.48335 -11.90131 -3.015659 9.118339 -11.90131 -3.015659 9.48335 0.1410635 0.01504665 9.118339 0.1410635 0.01504665 9.48335 -11.9001 0.02959418 9.118339 -11.9001 0.02959418 9.48335 0.1282362 -3.034587 5.966884 0.1282961 -3.034587 6.341484 -11.90939 -3.020044 5.966884 -11.90939 -3.020044 6.341484 0.1319753 0.01066321 5.966884 0.1319753 0.01066321 6.341484 -11.90571 0.02520638 5.966884 -11.90571 0.02520638 6.341484 0.1375071 -3.035664 2.770472 0.1373733 -3.035664 3.126387 -11.90822 -3.021111 2.770472 -11.90822 -3.021111 3.126387 0.1412454 0.009586036 2.770472 0.1410524 0.009586274 3.126387 -11.90454 0.02413898 2.770472 -11.90454 0.02413898 3.126387 -11.16034 -0.4956169 -3.720565 -11.16039 -0.4956169 9.47953 -11.82911 -0.494809 -3.720565 -11.82911 -0.494809 9.47953 -11.15978 0.01051741 -3.720565 -11.15978 0.01051741 9.47953 -11.8285 0.01132529 -3.720565 -11.8285 0.01132529 9.47953 -11.15868 -3.043164 -3.736994 -11.15867 -3.043164 9.482073 -11.8274 -3.042357 -3.736994 -11.8274 -3.042357 9.482073 -11.15806 -2.537031 -3.736994 -11.15806 -2.537031 9.482073 -11.82679 -2.536224 -3.736994 -11.82679 -2.536224 9.482073</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-positions-array" count="64" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-normals">
+          <float_array id="Cube_055-mesh-normals-array" count="261">-0.001208126 -0.9999993 0 -0.9999994 0.001208066 0 0.001208126 0.9999993 0 0.9999994 -0.001228034 0 0 0 -1 0 0 1 -0.001208126 -0.9999994 -1.71498e-6 -0.9999994 0.001208961 0 0.001208126 0.9999993 0 0.9999994 -0.001208126 -1.64345e-4 0 0 -1 0 0 1 -0.001208186 -0.9999993 0 -0.9999993 0.001208007 0 0.001208066 0.9999994 0 0.9999995 -0.00112003 0 0 0 -1 -1.84633e-6 0 1 -0.001208126 -0.9999994 0 -0.9999994 0.001208305 0 0.001208066 0.9999994 0 0.9999994 -0.001208066 3.37871e-6 -1.48587e-7 0 -1 -2.81766e-6 0 1 -0.001208245 -0.9999993 0 -0.9999993 0.001208126 0 0.001206815 0.9999994 0 0.9999993 -0.001213908 0 2.43519e-7 0 -1 -1.15017e-6 0 1 -0.001208245 -0.9999994 0 -0.9999993 0.001208245 0 0.001206815 0.9999993 0 0.9999993 -0.001208007 -2.26562e-7 -0.001990795 -0.9999981 0 -1 3.9638e-4 0 0.001208126 0.9999993 0 0.9999994 -0.001227736 0 0 0 -1 0 0 1 -0.001990854 -0.999998 -3.47243e-6 -1 3.98097e-4 0 0.001208126 0.9999993 0 0.9999993 -0.001208126 -1.64402e-4 0 0 -1 -0.001208066 -0.9999994 0 -0.9999993 0.001208841 0 0.001208126 0.9999994 0 0.9999993 -0.001227796 0 0 0 -1 0 0 1 -0.001208066 -0.9999993 1.69192e-6 -0.9999993 0.001208007 0 0.001208126 0.9999994 0 0.9999994 -0.001208126 -1.6015e-4 0 0 -1 -0.001208126 -0.9999994 1.77955e-6 -0.9999994 0.001208066 0 0.001208126 0.9999994 0 0.9999991 -0.001227557 5.42265e-4 0 0 -1 0 0 1 -0.001208126 -0.9999994 0 -0.9999994 0.001208066 0 0.001208126 0.9999994 0 0.9999993 -0.001208126 3.75925e-4 0 0 -1 -0.001208007 -0.9999993 0 -0.9999994 0.001205861 0 0.001208066 0.9999994 0 0.9999994 -0.001105368 0 -1.40873e-6 0 -1 9.19043e-7 0 1 -0.001208126 -0.9999994 0 0.9999994 -0.001205861 3.82912e-6 5.35191e-7 0 -1 -2.81766e-6 0 1 -0.001206815 -0.9999993 0 -0.9999993 0.001204133 0 0.001206815 0.9999993 0 0.9999993 -0.001222372 0 3.16438e-7 0 -1 -1.15017e-6 0 1 -0.001206815 -0.9999993 0 -0.9999994 0.001204133 0 0.001206815 0.9999994 0 0.9999994 -0.001204133 -7.93591e-7</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-normals-array" count="87" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-map-0">
+          <float_array id="Cube_055-mesh-map-0-array" count="576">0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-map-0-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-map-1">
+          <float_array id="Cube_055-mesh-map-1-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-map-1-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-map-2">
+          <float_array id="Cube_055-mesh-map-2-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-map-2-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-map-3">
+          <float_array id="Cube_055-mesh-map-3-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.125 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.125 0.5 0.375 0.5 0.375 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-map-3-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-map-4">
+          <float_array id="Cube_055-mesh-map-4-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.375 0 0.625 0.25 0.375 0.25 0.625 0.25 0.375 0.5 0.375 0.25 0.625 0.5 0.375 0.75 0.375 0.5 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.375 0 0.625 0 0.625 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-map-4-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Cube_055-mesh-map-5">
+          <float_array id="Cube_055-mesh-map-5-array" count="576">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.625 0 0.375 0.25 0.375 0 0.625 0.25 0.375 0.5 0.375 0.25 0.375 0.5 0.625 0.75 0.375 0.75 0.625 0.75 0.375 1 0.375 0.75 0.375 0.5 0.125 0.75 0.125 0.5 0.8750001 0.5 0.625 0.75 0.625 0.5 0.625 0 0.625 0.25 0.375 0.25 0.625 0.25 0.625 0.5 0.375 0.5 0.375 0.5 0.625 0.5 0.625 0.75 0.625 0.75 0.625 1 0.375 1 0.375 0.5 0.375 0.75 0.125 0.75 0.8750001 0.5 0.8750001 0.75 0.625 0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+          <technique_common>
+            <accessor source="#Cube_055-mesh-map-5-array" count="288" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Cube_055-mesh-vertices">
+          <input semantic="POSITION" source="#Cube_055-mesh-positions"/>
+        </vertices>
+        <triangles material="Material_003-material" count="96">
+          <input semantic="VERTEX" source="#Cube_055-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Cube_055-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Cube_055-mesh-map-0" offset="2" set="0"/>
+          <input semantic="TEXCOORD" source="#Cube_055-mesh-map-1" offset="2" set="1"/>
+          <input semantic="TEXCOORD" source="#Cube_055-mesh-map-2" offset="2" set="2"/>
+          <input semantic="TEXCOORD" source="#Cube_055-mesh-map-3" offset="2" set="3"/>
+          <input semantic="TEXCOORD" source="#Cube_055-mesh-map-4" offset="2" set="4"/>
+          <input semantic="TEXCOORD" source="#Cube_055-mesh-map-5" offset="2" set="5"/>
+          <p>0 0 0 3 0 1 2 0 2 3 1 3 6 1 4 2 1 5 7 2 6 4 2 7 6 2 8 5 3 9 0 3 10 4 3 11 6 4 12 0 4 13 2 4 14 3 5 15 5 5 16 7 5 17 0 6 18 1 6 19 3 6 20 3 7 21 7 7 22 6 7 23 7 8 24 5 8 25 4 8 26 5 9 27 1 9 28 0 9 29 6 10 30 4 10 31 0 10 32 3 11 33 1 11 34 5 11 35 9 12 36 10 12 37 8 12 38 11 13 39 14 13 40 10 13 41 15 14 42 12 14 43 14 14 44 13 15 45 8 15 46 12 15 47 10 16 48 12 16 49 8 16 50 11 17 51 13 17 52 15 17 53 9 18 54 11 18 55 10 18 56 11 19 57 15 19 58 14 19 59 15 20 60 13 20 61 12 20 62 13 21 63 9 21 64 8 21 65 10 22 66 14 22 67 12 22 68 11 23 69 9 23 70 13 23 71 16 24 72 19 24 73 18 24 74 19 25 75 22 25 76 18 25 77 23 26 78 20 26 79 22 26 80 21 27 81 16 27 82 20 27 83 22 28 84 16 28 85 18 28 86 19 29 87 21 29 88 23 29 89 16 30 90 17 30 91 19 30 92 19 31 93 23 31 94 22 31 95 23 32 96 21 32 97 20 32 98 21 33 99 17 33 100 16 33 101 22 16 102 20 16 103 16 16 104 19 11 105 17 11 106 21 11 107 24 34 108 27 34 109 26 34 110 27 35 111 30 35 112 26 35 113 31 36 114 28 36 115 30 36 116 29 37 117 24 37 118 28 37 119 26 38 120 28 38 121 24 38 122 27 39 123 29 39 124 31 39 125 24 40 126 25 40 127 27 40 128 27 41 129 31 41 130 30 41 131 31 42 132 29 42 133 28 42 134 29 43 135 25 43 136 24 43 137 26 44 138 30 44 139 28 44 140 27 11 141 25 11 142 29 11 143 32 45 144 35 45 145 34 45 146 35 46 147 38 46 148 34 46 149 39 47 150 36 47 151 38 47 152 37 48 153 32 48 154 36 48 155 38 49 156 32 49 157 34 49 158 35 50 159 37 50 160 39 50 161 32 51 162 33 51 163 35 51 164 35 52 165 39 52 166 38 52 167 39 53 168 37 53 169 36 53 170 37 54 171 33 54 172 32 54 173 38 55 174 36 55 175 32 55 176 35 11 177 33 11 178 37 11 179 41 56 180 42 56 181 40 56 182 43 57 183 46 57 184 42 57 185 46 58 186 45 58 187 44 58 188 45 59 189 40 59 190 44 59 191 46 60 192 40 60 193 42 60 194 43 61 195 45 61 196 47 61 197 41 62 198 43 62 199 42 62 200 43 63 201 47 63 202 46 63 203 46 64 204 47 64 205 45 64 206 45 65 207 41 65 208 40 65 209 46 66 210 44 66 211 40 66 212 43 11 213 41 11 214 45 11 215 49 67 216 50 67 217 48 67 218 51 68 219 54 68 220 50 68 221 55 69 222 52 69 223 54 69 224 53 70 225 48 70 226 52 70 227 50 71 228 52 71 229 48 71 230 51 72 231 53 72 232 55 72 233 49 73 234 51 73 235 50 73 236 51 68 237 55 68 238 54 68 239 55 69 240 53 69 241 52 69 242 53 74 243 49 74 244 48 74 245 50 75 246 54 75 247 52 75 248 51 76 249 49 76 250 53 76 251 56 77 252 59 77 253 58 77 254 59 78 255 62 78 256 58 78 257 63 79 258 60 79 259 62 79 260 61 80 261 56 80 262 60 80 263 62 81 264 56 81 265 58 81 266 59 82 267 61 82 268 63 82 269 56 83 270 57 83 271 59 83 272 59 84 273 63 84 274 62 84 275 63 85 276 61 85 277 60 85 278 61 86 279 57 86 280 56 86 281 62 16 282 60 16 283 56 16 284 59 11 285 57 11 286 61 11 287</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="Cube_008" name="Cube.008" type="NODE">
+        <matrix sid="transform">1 0 0 -50.19875 0 1 0 -21.27864 0 0 1 11.41501 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_003-mesh" name="Cube.008">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_003-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_007" name="Cube.007" type="NODE">
+        <matrix sid="transform">1 0 0 -47.6512 0 1 0 -21.27385 0 0 1 11.39858 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_002-mesh" name="Cube.007">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_002-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube" name="Cube" type="NODE">
+        <matrix sid="transform">1 0 0 -50.19875 0 1 0 -9.941088 0 0 1 11.41501 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_001-mesh" name="Cube">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_001-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_002" name="Cube.002" type="NODE">
+        <matrix sid="transform">1 0 0 -47.6512 0 1 0 -9.936297 0 0 1 11.39858 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_006-mesh" name="Cube.002">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_006-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_003" name="Cube.003" type="NODE">
+        <matrix sid="transform">1 0 0 -50.2002 0 1 0 -9.942143 0 0 1 13.25119 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_007-mesh" name="Cube.003">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_007-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_004" name="Cube.004" type="NODE">
+        <matrix sid="transform">1 0 0 -50.1958 0 1 0 -10.07632 0 0 1 10.10799 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_008-mesh" name="Cube.004">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_008-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_005" name="Cube.005" type="NODE">
+        <matrix sid="transform">1 0 0 -50.19472 0 1 0 -9.942146 0 0 1 6.895618 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_009-mesh" name="Cube.005">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_009-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_006" name="Cube.006" type="NODE">
+        <matrix sid="transform">1 0 0 -50.18866 0 1 0 -10.0699 0 0 1 3.821384 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_010-mesh" name="Cube.006">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_010-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_001" name="Cube.001" type="NODE">
+        <matrix sid="transform">1 0 0 -49.06911 0 1 0 -19.77214 0 0 1 4.716404 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_012-mesh" name="Cube.001">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_001-material" target="#Material_001-material">
+                <bind_vertex_input semantic="Cube_012-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_014" name="Cube.014" type="NODE">
+        <matrix sid="transform">1 0 0 -28.66912 0 1 0 -8.6977 0 0 1 21.84015 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_020-mesh" name="Cube.014">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_002-material" target="#Material_002-material">
+                <bind_vertex_input semantic="Cube_020-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_022" name="Cube.022" type="NODE">
+        <matrix sid="transform">1 0 0 -17.69558 0 1 0 13.17304 0 0 1 3.821384 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_028-mesh" name="Cube.022">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_028-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+                <bind_vertex_input semantic="Cube_028-mesh-map-1" input_semantic="TEXCOORD" input_set="1"/>
+                <bind_vertex_input semantic="Cube_028-mesh-map-2" input_semantic="TEXCOORD" input_set="2"/>
+                <bind_vertex_input semantic="Cube_028-mesh-map-3" input_semantic="TEXCOORD" input_set="3"/>
+                <bind_vertex_input semantic="Cube_028-mesh-map-4" input_semantic="TEXCOORD" input_set="4"/>
+                <bind_vertex_input semantic="Cube_028-mesh-map-5" input_semantic="TEXCOORD" input_set="5"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_036" name="Cube.036" type="NODE">
+        <matrix sid="transform">1 0 0 -50.18866 0 1 0 4.598368 0 0 1 3.821384 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_042-mesh" name="Cube.036">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_042-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+                <bind_vertex_input semantic="Cube_042-mesh-map-1" input_semantic="TEXCOORD" input_set="1"/>
+                <bind_vertex_input semantic="Cube_042-mesh-map-2" input_semantic="TEXCOORD" input_set="2"/>
+                <bind_vertex_input semantic="Cube_042-mesh-map-3" input_semantic="TEXCOORD" input_set="3"/>
+                <bind_vertex_input semantic="Cube_042-mesh-map-4" input_semantic="TEXCOORD" input_set="4"/>
+                <bind_vertex_input semantic="Cube_042-mesh-map-5" input_semantic="TEXCOORD" input_set="5"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+      <node id="Cube_049" name="Cube.049" type="NODE">
+        <matrix sid="transform">1 0 0 -37.55466 0 1 0 12.97854 0 0 1 3.821384 0 0 0 1</matrix>
+        <instance_geometry url="#Cube_055-mesh" name="Cube.049">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="Material_003-material" target="#Material_003-material">
+                <bind_vertex_input semantic="Cube_055-mesh-map-0" input_semantic="TEXCOORD" input_set="0"/>
+                <bind_vertex_input semantic="Cube_055-mesh-map-1" input_semantic="TEXCOORD" input_set="1"/>
+                <bind_vertex_input semantic="Cube_055-mesh-map-2" input_semantic="TEXCOORD" input_set="2"/>
+                <bind_vertex_input semantic="Cube_055-mesh-map-3" input_semantic="TEXCOORD" input_set="3"/>
+                <bind_vertex_input semantic="Cube_055-mesh-map-4" input_semantic="TEXCOORD" input_set="4"/>
+                <bind_vertex_input semantic="Cube_055-mesh-map-5" input_semantic="TEXCOORD" input_set="5"/>
+              </instance_material>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

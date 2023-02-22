@@ -38,10 +38,10 @@ levels:
       - [12, 9, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
       - [15, 18, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
       - [19, 3, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
-      - [19, 20, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [2, 20, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
       - [20, 21, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
-      - [20, 2, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
       - [21, 22, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [20, 19, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
     layers:
       {}
     measurements:
@@ -67,8 +67,8 @@ levels:
       - [765.14300000000003, 749.29899999999998, 0, box_bot_3_in]
       - [771.60699999999997, 974.23400000000004, 0, ""]
       - [246.71000000000001, 748.78399999999999, 0, box_bot_1_in]
-      - [246.71000000000001, 472.97399999999999, 0, ""]
-      - [-373.26999999999998, 472.97399999999999, 0, pantry_1]
-      - [-373.26999999999998, 314.125, 0, photo_1, {dock_name: [1, photo_1]}]
+      - [252.87899999999999, 531.97400000000005, 0, ""]
+      - [-469.26999999999998, 531.97400000000005, 0, pantry_1]
+      - [-469.26999999999998, 349.93000000000001, 0, photo_1, {dock_name: [1, photo_1]}]
 lifts: {}
 name: ramen_restaurant

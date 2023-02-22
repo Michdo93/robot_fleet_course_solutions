@@ -1,0 +1,4 @@
+string     photo_path            # Path where to save the image
+---
+bool       success         # Did it achieve it?
+string     info            # Info
