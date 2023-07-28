@@ -31,5 +31,6 @@ install(PROGRAMS
   scripts/manual_dispenser_v2.py
   scripts/ros2_human_interface.py
   scripts/manual_ingestor_v2.py
+  scripts/robot_arm_panda_dispenser.py
   DESTINATION lib/${PROJECT_NAME}
 )

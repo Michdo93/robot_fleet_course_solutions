@@ -220,8 +220,9 @@ class SimpleRobotApiServer(Node):
             #                        str(self.robots_fleet[msg.name].location)+", bat="+str(self.robots_fleet[msg.name].battery_percent))
             self.update_pending_tasks(msg.name, msg.mode.mode)
         else:
-            self.get_logger().error(str(msg.name)+"==robot_state_callback, Robot Not in fleet==" +
-                                    str(msg.name)+","+str(self.robots_fleet))
+            # self.get_logger().error(str(msg.name)+"==robot_state_callback, Robot Not in fleet==" +
+            #                         str(msg.name)+","+str(self.robots_fleet))
+            pass
 
     def update_pending_tasks(self, robot_name, robot_mode):
         pending_task = self.robot_pending_tasks[robot_name]

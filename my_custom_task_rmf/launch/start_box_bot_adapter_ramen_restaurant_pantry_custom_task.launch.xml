@@ -1,0 +1,14 @@
+<?xml version='1.0' ?>
+<launch>
+
+    <arg name="config_file_box_bot" default="$(find-pkg-share my_box_bot_fleet_adapter)/config/box_bot_config_pantry.yaml" description="Config for the box_bots"/>
+    <arg name="nav_graph_box_bot" default="$(find-pkg-share my_custom_task_rmf)/maps/ramen_restaurant_pantry_custom_task/nav_graphs/0.yaml" description="Graf for the box_bots"/>
+
+    <!-- Box Bots Adapter systems-->
+    <node pkg="my_box_bot_fleet_adapter" exec="robot_api_server"  output="screen">
+    </node>
+
+    <node pkg="my_box_bot_fleet_adapter" exec="fleet_adapter"  output="screen" args="-c $(var config_file_box_bot) -n $(var nav_graph_box_bot) --use_sim_time">
+    </node>
+
+</launch>

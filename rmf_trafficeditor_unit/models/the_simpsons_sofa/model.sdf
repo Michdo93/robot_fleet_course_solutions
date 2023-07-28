@@ -1,0 +1,32 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <model name='the_simpsons_sofa'>
+    <link name='link_1'>
+         <visual name='visual'>
+        <pose frame=''>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://the_simpsons_sofa/meshes/sofa.dae</uri>
+            <scale>0.5 0.5 0.5</scale>
+          </mesh>
+        </geometry>
+        <cast_shadows>0</cast_shadows>
+        <transparency>0</transparency>
+      </visual>
+
+      <collision name='collision'>
+          <pose frame=''>0 0 0 0 -0 0</pose>
+            <geometry>
+            <mesh>
+                <uri>model://the_simpsons_sofa/meshes/sofa.dae</uri>
+                <scale>0.5 0.5 0.5</scale>
+            </mesh>
+            </geometry>
+        </collision>
+      
+    </link>
+
+    <static>1</static>
+    <allow_auto_disable>1</allow_auto_disable>
+  </model>
+</sdf>

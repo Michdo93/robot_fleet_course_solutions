@@ -22,6 +22,8 @@ class ManualDispenser(Node):
     def __init__(self, manual_dispenser_name="manual_dispenser_0"):
         super().__init__('manual_dispenser')
 
+        self.TRIGGER_ACTION = "LOADED"
+
         self.group1 = MutuallyExclusiveCallbackGroup()
         self.group2 = MutuallyExclusiveCallbackGroup()
         self.group3 = MutuallyExclusiveCallbackGroup()
@@ -131,20 +133,24 @@ class ManualDispenser(Node):
                 rclpy.shutdown()
 
             self.dispenser_state_publish(dispense=False)
-            self.get_logger().info("Manual Dispenser "+str(self._manual_dispenser_name) +
-                                   " state IDLE, action="+str(action))
+            if action == self.TRIGGER_ACTION:
+                self.get_logger().info("Manual Dispenser "+str(self._manual_dispenser_name) +
+                                    " state IDLE, action="+str(action))
+            else:
+                self.get_logger().info("Manual dispenser "+self._manual_dispenser_name +
+                                    " state IDLE")
 
         else:
 
-            manual_dispense_action = self.wait_until_manual_despense_signal()
-            self.get_logger().info("---> ACTION DETECTED="+str(manual_dispense_action))
+            manual_dispenser_action = self.wait_until_manual_despense_signal()
+            self.get_logger().info("---> ACTION DETECTED="+str(manual_dispenser_action))
 
-            if (manual_dispense_action == "LOADED"):
+            if (manual_dispenser_action == self.TRIGGER_ACTION):
                 self.send_dispenser_response(DispenserResult.SUCCESS)
                 self.get_logger().info("---> HUMAN DISPENSING....DONE")
                 self.dispensing_now_flag = False
                 self.processing_request_flag = False
-            elif (manual_dispense_action == "CANCEL"):
+            elif (manual_dispenser_action == "CANCEL"):
                 self.send_dispenser_response(DispenserResult.FAILED)
                 self.get_logger().info("Unable to dispense item")
 

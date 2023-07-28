@@ -1,8 +1,0 @@
-<?xml version='1.0' ?>
-<launch>
-
-    <include file="$(find-pkg-share box_bot_gazebo)/launch/main_slotcar_pantry.launch.xml"/>
-    <include file="$(find-pkg-share my_custom_task_rmf)/launch/rmf_only_common.launch.xml"/>
-
-
-</launch>

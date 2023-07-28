@@ -142,20 +142,23 @@ class ManualIngestor(Node):
                 rclpy.shutdown()
 
             self.ingestor_state_publish(dispense=False)
-            self.get_logger().info("Manual ingestor "+self._manual_ingestor_name +
-                                   " state IDLE, action="+str(action))
-
+            if action == self.TRIGGER_ACTION:
+                self.get_logger().info("Manual ingestor "+self._manual_ingestor_name +
+                                    " state IDLE, action="+str(action))
+            else:
+                self.get_logger().info("Manual ingestor "+self._manual_ingestor_name +
+                                    " state IDLE")
         else:
 
-            manual_dispense_action = self.wait_until_manual_despense_signal()
-            self.get_logger().info("---> ACTION DETECTED="+str(manual_dispense_action))
+            manual_ingestor_action = self.wait_until_manual_despense_signal()
+            self.get_logger().info("---> ACTION DETECTED="+str(manual_ingestor_action))
 
-            if (manual_dispense_action == self.TRIGGER_ACTION):
+            if (manual_ingestor_action == self.TRIGGER_ACTION):
                 self.send_ingestor_response(IngestorResult.SUCCESS)
                 self.get_logger().info("---> HUMAN DISPENSING....DONE")
                 self.ingesting_now_flag = False
                 self.processing_request_flag = False
-            elif (manual_dispense_action == "CANCEL"):
+            elif (manual_ingestor_action == "CANCEL"):
                 self.send_ingestor_response(IngestorResult.FAILED)
                 self.get_logger().info("Unable to dispense item")
 

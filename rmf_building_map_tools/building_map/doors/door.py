@@ -76,7 +76,6 @@ class Door:
     axis_pose = pose of the joint axis, in the door *section* frame
     axis = direction of the axis
     '''
-
     def generate_swing_section(
         self,
         name,

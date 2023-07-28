@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- This is an HTML document that displays a form using Bootstrap, allowing the user to select a task to schedule, and configure the task parameters. -->
+
+<html lang="en">
+
+<head>
+    <!-- The title and encoding of the page, and the viewport for responsiveness. It also imports the Bootstrap and jQuery libraries. -->
+    <title>Custom RMF Panel</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- The favicon of the page. -->
+    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/80715513">
+</head>
+
+<body>
+
+    <!-- The container where the Vue.js app will be rendered. -->
+    <div class="container" id="vueApp">
+
+        <!-- The title of the form. -->
+        <h2>Custom RMF Panel</h2>
+
+        <!-- The first alert message, informing about the current state of the dashboard. -->
+        <div :class="'alert ' + dashboardMsgClass ">
+            <strong>Info!</strong> {{dashboardMsg}}
+        </div>
+
+        <!-- The second alert message, displaying the currently selected task. -->
+        <div class="alert alert-info">
+            <strong>Chosen task:</strong> {{chosenTask}}
+        </div>
+
+        <!-- The form, using the Bootstrap's horizontal form layout. -->
+        <form class="form-horizontal">
+
+            <!-- The radio buttons allowing the user to select a task. -->
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="email">Task Type:</label>
+                <div class="col-sm-10">
+                    <div class="radio" v-for="taskName in validTasks">
+                        <label>
+                            <input v-model="chosenTask" type="radio" name="chosneTask" :value="taskName" required>
+                            {{taskName}}
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- An alert message to show the currently chosen task. -->
+            <div class="alert alert-info">
+                Schedule a <strong>{{chosenTask}}</strong> Request
+            </div>
+
+            <!-- "Loop" choices that will be displayed if the loopChoices is not null and chosenTask is "Loop" -->
+            <div class="form-group" v-if="loopChoices && chosenTask == 'Loop'">
+                <label class="control-label col-sm-2" for="start_location">Start location:</label>
+                <div class="col-sm-4 loopGroup">
+                    <div class="radio" v-for="loopName in loopChoices">
+                        <label><input v-model="loopStartLocation" type="radio" name="start_location" :value="loopName"
+                                required>{{loopName}}</label>
+                    </div>
+                </div>
+
+                <label class="control-label col-sm-2" for="end_location">End location:</label>
+                <div class="col-sm-4 loopGroup">
+                    <div class="radio" v-for="loopName in loopChoices">
+                        <label><input v-model="loopEndLocation" type="radio" name="end_location" :value="loopName"
+                                required>{{loopName}}</label>
+                    </div>
+                </div>
+
+                <label class="control-label col-sm-2" for="number_of_loops">Number of loops:</label>
+                <div class="col-sm-10">
+                    <input type="number" v-model="numberOfLoops" step="1" class="form-control" id="start_time"
+                        placeholder="Enter start time" name="number_of_loops">
+                </div>
+            </div>
+
+            <div class="form-group" v-if="deliveryChoices && chosenTask == 'Delivery'">
+                <label class="control-label col-sm-2" for="chosenOption">Delivery Choices:</label>
+                <div class="col-sm-10">
+                    <div class="radio" v-for="deliveryName in deliveryChoices">
+                        <label><input v-model="deliveryChoiceChosen" type="radio" name="chosenOption"
+                                :value="deliveryName" required>{{deliveryName}}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="start_time">Set start time (mins from now)</label>
+                <div class="col-sm-10">
+                    <input type="number" step="1" class="form-control" id="start_time" v-model="startTime"
+                        placeholder="Enter start time" name="sart_time">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="priority">Choose a priority (Default: 0)</label>
+                <div class="col-sm-10">
+                    <input type="number" step="1" class="form-control" id="priority" v-model="priority"
+                        placeholder="Enter a priority" name="priority">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="priority">Data to be sent:</label>
+                <div class="col-sm-10 code">
+                    <pre> {{payloadToBeSent}} </pre>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Defines a "style" block with some CSS rules -->
+    <style>
+        /* CSS rule to style a 'pre' element, where we show the dashboard config */
+        pre {
+            padding: 2px 4px;
+            font-size: 90%;
+            color: #c7254e;
+            background-color: #f9f2f4;
+            border-radius: 4px;
+        }
+
+        body {
+            background-color: rgb(240, 241, 245)
+        }
+    </style>
+
+    <script src="https://unpkg.com/vue@next"></script>
+    <script>
+        // Standalone VueJS: https://vuejs.org/guide/extras/ways-of-using-vue.html
+        // Learn VUE JS: https://vuejs.org/
+        Vue.createApp({
+            data() {
+                return {
+                    dashboardConfigUrl: 'http://localhost:8083/dashboard_config',
+                    dashboardConfigData: null,
+                    dashboardMsg: 'Loading Dashboard Config...',
+                    dashboardMsgClass: 'alert-info',
+                    chosenTask: '',
+
+                    loopStartLocation: null,
+                    loopEndLocation: null,
+                    numberOfLoops: 1,
+
+                    deliveryChoiceChosen: null,
+
+                    apiResponse: null,
+                    responseCssClass: 'alert alert-success'
+                };
+            },
+            created: function () {
+                // Called when the Vue.js app is created
+                this.loadDashboardConfig()
+            },
+
+            // The following code defines our computed properties. See:
+            //  https://vuejs.org/guide/essentials/computed.html
+            computed: {
+
+
+                // Returns the list of valid tasks from the dashboard config data, if it exists
+                validTasks() {
+                    if (this.dashboardConfigData) {
+                        return this.dashboardConfigData.valid_task
+                    }
+                    return [];
+                },
+
+                // Returns the list of loop choices from the dashboard config data, if it exists
+                loopChoices() {
+                    if (this.dashboardConfigData) {
+                        const task = this.dashboardConfigData.task
+                        if (task) {
+                            const Loop = task.Loop
+                            if (Loop) {
+                                if (Loop.places) {
+                                    return Loop.places
+                                }
+                            }
+                        }
+                    }
+                    return [];
+                },
+
+                // Returns the list of delivery choices from the dashboard config data, if it exists
+                deliveryChoices() {
+                    if (this.dashboardConfigData) {
+                        const task = this.dashboardConfigData.task
+                        if (task) {
+                            const Delivery = task.Delivery
+                            if (Delivery) {
+                                if (Delivery.option) {
+                                    return Object.keys(Delivery.option)
+                                }
+                            }
+                        }
+                    }
+                    return [];
+                },
+                // The payload/data that will be sent to the Open-RMF API Server
+                payloadToBeSent() {
+                    if (this.chosenTask == "Delivery") {
+                        let description = {}
+                        if (this.deliveryChoiceChosen) {
+                            description = this.dashboardConfigData.task.Delivery.option[this.deliveryChoiceChosen]
+                        }
+
+                        return {
+                            "task_type": "Delivery",
+                            "start_time": this.startTime,
+                            "priority": this.priority,
+                            "description": description
+                        }
+
+                    } else if (this.chosenTask == "Loop") {
+                        return {
+                            "task_type": "Loop",
+                            "start_time": this.startTime,
+                            "priority": this.priority,
+                            "description": {
+                                "num_loops": this.numberOfLoops,
+                                "start_name": this.loopStartLocation,
+                                "finish_name": this.loopEndLocation
+                            }
+                        }
+                    }
+                    return {}
+                }
+            },
+
+            // VueJS methods: https://v1.vuejs.org/guide/events.html
+            methods: {
+                loadDashboardConfig() {
+                    fetch(this.dashboardConfigUrl)
+                        .then((response) => response.json())
+                        .then((data) => {
+
+                            console.log(data)
+                            this.dashboardConfigData = data
+                            this.dashboardMsg = 'Dashboad Config successfully loaded.'
+                            this.dashboardMsgClass = 'alert-success'
+
+                            this.responseCssClass = "alert alert-success"
+                        })
+                        .catch((error) => {
+                            this.responseCssClass = "alert alert-danger"
+                            console.error('Error:', error);
+                            this.dashboardMsg = 'Failed to load Dashboard Config. Is the Open-RMF API Server running?'
+                            this.dashboardMsgClass = 'alert-danger'
+                            console.log(this.dashboardMsgClass)
+                        });
+                },
+            },
+        }).mount("#vueApp");
+    </script>
+</body>
+
+</html>

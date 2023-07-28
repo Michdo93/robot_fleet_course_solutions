@@ -28,7 +28,7 @@ setup(
             'robot_api_server=my_box_bot_fleet_adapter.robot_api_server:main',
             'fleet_adapter=my_box_bot_fleet_adapter.fleet_adapter:main',
             'robot_api_server_barista=my_box_bot_fleet_adapter.robot_api_server_barista:main',
-
+            'robot_api_server_boxcleaner=my_box_bot_fleet_adapter.robot_api_server_boxcleaner:main',
         ],
     },
 )

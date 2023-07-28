@@ -1,0 +1,12 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <arg name="number_of_robots" default="1"/>
+  <arg name="slot_car_version" default="no"/>
+
+  <include file="$(find-pkg-share multilevel_unit)/launch/dummybot_multilevel.launch.py">
+      <arg name="number_of_robots" value="$(var number_of_robots)"/>
+      <arg name="slot_car_version" value="$(var slot_car_version)"/>
+  </include>
+
+</launch>

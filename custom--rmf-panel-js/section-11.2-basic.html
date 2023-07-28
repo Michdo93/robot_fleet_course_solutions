@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- This is an basic HTML page showing the basics of VueJS -->
+
+<html lang="en">
+
+<head>
+    <!-- The title and encoding of the page, and the viewport for responsiveness. It also imports the Bootstrap and JavaScript libraries. -->
+    <title>Custom RMF Panel</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- The favicon of the page. -->
+    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/80715513">
+</head>
+
+<body>
+
+
+    <!-- The container where the Vue.js app will be rendered. -->
+    <div class="container" id="vueApp">
+
+        <!-- The title of the page. -->
+        <h2>{{pageTitle}}</h2>
+        <p>The current datetime is: {{currentDateTime}}</p>
+
+        <div v-if="currentDateTime == null">
+            <p>Current datetime not yet set.</p>
+        </div>
+        <div v-else>
+            <p>Current datetime successfully set, as we can see above.</p>
+        </div>
+    </div>
+
+
+
+    <script src="https://unpkg.com/vue@next"></script>
+    <script>
+        // Standalone VueJS: https://vuejs.org/guide/extras/ways-of-using-vue.html
+        // Learn VUE JS: https://vuejs.org/
+        Vue.createApp({
+            data() {
+                return {
+                    pageTitle: 'Custom RMF Panel (by The Construct)',
+                    currentDateTime: null,
+                };
+            },
+            created: function () {
+                // Called when the Vue.js app is created
+                this.setCurrentDateTime()
+            },
+
+            // VueJS methods: https://v1.vuejs.org/guide/events.html
+            methods: {
+                setCurrentDateTime() {
+                    this.currentDateTime = new Date().toLocaleTimeString()
+                },
+            },
+        }).mount("#vueApp");
+    </script>
+</body>
+
+</html>

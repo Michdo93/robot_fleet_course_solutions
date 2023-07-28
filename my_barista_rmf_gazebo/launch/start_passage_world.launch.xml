@@ -1,7 +1,0 @@
-<?xml version='1.0' ?>
-<launch>
-
-  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/start_world_doors.launch.py"/>
-  <include file="$(find-pkg-share my_barista_rmf_gazebo)/launch/spawn_box_bot.launch.xml"/>
-
-</launch>

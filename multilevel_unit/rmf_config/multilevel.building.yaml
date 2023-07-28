@@ -1,0 +1,135 @@
+coordinate_system: reference_image
+crowd_sim:
+  agent_groups:
+    - {agents_name: [], agents_number: 0, group_id: 0, profile_selector: external_agent, state_selector: external_static, x: 0, y: 0}
+  agent_profiles:
+    - {ORCA_tau: 1, ORCA_tauObst: 0.40000000000000002, class: 1, max_accel: 0, max_angle_vel: 0, max_neighbors: 10, max_speed: 0, name: external_agent, neighbor_dist: 5, obstacle_set: 1, pref_speed: 0, r: 0.25}
+  enable: 0
+  goal_sets: []
+  model_types: []
+  obstacle_set: {class: 1, file_name: B1_navmesh.nav, type: nav_mesh}
+  states:
+    - {final: 1, goal_set: -1, name: external_static, navmesh_file_name: ""}
+  transitions: []
+  update_time_step: 0.10000000000000001
+graphs:
+  {}
+levels:
+  B1:
+    doors:
+      - [2, 5, {motion_axis: [1, start], motion_degrees: [3, 90], motion_direction: [2, 1], name: [1, door1], plugin: [1, normal], right_left_ratio: [3, 1], type: [1, double_sliding]}]
+    drawing:
+      filename: floor_B1.png
+    elevation: 0
+    fiducials:
+      - [1618.905, 398.96100000000001, lift_corner_1]
+      - [1619.239, 681.68799999999999, lift_corner_2]
+    floors:
+      - parameters: {ceiling_scale: [3, 1], ceiling_texture: [1, blue_linoleum], indoor: [2, 0], texture_name: [1, blue_linoleum], texture_rotation: [3, 0], texture_scale: [3, 1]}
+        vertices: [0, 1, 2, 5, 6]
+      - parameters: {ceiling_scale: [3, 1], ceiling_texture: [1, arrows], indoor: [2, 0], texture_name: [1, arrows], texture_rotation: [3, 0], texture_scale: [3, 1]}
+        vertices: [2, 5, 4, 3]
+    lanes:
+      - [8, 9, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [9, 10, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [10, 11, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [11, 12, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [12, 7, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [8, 13, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [13, 10, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+    layers:
+      {}
+    measurements:
+      - [0, 1, {distance: [3, 5]}]
+    vertices:
+      - [19.831, 69.748999999999995, 0, ""]
+      - [960.28700000000003, 69.748999999999995, 0, ""]
+      - [960.28700000000003, 445.80399999999997, 0, ""]
+      - [1321.4480000000001, 447.41000000000003, 0, ""]
+      - [1321.4480000000001, 636.43100000000004, 0, ""]
+      - [961.63599999999997, 635.80999999999995, 0, ""]
+      - [19.324000000000002, 635.80999999999995, 0, ""]
+      - [1474, 540, 0, ""]
+      - [204.041, 406.88400000000001, 0, table1]
+      - [204.041, 550.61099999999999, 0, spot1]
+      - [499.70800000000003, 550.61099999999999, 0, spot2]
+      - [798.11300000000006, 550.61099999999999, 0, door1_H]
+      - [1173.172, 546.505, 0, lift_H_B1]
+      - [501.077, 406.88400000000001, 0, table2]
+    walls:
+      - [0, 1, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [1, 2, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [2, 3, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [4, 5, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [5, 6, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [6, 0, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+  S1:
+    drawing:
+      filename: floor_S1.png
+    elevation: -4
+    fiducials:
+      - [1619.0509999999999, 398.90600000000001, lift_corner_1]
+      - [1619.4480000000001, 681.69799999999998, lift_corner_2]
+    floors:
+      - parameters: {ceiling_scale: [3, 1], ceiling_texture: [1, blue_linoleum], indoor: [2, 0], texture_name: [1, blue_linoleum], texture_rotation: [3, 0], texture_scale: [3, 1]}
+        vertices: [8, 0, 1, 2, 3, 4, 5, 6, 7]
+    lanes:
+      - [9, 10, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [10, 11, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [11, 12, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [11, 13, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [13, 14, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [13, 15, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+      - [15, 16, {bidirectional: [4, true], demo_mock_floor_name: [1, ""], demo_mock_lift_name: [1, ""], graph_idx: [2, 0], orientation: [1, ""], speed_limit: [3, 0]}]
+    layers:
+      {}
+    vertices:
+      - [16.713000000000001, 57.805999999999997, 0, ""]
+      - [1322.6279999999999, 58.896999999999998, 0, ""]
+      - [1323.1489999999999, 385.209, 0, ""]
+      - [1322.8440000000001, 683.44500000000005, 0, ""]
+      - [16.321999999999999, 680.26099999999997, 0, ""]
+      - [16.321999999999999, 436.65199999999999, 0, ""]
+      - [675.83000000000004, 436.65199999999999, 0, ""]
+      - [675.83000000000004, 345.142, 0, ""]
+      - [18.215, 345.142, 0, ""]
+      - [1485.521, 535.33500000000004, 0, ""]
+      - [1110.375, 535.33500000000004, 0, lift_H_S1]
+      - [822.85500000000002, 569.56399999999996, 0, K1]
+      - [121.854, 569.56399999999996, 0, barista_charging_station, {is_charger: [4, true]}]
+      - [822.85500000000002, 232.75399999999999, 0, K2]
+      - [974.83000000000004, 232.75399999999999, 0, pick1]
+      - [546.28800000000001, 232.75399999999999, 0, K3]
+      - [136.91399999999999, 232.75399999999999, 0, K4]
+    walls:
+      - [0, 1, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [1, 2, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [3, 4, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [4, 5, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [5, 6, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [6, 7, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [7, 8, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+      - [8, 0, {alpha: [3, 1], texture_height: [3, 2.5], texture_name: [1, default], texture_scale: [3, 1], texture_width: [3, 1]}]
+lifts:
+  starbots_lift:
+    depth: 1.5
+    doors:
+      main_lift_door:
+        door_type: 2
+        motion_axis_orientation: 1.5762
+        width: 1
+        x: -0.65000000000000002
+        y: 0
+    highest_floor: B1
+    initial_floor_name: B1
+    level_doors:
+      B1: [main_lift_door]
+      S1: [main_lift_door]
+    lowest_floor: S1
+    plugins: true
+    reference_floor_name: B1
+    width: 1.5
+    x: 1474
+    y: 540
+    yaw: 0
+name: multilevel

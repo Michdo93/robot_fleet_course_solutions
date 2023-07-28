@@ -1,0 +1,27 @@
+{
+  "world_name": "My Multifleet Pantry World",
+  "valid_task": [
+    "Loop"
+  ],
+  "task": {
+    "Delivery": {},
+    "Loop": {
+      "places": [
+        "box_bot_1_charging_station",
+        "box_bot_2_charging_station",
+        "box_bot_3_charging_station",
+        "pantry_1",
+        "photo_1",
+        "table1",
+        "table2",
+        "table3",
+        "cleaner_1_charging_station",
+        "cleaner_2_charging_station"
+      ]
+    },
+    "Clean": {},
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}

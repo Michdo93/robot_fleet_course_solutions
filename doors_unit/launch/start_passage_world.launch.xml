@@ -1,0 +1,7 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <include file="$(find-pkg-share doors_unit)/launch/start_world_doors.launch.py"/>
+  <include file="$(find-pkg-share doors_unit)/launch/spawn_box_bot.launch.xml"/>
+
+</launch>

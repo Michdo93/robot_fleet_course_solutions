@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- This is an HTML document that displays a form using Bootstrap, allowing the user to select a task to schedule, and configure the task parameters. -->
+
+<html lang="en">
+
+<head>
+    <!-- The title and encoding of the page, and the viewport for responsiveness. It also imports the Bootstrap and jQuery libraries. -->
+    <title>Custom RMF Panel</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- The favicon of the page. -->
+    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/80715513">
+</head>
+
+<body>
+
+    <!-- The container where the Vue.js app will be rendered. -->
+    <div class="container" id="vueApp">
+
+        <!-- The title of the form. -->
+        <h2>Custom RMF Panel</h2>
+
+        <!-- The first alert message, informing about the current state of the dashboard. -->
+        <div :class="'alert ' + dashboardMsgClass ">
+            <strong>Info!</strong> {{dashboardMsg}}
+        </div>
+
+
+        <div v-if="dashboardConfigData" class="col-sm-offset-2 col-sm-10">
+            <div :class="dashboardMsgClass + 'alert-dismissible'" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="alert-heading">Open-RMF API Response</h4>
+                <hr>
+                <pre> {{dashboardConfigData}} </pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Defines a "style" block with some CSS rules -->
+    <style>
+        /* CSS rule to style a 'pre' element, where we show the dashboard config */
+        pre {
+            padding: 2px 4px;
+            font-size: 90%;
+            color: #c7254e;
+            background-color: #f9f2f4;
+            border-radius: 4px;
+        }
+
+        body {
+            background-color: rgb(240, 241, 245)
+        }
+    </style>
+
+    <script src="https://unpkg.com/vue@next"></script>
+    <script>
+        // Standalone VueJS: https://vuejs.org/guide/extras/ways-of-using-vue.html
+        // Learn VUE JS: https://vuejs.org/
+        Vue.createApp({
+            data() {
+                return {
+                    dashboardConfigUrl: 'http://localhost:8083/dashboard_config',
+                    dashboardConfigData: null,
+                    dashboardMsg: 'Loading Dashboard Config...',
+                    dashboardMsgClass: 'alert-info',
+                };
+            },
+            created: function () {
+                // Called when the Vue.js app is created
+                this.loadDashboardConfig()
+            },
+
+            // VueJS methods: https://v1.vuejs.org/guide/events.html
+            methods: {
+                loadDashboardConfig() {
+                    fetch(this.dashboardConfigUrl)
+                        .then((response) => response.json())
+                        .then((data) => {
+
+                            console.log(data)
+                            this.dashboardConfigData = data
+                            this.dashboardMsg = 'Dashboad Config successfully loaded.'
+                            this.dashboardMsgClass = 'alert-success'
+
+                        })
+                        .catch((error) => {
+                            console.error('Error:', error);
+                            this.dashboardMsg = 'Failed to load Dashboard Config. Is the Open-RMF API Server running?'
+                            this.dashboardMsgClass = 'alert-danger'
+                            console.log(this.dashboardMsgClass)
+                        });
+                },
+            },
+        }).mount("#vueApp");
+    </script>
+</body>
+
+</html>

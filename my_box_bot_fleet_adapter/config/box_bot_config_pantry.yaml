@@ -1,0 +1,101 @@
+# FLEET CONFIG =================================================================
+# RMF Fleet parameters
+
+rmf_fleet:
+  name: "box_bot"
+  fleet_manager:
+    prefix: "http://127.0.0.1:8000"
+    user: "some_user"
+    password: "some_password"
+  limits:
+    linear: [0.5, 0.75] # velocity, acceleration
+    angular: [0.6, 2.0] # velocity, acceleration
+  profile: # Robot profile is modelled as a circle
+    footprint: 0.1 # radius in m
+    vicinity: 0.12 # radius in m
+  reversible: True # whether robots in this fleet can reverse
+  battery_system:
+    voltage: 12.0 # V
+    capacity: 24.0 # Ahr
+    charging_current: 5.0 # A
+  mechanical_system:
+    mass: 20.0 # kg
+    moment_of_inertia: 10.0 #kgm^2
+    friction_coefficient: 0.22
+  ambient_system:
+    power: 20.0 # W
+  tool_system:
+    power: 760.0 # W
+  recharge_threshold: 0.10 # Battery level below which robots in this fleet will not operate
+  recharge_soc: 1.0 # Battery level to which robots in this fleet should be charged up to during recharging tasks
+  publish_fleet_state: True
+  account_for_battery_drain: True
+  task_capabilities: # Specify the types of RMF Tasks that robots in this fleet are capable of performing
+    loop: True
+    delivery: False
+    clean: False
+    finishing_request: "nothing" # [park, charge, nothing]
+
+# DeliveryBot CONFIG =================================================================
+
+robots:
+  box_bot_1:
+    robot_config:
+      max_delay: 15.0 # allowed seconds of delay of the current itinerary before it gets interrupted and replanned
+      filter_waypoints: False
+    rmf_config:
+      robot_state_update_frequency: 10.0
+      start:
+        map_name: "L1"
+        waypoint: "box_bot_1_charging_station"
+        orientation: 0.0
+      charger:
+        waypoint: "box_bot_1_charging_station"
+  box_bot_2:
+    robot_config:
+      max_delay: 15.0 # allowed seconds of delay of the current itinerary before it gets interrupted and replanned
+      filter_waypoints: False
+    rmf_config:
+      robot_state_update_frequency: 10.0
+      start:
+        map_name: "L1"
+        waypoint: "box_bot_2_charging_station"
+        orientation: 0.0
+      charger:
+        waypoint: "box_bot_2_charging_station"
+  box_bot_3:
+    robot_config:
+      max_delay: 15.0 # allowed seconds of delay of the current itinerary before it gets interrupted and replanned
+      filter_waypoints: False
+    rmf_config:
+      robot_state_update_frequency: 10.0
+      start:
+        map_name: "L1"
+        waypoint: "box_bot_3_charging_station"
+        orientation: 0.0
+      charger:
+        waypoint: "box_bot_3_charging_station"
+
+
+# TRANSFORM CONFIG =============================================================
+# For computing transforms between Robot and RMF coordinate systems
+# If its a 1:1 correspondance just place the sam enumbers
+reference_coordinates:
+  rmf: [[4.0295, -0.5244], # Osim
+         [0.0306, -2.0191], # P1
+         [0.0306, -4.0251], # P2
+         [4.0339, -0.0219], # P3
+         [4.0251, -2.0191], # P4
+         [4.0295, -4.0208], # P5
+         [8.0328, -0.0219], # P6
+         [8.0284, -2.0191], # P7
+         [8.0328, -4.0208]] # P8
+  robot: [[0.178369, -0.299762], # Osim
+         [-3.82157, -1.79965], # P1
+         [-3.82157, -3.79965], # P2
+         [0.178428, 0.200354], # P3
+         [0.178428, -1.79965], # P4
+         [0.178428, -3.79965], # P5
+         [4.17843, 0.200354], # P6
+         [4.17843, -1.79965], # P7
+         [4.17843, -3.79965]] # P8

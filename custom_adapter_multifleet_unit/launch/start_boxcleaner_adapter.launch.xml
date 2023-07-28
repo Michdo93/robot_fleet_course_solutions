@@ -1,0 +1,16 @@
+<?xml version='1.0' ?>
+<launch>
+
+    <arg name="config_file_boxcleaner" default="$(find-pkg-share my_box_bot_fleet_adapter)/config/boxcleaner_config.yaml" description="Config for the box_bots"/>
+    <arg name="nav_graph_boxcleaner" default="$(find-pkg-share custom_adapter_multifleet_unit)/maps/ramen_restaurant_pantry_multifleet/nav_graphs/1.yaml" description="Graf for the box_bots"/>
+
+    <!-- boxcleaner Bots Adapter systems-->
+    <node pkg="my_box_bot_fleet_adapter" exec="robot_api_server_boxcleaner"  output="screen">
+    </node>
+    
+    <node pkg="my_box_bot_fleet_adapter" exec="fleet_adapter"  name="fleet_adapter_boxcleaner" output="screen" args="-c $(var config_file_boxcleaner) -n $(var nav_graph_boxcleaner) --use_sim_time">
+    </node>
+
+
+
+</launch>

@@ -1,0 +1,33 @@
+<?xml version='1.0' ?>
+
+<launch>
+  <arg name="use_sim_time" default="false"/>
+  <arg name="failover_mode" default="false"/>
+  <arg name="map_name" default="passage"/>
+
+  <!-- Common launch -->
+  <include file="$(find-pkg-share doors_unit)/launch/common_doors_unit.launch.xml">
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    <arg name="viz_config_file" value ="$(find-pkg-share doors_unit)/rviz_config/$(var map_name).rviz"/>
+    <arg name="config_file" value="$(find-pkg-share doors_unit)/rmf_config/$(var map_name).building.yaml"/>
+    <arg name="dashboard_config_file" value="$(find-pkg-share doors_unit)/dashboard_config/$(var map_name)/dashboard_config.json"/>
+  </include>
+
+  <!-- box_bot fleet adapter, and robot state aggregator. These should communicate with the box_bot fleet server of FF -->
+  <group>
+    <let name="fleet_name" value="box_bot"/>
+    <include file="$(find-pkg-share doors_unit)/adapter_config/box_bot_adapter.launch.xml">
+      <arg name="fleet_name" value="$(var fleet_name)"/>
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+      <arg name="nav_graph_file" value="$(find-pkg-share doors_unit)/maps/$(var map_name)/nav_graphs/0.yaml" />
+    </include>
+    <include file="$(find-pkg-share rmf_fleet_adapter)/robot_state_aggregator.launch.xml">
+      <arg name="robot_prefix" value="$(var fleet_name)"/>
+      <arg name="fleet_name" value="$(var fleet_name)"/>
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+      <arg name="failover_mode" value="$(var failover_mode)"/>
+    </include>
+  </group>
+
+
+</launch>

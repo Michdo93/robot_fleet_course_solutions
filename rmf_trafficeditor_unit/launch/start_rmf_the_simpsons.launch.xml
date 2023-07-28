@@ -1,0 +1,11 @@
+<?xml version='1.0' ?>
+<launch>
+  <arg name="use_sim_time" default="true"/>
+
+  <!-- Common launch -->
+  <include file="$(find-pkg-share rmf_trafficeditor_unit)/launch/rmf_the_simpsons.launch.xml">
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    <arg name="map_name" value="the_simpsons_house" />
+  </include>
+
+</launch>

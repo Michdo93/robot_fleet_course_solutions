@@ -266,9 +266,9 @@ class Wall:
         c_bitmask_ele.text = '0x01'
 
         texture_filename = add_pbr_material(
-            visual_ele, model_name, f'wall_{wall_cnt}',
-            self.texture_name.value, f'{model_path}/meshes',
-            self.pbr_textures)
+                visual_ele, model_name, f'wall_{wall_cnt}',
+                self.texture_name.value, f'{model_path}/meshes',
+                self.pbr_textures)
 
         self.generate_wall_visual_mesh(model_name, model_path,
                                        texture_filename)

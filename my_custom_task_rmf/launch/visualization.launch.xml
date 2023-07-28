@@ -34,8 +34,13 @@
       <param name="use_sim_time" value="$(var use_sim_time)"/>
       <param name="fleet_state_nose_scale" value="$(var fleet_state_nose_scale)"/>
       <!-- Radius parameters for fleets available in rmf_demos -->
+      <param name="tinyRobot_radius" value="0.3"/>
+      <param name="deliveryRobot_radius" value="0.6"/>
+      <param name="cleanerBotA_radius" value="1.0"/>
+      <param name="cleanerBotE_radius" value="1.0"/>
+      <param name="caddy_radius" value="1.5"/>
+      <param name="barista_radius" value="0.5"/>
       <param name="box_bot_radius" value="0.1"/>
-      <param name="barista_radius" value="0.17"/>
       <param name="initial_map_name" value="$(var map_name)"/>
     </node>
 

@@ -162,7 +162,7 @@ class SimpleRobotApiServer(Node):
 
     def init_vars(self):
         """
-        We initialise all teh variables that we will use to store the state
+        We initialise all the variables that we will use to store the state
         and commands issued
         """
         # We create the var robots_fleet, to store their current state
@@ -180,7 +180,7 @@ class SimpleRobotApiServer(Node):
         self.robot_pending_tasks = dict(
             zip(self._robot_in_fleet_list, none_list))
 
-        # We need a list of each of teh task id's given to the robots
+        # We need a list of each of the task id's given to the robots
         # The reason is taht we can't repeat task ids in each robot.
         task_id_list = len(self._robot_in_fleet_list) * [0]
         self.robot_next_task_id = dict(
@@ -259,7 +259,7 @@ class SimpleRobotApiServer(Node):
         data['destination_arrival_duration'] = self.robot_dest_duration[robot_name]
         data['completed_nav_request'] = self.robot_completed_request(
             robot_name)
-        # TODO: We supose all teh tasks are finished inmediatelly when executed
+        # TODO: We supose all the tasks are finished inmediatelly when executed
         data['completed_task_request'] = True
         return data
 

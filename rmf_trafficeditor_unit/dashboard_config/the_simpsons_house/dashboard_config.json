@@ -1,0 +1,45 @@
+{
+  "world_name": "The Simpsons Traffic Editor example World",
+  "valid_task": [
+    "Loop",
+    "Clean"
+  ],
+  "task": {
+    "Delivery": {},
+    "Loop": {
+      "places": [
+        "tinyrobot_charging_station_1",
+        "tinyrobot_charging_station_2",
+        "cleanerbotA_charging_station_1",
+        "cleanerbotA_charging_station_2",
+        "rumpus_room_1",
+        "bathhroom_1",
+        "kitchen_1",
+        "kitchen_2",
+        "kitchen_3",
+        "kitchen_4",
+        "kitchen_5",
+        "dining_room_1",
+        "dining_room_2",
+        "dining_room_3",
+        "dining_room_4",
+        "entrance_room_1",
+        "entrance_room_2",
+        "living_room_1",
+        "living_room_2",
+        "tv_room_1",
+        "tv_room_2",
+        "back_yard_1",
+        "closet_1",
+        "grass_1",
+        "grass_2",
+        "grass_3",
+        "grass_4"
+      ]
+    },
+    "Clean": {},
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}

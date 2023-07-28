@@ -1,0 +1,8 @@
+<launch>
+
+    <node   pkg="starbots_workcell" 
+            exec="robot_arm_panda_dispenser.py" 
+            name="robot_arm_panda_dispenser_node">
+    </node>
+
+</launch>

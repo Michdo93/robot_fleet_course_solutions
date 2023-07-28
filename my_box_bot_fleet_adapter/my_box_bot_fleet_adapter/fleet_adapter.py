@@ -91,8 +91,7 @@ def initialize_fleet(config_yaml, nav_graph_path, node, use_sim_time, server_uri
     adapter.start()
     time.sleep(1.0)
 
-    fleet_handle = adapter.add_fleet(
-        fleet_name, vehicle_traits, nav_graph, server_uri)
+    fleet_handle = adapter.add_fleet(fleet_name, vehicle_traits, nav_graph, server_uri)
 
     if not fleet_config['publish_fleet_state']:
         fleet_handle.fleet_state_publish_period(None)
@@ -169,8 +168,8 @@ def initialize_fleet(config_yaml, nav_graph_path, node, use_sim_time, server_uri
         fleet_config['fleet_manager']['user'],
         fleet_config['fleet_manager']['password'],
         fleet_config['name'],
-        timeout=5.0,
-        debug=False)
+        timeout = 5.0,
+        debug = False)
 
     # Initialize robots for this fleet
 
@@ -287,7 +286,7 @@ def main(argv=sys.argv):
     parser.add_argument("-n", "--nav_graph", type=str, required=True,
                         help="Path to the nav_graph for this fleet adapter")
     parser.add_argument("-s", "--server_uri", type=str, required=False, default="",
-                        help="URI of the api server to transmit state and task information.")
+                    help="URI of the api server to transmit state and task information.")
     parser.add_argument("--use_sim_time", action="store_true",
                         help='Use sim time, default: false')
     args = parser.parse_args(args_without_ros[1:])

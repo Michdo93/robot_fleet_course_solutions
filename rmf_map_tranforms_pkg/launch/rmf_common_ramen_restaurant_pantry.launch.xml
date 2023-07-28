@@ -1,0 +1,16 @@
+<?xml version='1.0' ?>
+
+<launch>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="failover_mode" default="false"/>
+  <arg name="map_name" default="ramen_restaurant_pantry"/>
+
+  <!-- Common launch -->
+  <include file="$(find-pkg-share rmf_map_tranforms_pkg)/launch/common.launch.xml">
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    <arg name="viz_config_file" value ="$(find-pkg-share rmf_map_tranforms_pkg)/rviz_config/$(var map_name).rviz"/>
+    <arg name="config_file" value="$(find-pkg-share rmf_map_tranforms_pkg)/rmf_config/$(var map_name).building.yaml"/>
+    <arg name="dashboard_config_file" value="$(find-pkg-share rmf_map_tranforms_pkg)/dashboard_config/$(var map_name)/dashboard_config.json"/>
+  </include>
+
+</launch>

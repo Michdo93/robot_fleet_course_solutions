@@ -1,0 +1,19 @@
+{
+  "world_name": "My environment World",
+  "valid_task": [
+    "Loop"
+  ],
+  "task": {
+    "Delivery": {},
+    "Loop": {
+      "places": [
+        "start",
+        "goal"
+      ]
+    },
+    "Clean": {},
+    "Station": {},
+    "Patrol": {},
+    "Charging": {}
+  }
+}
